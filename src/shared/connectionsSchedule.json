@@ -132,6 +132,12 @@
 "groups": [{ "difficulty": 1, "category": "ORIGINAL TADHANA TRIBE MEMBERS", "items": ["CIERA EASTIN", "LAURA BONEHAM", "MARISSA PETERSON", "VYTAS BASKAUSKAS"] },
 { "difficulty": 2, "category": "WINNERS OF ALL-RETURNEE SEASONS", "items": ["AMBER MARIANO", "JEREMY COLLINS", "SANDRA DIAZ-TWINE", "TONY VLACHOS"] },
 { "difficulty": 3, "category": "NEW ERA 5TH PLACERS", "items": ["JULIE ALLEY", "KRISTINA MILLS", "MITCH GUERRA", "RICARD FOYE"] },
-{ "difficulty": 4, "category": "CONTESTANTS OVER 6 FEET 8 INCHES (203CM)", "items": ["CLIFF ROBINSON", "IAN ROSENBERGER", "MITCHELL OLSON", "SCOT POLLARD"] }]}
+{ "difficulty": 4, "category": "CONTESTANTS OVER 6 FEET 8 INCHES (203CM)", "items": ["CLIFF ROBINSON", "IAN ROSENBERGER", "MITCHELL OLSON", "SCOT POLLARD"] }]},
+
+{"date": "2026-12-02","title": "Eyeing the Prize",
+"groups": [{ "difficulty": 1, "category": "COUPLES WHO MET ON SURVIVOR", "items": ["AMBER MARIANO", "BOSTON ROB", "KEITH TOLLEFSON", "WHITNEY DUNCAN"] },
+{ "difficulty": 2, "category": "RETURNED FROM REDEMPTION ISLAND", "items": ["ANDREA BOELKHE", "LAURA MORETT", "OZZY LUSTH", "TINA WESSON"] },
+{ "difficulty": 3, "category": "HELD A SUPER IDOL", "items": ["CHRISSY HOFBECK", "TERRY DEITZ", "TONY VLACHOS", "YUL KWON"] },
+{ "difficulty": 4, "category": "LAST NAME IS AN ANIMAL", "items": ["EDDIE FOX", "RUSSELL SWAN", "SUE HAWK", "TASHA FOX"] }]}
   ]
 }
