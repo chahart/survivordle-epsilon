@@ -30,11 +30,12 @@ export const cap = s => s[0].toUpperCase() + s.slice(1);
 
 // Same page in the other show, e.g. /recall/archive <-> /bb/recall/archive.
 // Pages one show lacks (Connections, Blog, About...) fall back to that show's home.
+// Big Brother Rank counts as missing until it launches.
 const PAIRED = ["/archive", "/unlimited", "/stats", "/recall", "/sandwich", "/rank", "/how-to-play", "/faq"];
-export function otherShowPath(path) {
+export function otherShowPath(path, bbRank = true) {
   const isBB = path === "/bb" || path.startsWith("/bb/");
   const rest = isBB ? path.slice(3) : path;
-  const paired = PAIRED.some(p => rest === p || rest.startsWith(p + "/"));
+  const paired = PAIRED.some(p => (bbRank || p !== "/rank") && (rest === p || rest.startsWith(p + "/")));
   if (isBB) return paired ? rest : "/";
   return paired ? "/bb" + rest : "/bb";
 }

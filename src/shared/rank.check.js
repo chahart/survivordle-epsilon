@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { TIER_COLORS, inkOn, isSTier, defaultTiers } from "./rankTiers.js";
 import { setShow, rp, show, otherShowPath } from "./rankShow.js";
+import { RANK_DAILY_START, DAILY_KINDS, dailyKind, dailyNumber, matchupFor, estimatePicks, pickProgress, newSession, replay, choose, playersOf, expandSession, currentRanking } from "./rank.js";
+import { presetsFor, resolvePool, MIN_POOL } from "./rankPresets.js";
 import { bradleyTerry, consensusRows, compareToConsensus, dailyMatchup, streakOf, withoutRanking, templateItems, seasonItems, returneesOf, bbLists, bbCast, barColors } from "./rank.js";
 
 // Pairs from rankings: every item beats everything below it.
@@ -49,7 +51,31 @@ for (let i = 0; i < 60; i++) {
 }
 
 // All three kinds come up.
-assert.deepEqual(new Set([1, 2, 3].map(n => dailyMatchup(new Date(Date.parse("2026-11-17") + (n - 1) * 864e5).toISOString().slice(0, 10), lists).kind)), new Set(["seasons", "winners", "returnees"]));
+assert.deepEqual(new Set([1, 2, 3].map(n => dailyMatchup(new Date(Date.parse(RANK_DAILY_START) + (n - 1) * 864e5).toISOString().slice(0, 10), lists).kind)), new Set(["seasons", "winners", "returnees"]));
+// Days before launch (negative numbers) still get a kind.
+assert.ok(DAILY_KINDS.includes(dailyKind(-7)));
+
+// Schedule: a valid entry wins; a missing day, a stale date or an unknown id falls back.
+const entry = { date: "2027-02-01", kind: "seasons", a: "S20", b: "S16" };
+const fromFile = matchupFor("2027-02-01", lists, entry);
+assert.deepEqual([fromFile.kind, fromFile.a.id, fromFile.b.id, fromFile.num], ["seasons", "S20", "S16", dailyNumber("2027-02-01")]);
+assert.deepEqual(matchupFor("2027-02-01", lists, undefined), dailyMatchup("2027-02-01", lists));
+assert.deepEqual(matchupFor("2027-02-02", lists, entry), dailyMatchup("2027-02-02", lists));
+assert.deepEqual(matchupFor("2027-02-01", lists, { ...entry, b: "S999" }), dailyMatchup("2027-02-01", lists));
+
+// The shipped schedule: starts at launch, one entry per day, no gaps.
+const shipped = JSON.parse(readFileSync(new URL("./rankSchedule.json", import.meta.url), "utf8"));
+assert.equal(shipped.startDate, RANK_DAILY_START);
+shipped.matchups.forEach((m, i) => {
+  assert.equal(m.num, i + 1);
+  assert.equal(dailyNumber(m.date), i + 1);
+  assert.equal(m.kind, dailyKind(m.num));
+  assert.notEqual(m.a, m.b);
+});
+
+// Pick estimates track the engine's measured averages (within ~5%).
+for (const [n, avg] of [[11, 26.2], [20, 62.8], [50, 219.2]]) assert.ok(Math.abs(estimatePicks(n) - avg) / avg < 0.05, `estimatePicks(${n})`);
+assert.equal(estimatePicks(1), 0);
 
 // Streak: counts back from today, or from yesterday if today isn't voted yet.
 assert.equal(streakOf({ 3: 1, 4: 1, 5: 1 }, 5), 3);
@@ -118,5 +144,62 @@ assert.equal(otherShowPath("/bb/rank/winners"), "/rank/winners");
 assert.equal(otherShowPath("/connections/custom"), "/bb");
 assert.equal(otherShowPath("/about"), "/bb");
 assert.equal(otherShowPath("/rankings"), "/bb"); // prefix lookalike isn't a pair
+// Before Big Brother Rank launches, /rank has no BB twin.
+assert.equal(otherShowPath("/rank/seasons", false), "/bb");
+assert.equal(otherShowPath("/recall", false), "/bb/recall");
+
+// Pick progress: a fresh session's estimate is close to estimatePicks; it counts
+// down as picks are made and ends exactly at the number of picks taken.
+{
+  const ids11 = Array.from({ length: 11 }, (_, i) => `x${i}`);
+  let s = newSession(ids11, ids11, 7);
+  const first = pickProgress(s);
+  assert.equal(first.picks, 0);
+  assert.ok(Math.abs(first.total - estimatePicks(11)) <= 4, `fresh estimate ${first.total}`);
+  const truth = new Map(ids11.map((id, i) => [id, i]));
+  for (let st = replay(s); !st.done; st = replay(s)) s = choose(s, truth.get(st.cur) < truth.get(st.other) ? "w" : "l");
+  const end = pickProgress(s);
+  assert.ok(end.done);
+  assert.equal(end.total, end.picks);
+}
+
+// Expanding a finished mini-rank: the first answers still hold, the new items get
+// placed, and the final order is right.
+{
+  const all = Array.from({ length: 12 }, (_, i) => `y${i}`);
+  const truth = new Map(all.map((id, i) => [id, i]));
+  const answer = s => { for (let st = replay(s); !st.done; st = replay(s)) s = choose(s, truth.get(st.cur) < truth.get(st.other) ? "w" : "l"); return s; };
+  let s = answer(newSession(all, all.slice(0, 5), 3));
+  assert.deepEqual(currentRanking(s), all.slice(0, 5));
+  const before = s.choices.length;
+  s = expandSession(s, all);
+  assert.equal(replay(s).done, false);
+  assert.ok(!s.excluded.length);
+  s = answer(s);
+  assert.deepEqual(currentRanking(s), all);
+  assert.ok(s.choices.length > before);
+  assert.equal(expandSession(s, all), s); // nothing new: unchanged
+}
+
+// Presets: newest first, "all" last, every other preset counts (>= MIN_POOL).
+{
+  const contestants = JSON.parse(readFileSync(new URL("../../public/contestants.json", import.meta.url), "utf8"));
+  const seasons = seasonItems(contestants);
+  const sp = presetsFor("seasons", seasons);
+  assert.equal(sp[0].key, "41-now");
+  assert.equal(sp.at(-1).key, "all");
+  assert.equal(sp.at(-1).ids.length, seasons.length);
+  for (const p of sp.slice(0, -1)) assert.ok(p.ids.length >= MIN_POOL, p.key);
+  const rp2 = presetsFor("returnees", returneesOf(contestants));
+  assert.ok(rp2.some(p => p.key === "3x"));
+  for (const p of rp2.slice(0, -1)) assert.ok(p.ids.length >= MIN_POOL, p.key);
+  // Season 1's jury is only 9, so no jury preset; season 50's (14) gets one.
+  assert.deepEqual(presetsFor("s1", playersOf(contestants, 1)).map(p => p.key), ["all"]);
+  assert.deepEqual(presetsFor("s50", playersOf(contestants, 50)).map(p => p.key), ["all", "jury"]);
+  // Saved choices: a stale preset falls back to the default; custom drops unknown ids.
+  assert.equal(resolvePool({ preset: "gone" }, sp, seasons).preset, "41-now");
+  assert.deepEqual(resolvePool({ preset: "custom", ids: ["S1", "S999"] }, sp, seasons), { preset: "custom", ids: ["S1"] });
+  assert.equal(resolvePool(null, sp, seasons).ids.length, sp[0].ids.length);
+}
 
 console.log("rank checks passed");

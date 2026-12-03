@@ -1,0 +1,3290 @@
+{
+  "startDate": "2026-12-09",
+  "matchups": [
+    {
+      "date": "2026-12-09",
+      "num": 1,
+      "kind": "seasons",
+      "a": "S14",
+      "b": "S22",
+      "aName": "Fiji",
+      "bName": "Redemption Island"
+    },
+    {
+      "date": "2026-12-10",
+      "num": 2,
+      "kind": "winners",
+      "a": "US0048_3",
+      "b": "US0726_48",
+      "aName": "Ethan Zohn",
+      "bName": "Kyle Fraser"
+    },
+    {
+      "date": "2026-12-11",
+      "num": 3,
+      "kind": "returnees",
+      "a": "US0421",
+      "b": "US0022",
+      "aName": "Spencer Bledsoe",
+      "bName": "Michael Skupin"
+    },
+    {
+      "date": "2026-12-12",
+      "num": 4,
+      "kind": "seasons",
+      "a": "S23",
+      "b": "S4",
+      "aName": "South Pacific",
+      "bName": "Marquesas"
+    },
+    {
+      "date": "2026-12-13",
+      "num": 5,
+      "kind": "winners",
+      "a": "US0687_46",
+      "b": "US0166_11",
+      "aName": "Kenzie Petty",
+      "bName": "Danni Boatwright"
+    },
+    {
+      "date": "2026-12-14",
+      "num": 6,
+      "kind": "returnees",
+      "a": "US0233",
+      "b": "US0312",
+      "aName": "Peih-Gee Law",
+      "bName": "Brenda Lowe"
+    },
+    {
+      "date": "2026-12-15",
+      "num": 7,
+      "kind": "seasons",
+      "a": "S3",
+      "b": "S7",
+      "aName": "Africa",
+      "bName": "Pearl Islands"
+    },
+    {
+      "date": "2026-12-16",
+      "num": 8,
+      "kind": "winners",
+      "a": "US0424_40",
+      "b": "US0460_30",
+      "aName": "Tony Vlachos",
+      "bName": "Mike Holloway"
+    },
+    {
+      "date": "2026-12-17",
+      "num": 9,
+      "kind": "returnees",
+      "a": "US0439",
+      "b": "US0470",
+      "aName": "Keith Nale",
+      "bName": "Debbie Wanner"
+    },
+    {
+      "date": "2026-12-18",
+      "num": 10,
+      "kind": "seasons",
+      "a": "S25",
+      "b": "S27",
+      "aName": "Philippines",
+      "bName": "Blood vs. Water"
+    },
+    {
+      "date": "2026-12-19",
+      "num": 11,
+      "kind": "winners",
+      "a": "US0638_43",
+      "b": "US0556_37",
+      "aName": "Mike Gabler",
+      "bName": "Nick Wilson"
+    },
+    {
+      "date": "2026-12-20",
+      "num": 12,
+      "kind": "returnees",
+      "a": "US0014",
+      "b": "US0045",
+      "aName": "Rudy Boesch",
+      "bName": "Tom Buchanan"
+    },
+    {
+      "date": "2026-12-21",
+      "num": 13,
+      "kind": "seasons",
+      "a": "S18",
+      "b": "S15",
+      "aName": "Tocantins",
+      "bName": "China"
+    },
+    {
+      "date": "2026-12-22",
+      "num": 14,
+      "kind": "winners",
+      "a": "US0386_25",
+      "b": "US0747_49",
+      "aName": "Denise Stapley",
+      "bName": "Savannah Louie"
+    },
+    {
+      "date": "2026-12-23",
+      "num": 15,
+      "kind": "returnees",
+      "a": "US0280",
+      "b": "US0195",
+      "aName": "Stephen Fishbach",
+      "bName": "Candice Cody"
+    },
+    {
+      "date": "2026-12-24",
+      "num": 16,
+      "kind": "seasons",
+      "a": "S31",
+      "b": "S29",
+      "aName": "Cambodia",
+      "bName": "San Juan del Sur"
+    },
+    {
+      "date": "2026-12-25",
+      "num": 17,
+      "kind": "winners",
+      "a": "US0662_44",
+      "b": "US0707_47",
+      "aName": "Yam Yam Arocho",
+      "bName": "Rachel LaMont"
+    },
+    {
+      "date": "2026-12-26",
+      "num": 18,
+      "kind": "returnees",
+      "a": "US0453",
+      "b": "US0365",
+      "aName": "Shirin Oskooi",
+      "bName": "Kat Edorsson"
+    },
+    {
+      "date": "2026-12-27",
+      "num": 19,
+      "kind": "seasons",
+      "a": "S32",
+      "b": "S36",
+      "aName": "Kaoh Rong",
+      "bName": "Ghost Island"
+    },
+    {
+      "date": "2026-12-28",
+      "num": 20,
+      "kind": "winners",
+      "a": "US0414_34",
+      "b": "US0353_23",
+      "aName": "Sarah Lacina",
+      "bName": "Sophie Clarke"
+    },
+    {
+      "date": "2026-12-29",
+      "num": 21,
+      "kind": "returnees",
+      "a": "US0062",
+      "b": "US0246",
+      "aName": "Kathy Vavrick-O'Brien",
+      "bName": "Erik Reichenbach"
+    },
+    {
+      "date": "2026-12-30",
+      "num": 22,
+      "kind": "seasons",
+      "a": "S10",
+      "b": "S45",
+      "aName": "Palau",
+      "bName": "45"
+    },
+    {
+      "date": "2026-12-31",
+      "num": 23,
+      "kind": "winners",
+      "a": "US0130_9",
+      "b": "US0321_21",
+      "aName": "Chris Daugherty",
+      "bName": "Jud Birza"
+    },
+    {
+      "date": "2027-01-01",
+      "num": 24,
+      "kind": "returnees",
+      "a": "US0196",
+      "b": "US0322",
+      "aName": "Jonathan Penner",
+      "bName": "Francesca Hogi"
+    },
+    {
+      "date": "2027-01-02",
+      "num": 25,
+      "kind": "seasons",
+      "a": "S26",
+      "b": "S46",
+      "aName": "Caramoan",
+      "bName": "46"
+    },
+    {
+      "date": "2027-01-03",
+      "num": 26,
+      "kind": "winners",
+      "a": "US0619_42",
+      "b": "US0274_27",
+      "aName": "Maryanne Oketch",
+      "bName": "Tyson Apostol"
+    },
+    {
+      "date": "2027-01-04",
+      "num": 27,
+      "kind": "returnees",
+      "a": "US0141",
+      "b": "US0490",
+      "aName": "Bobby Jon Drinkard",
+      "bName": "Zeke Smith"
+    },
+    {
+      "date": "2027-01-05",
+      "num": 28,
+      "kind": "seasons",
+      "a": "S39",
+      "b": "S43",
+      "aName": "Island of the Idols",
+      "bName": "43"
+    },
+    {
+      "date": "2027-01-06",
+      "num": 29,
+      "kind": "winners",
+      "a": "US0516_35",
+      "b": "US0478_32",
+      "aName": "Ben Driebergen",
+      "bName": "Michele Fitzgerald"
+    },
+    {
+      "date": "2027-01-07",
+      "num": 30,
+      "kind": "returnees",
+      "a": "US0111",
+      "b": "US0419",
+      "aName": "Jon Dalton",
+      "bName": "Latasha Fox"
+    },
+    {
+      "date": "2027-01-08",
+      "num": 31,
+      "kind": "seasons",
+      "a": "S40",
+      "b": "S20",
+      "aName": "Winners at War",
+      "bName": "Heroes vs. Villains"
+    },
+    {
+      "date": "2027-01-09",
+      "num": 32,
+      "kind": "winners",
+      "a": "US0559_38",
+      "b": "US0150_10",
+      "aName": "Chris Underwood",
+      "bName": "Tom Westman"
+    },
+    {
+      "date": "2027-01-10",
+      "num": 33,
+      "kind": "returnees",
+      "a": "US0259",
+      "b": "US0024",
+      "aName": "Corinne Kaplan",
+      "bName": "Alicia Calaway"
+    },
+    {
+      "date": "2027-01-11",
+      "num": 34,
+      "kind": "seasons",
+      "a": "S12",
+      "b": "S14",
+      "aName": "Panama",
+      "bName": "Fiji"
+    },
+    {
+      "date": "2027-01-12",
+      "num": 35,
+      "kind": "winners",
+      "a": "US0182_12",
+      "b": "US0498_33",
+      "aName": "Aras Baskauskas",
+      "bName": "Adam Klein"
+    },
+    {
+      "date": "2027-01-13",
+      "num": 36,
+      "kind": "returnees",
+      "a": "US0231",
+      "b": "US0350",
+      "aName": "James Clement",
+      "bName": "Brandon Hantz"
+    },
+    {
+      "date": "2027-01-14",
+      "num": 37,
+      "kind": "seasons",
+      "a": "S38",
+      "b": "S4",
+      "aName": "Edge of Extinction",
+      "bName": "Marquesas"
+    },
+    {
+      "date": "2027-01-15",
+      "num": 38,
+      "kind": "winners",
+      "a": "US0371_24",
+      "b": "US0016_1",
+      "aName": "Kim Spradlin",
+      "bName": "Richard Hatch"
+    },
+    {
+      "date": "2027-01-16",
+      "num": 39,
+      "kind": "returnees",
+      "a": "US0470",
+      "b": "US0456",
+      "aName": "Debbie Wanner",
+      "bName": "Sierra Dawn Thomas"
+    },
+    {
+      "date": "2027-01-17",
+      "num": 40,
+      "kind": "seasons",
+      "a": "S13",
+      "b": "S21",
+      "aName": "Cook Islands",
+      "bName": "Nicaragua"
+    },
+    {
+      "date": "2027-01-18",
+      "num": 41,
+      "kind": "winners",
+      "a": "US0726_48",
+      "b": "US0112_20",
+      "aName": "Kyle Fraser",
+      "bName": "Sandra Diaz-Twine"
+    },
+    {
+      "date": "2027-01-19",
+      "num": 42,
+      "kind": "returnees",
+      "a": "US0022",
+      "b": "US0346",
+      "aName": "Michael Skupin",
+      "bName": "Dawn Meehan"
+    },
+    {
+      "date": "2027-01-20",
+      "num": 43,
+      "kind": "seasons",
+      "a": "S23",
+      "b": "S33",
+      "aName": "South Pacific",
+      "bName": "Millennials vs. Gen X"
+    },
+    {
+      "date": "2027-01-21",
+      "num": 44,
+      "kind": "winners",
+      "a": "US0386_25",
+      "b": "US0055_22",
+      "aName": "Denise Stapley",
+      "bName": "Rob Mariano"
+    },
+    {
+      "date": "2027-01-22",
+      "num": 45,
+      "kind": "returnees",
+      "a": "US0258",
+      "b": "US0021",
+      "aName": "Randy Bailey",
+      "bName": "Kimmi Kappenberg"
+    },
+    {
+      "date": "2027-01-23",
+      "num": 46,
+      "kind": "seasons",
+      "a": "S29",
+      "b": "S15",
+      "aName": "San Juan del Sur",
+      "bName": "China"
+    },
+    {
+      "date": "2027-01-24",
+      "num": 47,
+      "kind": "winners",
+      "a": "US0112_7",
+      "b": "US0590_39",
+      "aName": "Sandra Diaz-Twine",
+      "bName": "Tommy Sheehan"
+    },
+    {
+      "date": "2027-01-25",
+      "num": 48,
+      "kind": "returnees",
+      "a": "US0015",
+      "b": "US0450",
+      "aName": "Kelly Wiglesworth",
+      "bName": "Hali Ford"
+    },
+    {
+      "date": "2027-01-26",
+      "num": 49,
+      "kind": "seasons",
+      "a": "S8",
+      "b": "S30",
+      "aName": "All-Stars",
+      "bName": "Worlds Apart"
+    },
+    {
+      "date": "2027-01-27",
+      "num": 50,
+      "kind": "winners",
+      "a": "US0424_40",
+      "b": "US0414_34",
+      "aName": "Tony Vlachos",
+      "bName": "Sarah Lacina"
+    },
+    {
+      "date": "2027-01-28",
+      "num": 51,
+      "kind": "returnees",
+      "a": "US0014",
+      "b": "US0023",
+      "aName": "Rudy Boesch",
+      "bName": "Jeff Varner"
+    },
+    {
+      "date": "2027-01-29",
+      "num": 52,
+      "kind": "seasons",
+      "a": "S3",
+      "b": "S37",
+      "aName": "Africa",
+      "bName": "David vs. Goliath"
+    },
+    {
+      "date": "2027-01-30",
+      "num": 53,
+      "kind": "winners",
+      "a": "US0221_14",
+      "b": "US0662_44",
+      "aName": "Earl Cole",
+      "bName": "Yam Yam Arocho"
+    },
+    {
+      "date": "2027-01-31",
+      "num": 54,
+      "kind": "returnees",
+      "a": "US0322",
+      "b": "US0045",
+      "aName": "Francesca Hogi",
+      "bName": "Tom Buchanan"
+    },
+    {
+      "date": "2027-02-01",
+      "num": 55,
+      "kind": "seasons",
+      "a": "S26",
+      "b": "S11",
+      "aName": "Caramoan",
+      "bName": "Guatemala"
+    },
+    {
+      "date": "2027-02-02",
+      "num": 56,
+      "kind": "winners",
+      "a": "US0197_16",
+      "b": "US0281_18",
+      "aName": "Parvati Shallow",
+      "bName": "James Thomas Jr."
+    },
+    {
+      "date": "2027-02-03",
+      "num": 57,
+      "kind": "returnees",
+      "a": "US0236",
+      "b": "US0246",
+      "aName": "Courtney Yates",
+      "bName": "Erik Reichenbach"
+    },
+    {
+      "date": "2027-02-04",
+      "num": 58,
+      "kind": "seasons",
+      "a": "S48",
+      "b": "S42",
+      "aName": "48",
+      "bName": "42"
+    },
+    {
+      "date": "2027-02-05",
+      "num": 59,
+      "kind": "winners",
+      "a": "US0321_21",
+      "b": "US0516_35",
+      "aName": "Jud Birza",
+      "bName": "Ben Driebergen"
+    },
+    {
+      "date": "2027-02-06",
+      "num": 60,
+      "kind": "returnees",
+      "a": "US0422",
+      "b": "US0141",
+      "aName": "Kassandra McQuillen",
+      "bName": "Bobby Jon Drinkard"
+    },
+    {
+      "date": "2027-02-07",
+      "num": 61,
+      "kind": "seasons",
+      "a": "S40",
+      "b": "S49",
+      "aName": "Winners at War",
+      "bName": "49"
+    },
+    {
+      "date": "2027-02-08",
+      "num": 62,
+      "kind": "winners",
+      "a": "US0237_15",
+      "b": "US0594_41",
+      "aName": "Todd Herzog",
+      "bName": "Erika Casupanan"
+    },
+    {
+      "date": "2027-02-09",
+      "num": 63,
+      "kind": "returnees",
+      "a": "US0105",
+      "b": "US0333",
+      "aName": "Andrew Savage",
+      "bName": "Andrea Boehlke"
+    },
+    {
+      "date": "2027-02-10",
+      "num": 64,
+      "kind": "seasons",
+      "a": "S27",
+      "b": "S5",
+      "aName": "Blood vs. Water",
+      "bName": "Thailand"
+    },
+    {
+      "date": "2027-02-11",
+      "num": 65,
+      "kind": "winners",
+      "a": "US0687_46",
+      "b": "US0182_12",
+      "aName": "Kenzie Petty",
+      "bName": "Aras Baskauskas"
+    },
+    {
+      "date": "2027-02-12",
+      "num": 66,
+      "kind": "returnees",
+      "a": "US0359",
+      "b": "US0292",
+      "aName": "Colton Cumbie",
+      "bName": "Laura Morett"
+    },
+    {
+      "date": "2027-02-13",
+      "num": 67,
+      "kind": "seasons",
+      "a": "S17",
+      "b": "S13",
+      "aName": "Gabon",
+      "bName": "Cook Islands"
+    },
+    {
+      "date": "2027-02-14",
+      "num": 68,
+      "kind": "winners",
+      "a": "US0301_19",
+      "b": "US0747_49",
+      "aName": "Natalie White",
+      "bName": "Savannah Louie"
+    },
+    {
+      "date": "2027-02-15",
+      "num": 69,
+      "kind": "returnees",
+      "a": "US0383",
+      "b": "US0231",
+      "aName": "Abi-Maria Gomes",
+      "bName": "James Clement"
+    },
+    {
+      "date": "2027-02-16",
+      "num": 70,
+      "kind": "seasons",
+      "a": "S6",
+      "b": "S10",
+      "aName": "The Amazon",
+      "bName": "Palau"
+    },
+    {
+      "date": "2027-02-17",
+      "num": 71,
+      "kind": "winners",
+      "a": "US0080_5",
+      "b": "US0055_22",
+      "aName": "Brian Heidik",
+      "bName": "Rob Mariano"
+    },
+    {
+      "date": "2027-02-18",
+      "num": 72,
+      "kind": "returnees",
+      "a": "US0476",
+      "b": "US0013",
+      "aName": "Tai Trang",
+      "bName": "Susan Hawk"
+    },
+    {
+      "date": "2027-02-19",
+      "num": 73,
+      "kind": "seasons",
+      "a": "S45",
+      "b": "S15",
+      "aName": "45",
+      "bName": "China"
+    },
+    {
+      "date": "2027-02-20",
+      "num": 74,
+      "kind": "winners",
+      "a": "US0096_6",
+      "b": "US0666_45",
+      "aName": "Jenna Morasca",
+      "bName": "Dee Valladares"
+    },
+    {
+      "date": "2027-02-21",
+      "num": 75,
+      "kind": "returnees",
+      "a": "US0490",
+      "b": "US0180",
+      "aName": "Zeke Smith",
+      "bName": "Terry Deitz"
+    },
+    {
+      "date": "2027-02-22",
+      "num": 76,
+      "kind": "seasons",
+      "a": "S9",
+      "b": "S1",
+      "aName": "Vanuatu",
+      "bName": "Borneo"
+    },
+    {
+      "date": "2027-02-23",
+      "num": 77,
+      "kind": "winners",
+      "a": "US0478_32",
+      "b": "US0150_10",
+      "aName": "Michele Fitzgerald",
+      "bName": "Tom Westman"
+    },
+    {
+      "date": "2027-02-24",
+      "num": 78,
+      "kind": "returnees",
+      "a": "US0470",
+      "b": "US0010",
+      "aName": "Debbie Wanner",
+      "bName": "Gervase Peterson"
+    },
+    {
+      "date": "2027-02-25",
+      "num": 79,
+      "kind": "seasons",
+      "a": "S44",
+      "b": "S24",
+      "aName": "44",
+      "bName": "One World"
+    },
+    {
+      "date": "2027-02-26",
+      "num": 80,
+      "kind": "winners",
+      "a": "US0353_23",
+      "b": "US0662_44",
+      "aName": "Sophie Clarke",
+      "bName": "Yam Yam Arocho"
+    },
+    {
+      "date": "2027-02-27",
+      "num": 81,
+      "kind": "returnees",
+      "a": "US0125",
+      "b": "US0071",
+      "aName": "Ami Cusack",
+      "bName": "Shii Ann Huang"
+    },
+    {
+      "date": "2027-02-28",
+      "num": 82,
+      "kind": "seasons",
+      "a": "S33",
+      "b": "S31",
+      "aName": "Millennials vs. Gen X",
+      "bName": "Cambodia"
+    },
+    {
+      "date": "2027-03-01",
+      "num": 83,
+      "kind": "winners",
+      "a": "US0130_9",
+      "b": "US0371_24",
+      "aName": "Chris Daugherty",
+      "bName": "Kim Spradlin"
+    },
+    {
+      "date": "2027-03-02",
+      "num": 84,
+      "kind": "returnees",
+      "a": "US0485",
+      "b": "US0015",
+      "aName": "Michaela Bradshaw",
+      "bName": "Kelly Wiglesworth"
+    },
+    {
+      "date": "2027-03-03",
+      "num": 85,
+      "kind": "seasons",
+      "a": "S34",
+      "b": "S18",
+      "aName": "Game Changers",
+      "bName": "Tocantins"
+    },
+    {
+      "date": "2027-03-04",
+      "num": 86,
+      "kind": "winners",
+      "a": "US0460_30",
+      "b": "US0516_35",
+      "aName": "Mike Holloway",
+      "bName": "Ben Driebergen"
+    },
+    {
+      "date": "2027-03-05",
+      "num": 87,
+      "kind": "returnees",
+      "a": "US0421",
+      "b": "US0263",
+      "aName": "Spencer Bledsoe",
+      "bName": "Jessica Kiper"
+    },
+    {
+      "date": "2027-03-06",
+      "num": 88,
+      "kind": "seasons",
+      "a": "S32",
+      "b": "S2",
+      "aName": "Kaoh Rong",
+      "bName": "The Australian Outback"
+    },
+    {
+      "date": "2027-03-07",
+      "num": 89,
+      "kind": "winners",
+      "a": "US0221_14",
+      "b": "US0265_17",
+      "aName": "Earl Cole",
+      "bName": "Robert Crowley"
+    },
+    {
+      "date": "2027-03-08",
+      "num": 90,
+      "kind": "returnees",
+      "a": "US0346",
+      "b": "US0406",
+      "aName": "Dawn Meehan",
+      "bName": "Ciera Eastin"
+    },
+    {
+      "date": "2027-03-09",
+      "num": 91,
+      "kind": "seasons",
+      "a": "S35",
+      "b": "S21",
+      "aName": "Heroes vs. Healers vs. Hustlers",
+      "bName": "Nicaragua"
+    },
+    {
+      "date": "2027-03-10",
+      "num": 92,
+      "kind": "winners",
+      "a": "US0032_2",
+      "b": "US0166_11",
+      "aName": "Tina Wesson",
+      "bName": "Danni Boatwright"
+    },
+    {
+      "date": "2027-03-11",
+      "num": 93,
+      "kind": "returnees",
+      "a": "US0111",
+      "b": "US0046",
+      "aName": "Jon Dalton",
+      "bName": "Lex van den Berghe"
+    },
+    {
+      "date": "2027-03-12",
+      "num": 94,
+      "kind": "seasons",
+      "a": "S8",
+      "b": "S14",
+      "aName": "All-Stars",
+      "bName": "Fiji"
+    },
+    {
+      "date": "2027-03-13",
+      "num": 95,
+      "kind": "winners",
+      "a": "US0016_1",
+      "b": "US0638_43",
+      "aName": "Richard Hatch",
+      "bName": "Mike Gabler"
+    },
+    {
+      "date": "2027-03-14",
+      "num": 96,
+      "kind": "returnees",
+      "a": "US0233",
+      "b": "US0181",
+      "aName": "Peih-Gee Law",
+      "bName": "Danielle DiLorenzo"
+    },
+    {
+      "date": "2027-03-15",
+      "num": 97,
+      "kind": "seasons",
+      "a": "S3",
+      "b": "S39",
+      "aName": "Africa",
+      "bName": "Island of the Idols"
+    },
+    {
+      "date": "2027-03-16",
+      "num": 98,
+      "kind": "winners",
+      "a": "US0442_29",
+      "b": "US0414_34",
+      "aName": "Natalie Anderson",
+      "bName": "Sarah Lacina"
+    },
+    {
+      "date": "2027-03-17",
+      "num": 99,
+      "kind": "returnees",
+      "a": "US0337",
+      "b": "US0422",
+      "aName": "Phillip Sheppard",
+      "bName": "Kassandra McQuillen"
+    },
+    {
+      "date": "2027-03-18",
+      "num": 100,
+      "kind": "seasons",
+      "a": "S25",
+      "b": "S38",
+      "aName": "Philippines",
+      "bName": "Edge of Extinction"
+    },
+    {
+      "date": "2027-03-19",
+      "num": 101,
+      "kind": "winners",
+      "a": "US0559_38",
+      "b": "US0321_21",
+      "aName": "Chris Underwood",
+      "bName": "Jud Birza"
+    },
+    {
+      "date": "2027-03-20",
+      "num": 102,
+      "kind": "returnees",
+      "a": "US0384",
+      "b": "US0359",
+      "aName": "Malcolm Freberg",
+      "bName": "Colton Cumbie"
+    },
+    {
+      "date": "2027-03-21",
+      "num": 103,
+      "kind": "seasons",
+      "a": "S17",
+      "b": "S26",
+      "aName": "Gabon",
+      "bName": "Caramoan"
+    },
+    {
+      "date": "2027-03-22",
+      "num": 104,
+      "kind": "winners",
+      "a": "US0197_16",
+      "b": "US0301_19",
+      "aName": "Parvati Shallow",
+      "bName": "Natalie White"
+    },
+    {
+      "date": "2027-03-23",
+      "num": 105,
+      "kind": "returnees",
+      "a": "US0312",
+      "b": "US0025",
+      "aName": "Brenda Lowe",
+      "bName": "Jerri Manthey"
+    },
+    {
+      "date": "2027-03-24",
+      "num": 106,
+      "kind": "seasons",
+      "a": "S40",
+      "b": "S43",
+      "aName": "Winners at War",
+      "bName": "43"
+    },
+    {
+      "date": "2027-03-25",
+      "num": 107,
+      "kind": "winners",
+      "a": "US0112_20",
+      "b": "US0619_42",
+      "aName": "Sandra Diaz-Twine",
+      "bName": "Maryanne Oketch"
+    },
+    {
+      "date": "2027-03-26",
+      "num": 108,
+      "kind": "returnees",
+      "a": "US0023",
+      "b": "US0495",
+      "aName": "Jeff Varner",
+      "bName": "David Wright"
+    },
+    {
+      "date": "2027-03-27",
+      "num": 109,
+      "kind": "seasons",
+      "a": "S9",
+      "b": "S41",
+      "aName": "Vanuatu",
+      "bName": "41"
+    },
+    {
+      "date": "2027-03-28",
+      "num": 110,
+      "kind": "winners",
+      "a": "US0594_41",
+      "b": "US0202_13",
+      "aName": "Erika Casupanan",
+      "bName": "Yul Kwon"
+    },
+    {
+      "date": "2027-03-29",
+      "num": 111,
+      "kind": "returnees",
+      "a": "US0450",
+      "b": "US0010",
+      "aName": "Hali Ford",
+      "bName": "Gervase Peterson"
+    },
+    {
+      "date": "2027-03-30",
+      "num": 112,
+      "kind": "seasons",
+      "a": "S4",
+      "b": "S30",
+      "aName": "Marquesas",
+      "bName": "Worlds Apart"
+    },
+    {
+      "date": "2027-03-31",
+      "num": 113,
+      "kind": "winners",
+      "a": "US0424_40",
+      "b": "US0055_22",
+      "aName": "Tony Vlachos",
+      "bName": "Rob Mariano"
+    },
+    {
+      "date": "2027-04-01",
+      "num": 114,
+      "kind": "returnees",
+      "a": "US0062",
+      "b": "US0107",
+      "aName": "Kathy Vavrick-O'Brien",
+      "bName": "Rupert Boneham"
+    },
+    {
+      "date": "2027-04-02",
+      "num": 115,
+      "kind": "seasons",
+      "a": "S12",
+      "b": "S24",
+      "aName": "Panama",
+      "bName": "One World"
+    },
+    {
+      "date": "2027-04-03",
+      "num": 116,
+      "kind": "winners",
+      "a": "US0666_45",
+      "b": "US0348_26",
+      "aName": "Dee Valladares",
+      "bName": "John Cochran"
+    },
+    {
+      "date": "2027-04-04",
+      "num": 117,
+      "kind": "returnees",
+      "a": "US0231",
+      "b": "US0013",
+      "aName": "James Clement",
+      "bName": "Susan Hawk"
+    },
+    {
+      "date": "2027-04-05",
+      "num": 118,
+      "kind": "seasons",
+      "a": "S28",
+      "b": "S48",
+      "aName": "Cagayan",
+      "bName": "48"
+    },
+    {
+      "date": "2027-04-06",
+      "num": 119,
+      "kind": "winners",
+      "a": "US0281_18",
+      "b": "US0460_30",
+      "aName": "James Thomas Jr.",
+      "bName": "Mike Holloway"
+    },
+    {
+      "date": "2027-04-07",
+      "num": 120,
+      "kind": "returnees",
+      "a": "US0280",
+      "b": "US0322",
+      "aName": "Stephen Fishbach",
+      "bName": "Francesca Hogi"
+    },
+    {
+      "date": "2027-04-08",
+      "num": 121,
+      "kind": "seasons",
+      "a": "S22",
+      "b": "S37",
+      "aName": "Redemption Island",
+      "bName": "David vs. Goliath"
+    },
+    {
+      "date": "2027-04-09",
+      "num": 122,
+      "kind": "winners",
+      "a": "US0112_7",
+      "b": "US0707_47",
+      "aName": "Sandra Diaz-Twine",
+      "bName": "Rachel LaMont"
+    },
+    {
+      "date": "2027-04-10",
+      "num": 123,
+      "kind": "returnees",
+      "a": "US0071",
+      "b": "US0111",
+      "aName": "Shii Ann Huang",
+      "bName": "Jon Dalton"
+    },
+    {
+      "date": "2027-04-11",
+      "num": 124,
+      "kind": "seasons",
+      "a": "S45",
+      "b": "S14",
+      "aName": "45",
+      "bName": "Fiji"
+    },
+    {
+      "date": "2027-04-12",
+      "num": 125,
+      "kind": "winners",
+      "a": "US0747_49",
+      "b": "US0032_2",
+      "aName": "Savannah Louie",
+      "bName": "Tina Wesson"
+    },
+    {
+      "date": "2027-04-13",
+      "num": 126,
+      "kind": "returnees",
+      "a": "US0453",
+      "b": "US0470",
+      "aName": "Shirin Oskooi",
+      "bName": "Debbie Wanner"
+    },
+    {
+      "date": "2027-04-14",
+      "num": 127,
+      "kind": "seasons",
+      "a": "S7",
+      "b": "S29",
+      "aName": "Pearl Islands",
+      "bName": "San Juan del Sur"
+    },
+    {
+      "date": "2027-04-15",
+      "num": 128,
+      "kind": "winners",
+      "a": "US0556_37",
+      "b": "US0414_34",
+      "aName": "Nick Wilson",
+      "bName": "Sarah Lacina"
+    },
+    {
+      "date": "2027-04-16",
+      "num": 129,
+      "kind": "returnees",
+      "a": "US0333",
+      "b": "US0657",
+      "aName": "Andrea Boehlke",
+      "bName": "Bruce Perreault"
+    },
+    {
+      "date": "2027-04-17",
+      "num": 130,
+      "kind": "seasons",
+      "a": "S19",
+      "b": "S5",
+      "aName": "Samoa",
+      "bName": "Thailand"
+    },
+    {
+      "date": "2027-04-18",
+      "num": 131,
+      "kind": "winners",
+      "a": "US0301_19",
+      "b": "US0221_14",
+      "aName": "Natalie White",
+      "bName": "Earl Cole"
+    },
+    {
+      "date": "2027-04-19",
+      "num": 132,
+      "kind": "returnees",
+      "a": "US0258",
+      "b": "US0358",
+      "aName": "Randy Bailey",
+      "bName": "Monica Culpepper"
+    },
+    {
+      "date": "2027-04-20",
+      "num": 133,
+      "kind": "seasons",
+      "a": "S8",
+      "b": "S15",
+      "aName": "All-Stars",
+      "bName": "China"
+    },
+    {
+      "date": "2027-04-21",
+      "num": 134,
+      "kind": "winners",
+      "a": "US0536_36",
+      "b": "US0424_28",
+      "aName": "Wendell Holland",
+      "bName": "Tony Vlachos"
+    },
+    {
+      "date": "2027-04-22",
+      "num": 135,
+      "kind": "returnees",
+      "a": "US0384",
+      "b": "US0195",
+      "aName": "Malcolm Freberg",
+      "bName": "Candice Cody"
+    },
+    {
+      "date": "2027-04-23",
+      "num": 136,
+      "kind": "seasons",
+      "a": "S39",
+      "b": "S47",
+      "aName": "Island of the Idols",
+      "bName": "47"
+    },
+    {
+      "date": "2027-04-24",
+      "num": 137,
+      "kind": "winners",
+      "a": "US0726_48",
+      "b": "US0371_24",
+      "aName": "Kyle Fraser",
+      "bName": "Kim Spradlin"
+    },
+    {
+      "date": "2027-04-25",
+      "num": 138,
+      "kind": "returnees",
+      "a": "US0263",
+      "b": "US0180",
+      "aName": "Jessica Kiper",
+      "bName": "Terry Deitz"
+    },
+    {
+      "date": "2027-04-26",
+      "num": 139,
+      "kind": "seasons",
+      "a": "S20",
+      "b": "S11",
+      "aName": "Heroes vs. Villains",
+      "bName": "Guatemala"
+    },
+    {
+      "date": "2027-04-27",
+      "num": 140,
+      "kind": "winners",
+      "a": "US0353_23",
+      "b": "US0498_33",
+      "aName": "Sophie Clarke",
+      "bName": "Adam Klein"
+    },
+    {
+      "date": "2027-04-28",
+      "num": 141,
+      "kind": "returnees",
+      "a": "US0402",
+      "b": "US0288",
+      "aName": "Vytas Baskauskas",
+      "bName": "Russell Swan"
+    },
+    {
+      "date": "2027-04-29",
+      "num": 142,
+      "kind": "seasons",
+      "a": "S41",
+      "b": "S33",
+      "aName": "41",
+      "bName": "Millennials vs. Gen X"
+    },
+    {
+      "date": "2027-04-30",
+      "num": 143,
+      "kind": "winners",
+      "a": "US0027_8",
+      "b": "US0182_12",
+      "aName": "Amber Brkich",
+      "bName": "Aras Baskauskas"
+    },
+    {
+      "date": "2027-05-01",
+      "num": 144,
+      "kind": "returnees",
+      "a": "US0127",
+      "b": "US0022",
+      "aName": "Eliza Orlins",
+      "bName": "Michael Skupin"
+    },
+    {
+      "date": "2027-05-02",
+      "num": 145,
+      "kind": "seasons",
+      "a": "S9",
+      "b": "S27",
+      "aName": "Vanuatu",
+      "bName": "Blood vs. Water"
+    },
+    {
+      "date": "2027-05-03",
+      "num": 146,
+      "kind": "winners",
+      "a": "US0594_41",
+      "b": "US0281_18",
+      "aName": "Erika Casupanan",
+      "bName": "James Thomas Jr."
+    },
+    {
+      "date": "2027-05-04",
+      "num": 147,
+      "kind": "returnees",
+      "a": "US0401",
+      "b": "US0280",
+      "aName": "Brad Culpepper",
+      "bName": "Stephen Fishbach"
+    },
+    {
+      "date": "2027-05-05",
+      "num": 148,
+      "kind": "seasons",
+      "a": "S49",
+      "b": "S21",
+      "aName": "49",
+      "bName": "Nicaragua"
+    },
+    {
+      "date": "2027-05-06",
+      "num": 149,
+      "kind": "winners",
+      "a": "US0064_4",
+      "b": "US0055_22",
+      "aName": "Vecepia Towery",
+      "bName": "Rob Mariano"
+    },
+    {
+      "date": "2027-05-07",
+      "num": 150,
+      "kind": "returnees",
+      "a": "US0346",
+      "b": "US0196",
+      "aName": "Dawn Meehan",
+      "bName": "Jonathan Penner"
+    },
+    {
+      "date": "2027-05-08",
+      "num": 151,
+      "kind": "seasons",
+      "a": "S35",
+      "b": "S4",
+      "aName": "Heroes vs. Healers vs. Hustlers",
+      "bName": "Marquesas"
+    },
+    {
+      "date": "2027-05-09",
+      "num": 152,
+      "kind": "winners",
+      "a": "US0321_21",
+      "b": "US0386_25",
+      "aName": "Jud Birza",
+      "bName": "Denise Stapley"
+    },
+    {
+      "date": "2027-05-10",
+      "num": 153,
+      "kind": "returnees",
+      "a": "US0464",
+      "b": "US0439",
+      "aName": "Caleb Reynolds",
+      "bName": "Keith Nale"
+    },
+    {
+      "date": "2027-05-11",
+      "num": 154,
+      "kind": "seasons",
+      "a": "S13",
+      "b": "S1",
+      "aName": "Cook Islands",
+      "bName": "Borneo"
+    },
+    {
+      "date": "2027-05-12",
+      "num": 155,
+      "kind": "winners",
+      "a": "US0237_15",
+      "b": "US0556_37",
+      "aName": "Todd Herzog",
+      "bName": "Nick Wilson"
+    },
+    {
+      "date": "2027-05-13",
+      "num": 156,
+      "kind": "returnees",
+      "a": "US0181",
+      "b": "US0046",
+      "aName": "Danielle DiLorenzo",
+      "bName": "Lex van den Berghe"
+    },
+    {
+      "date": "2027-05-14",
+      "num": 157,
+      "kind": "seasons",
+      "a": "S37",
+      "b": "S12",
+      "aName": "David vs. Goliath",
+      "bName": "Panama"
+    },
+    {
+      "date": "2027-05-15",
+      "num": 158,
+      "kind": "winners",
+      "a": "US0442_29",
+      "b": "US0150_10",
+      "aName": "Natalie Anderson",
+      "bName": "Tom Westman"
+    },
+    {
+      "date": "2027-05-16",
+      "num": 159,
+      "kind": "returnees",
+      "a": "US0141",
+      "b": "US0470",
+      "aName": "Bobby Jon Drinkard",
+      "bName": "Debbie Wanner"
+    },
+    {
+      "date": "2027-05-17",
+      "num": 160,
+      "kind": "seasons",
+      "a": "S10",
+      "b": "S5",
+      "aName": "Palau",
+      "bName": "Thailand"
+    },
+    {
+      "date": "2027-05-18",
+      "num": 161,
+      "kind": "winners",
+      "a": "US0424_40",
+      "b": "US0080_5",
+      "aName": "Tony Vlachos",
+      "bName": "Brian Heidik"
+    },
+    {
+      "date": "2027-05-19",
+      "num": 162,
+      "kind": "returnees",
+      "a": "US0105",
+      "b": "US0422",
+      "aName": "Andrew Savage",
+      "bName": "Kassandra McQuillen"
+    },
+    {
+      "date": "2027-05-20",
+      "num": 163,
+      "kind": "seasons",
+      "a": "S26",
+      "b": "S22",
+      "aName": "Caramoan",
+      "bName": "Redemption Island"
+    },
+    {
+      "date": "2027-05-21",
+      "num": 164,
+      "kind": "winners",
+      "a": "US0371_24",
+      "b": "US0638_43",
+      "aName": "Kim Spradlin",
+      "bName": "Mike Gabler"
+    },
+    {
+      "date": "2027-05-22",
+      "num": 165,
+      "kind": "returnees",
+      "a": "US0233",
+      "b": "US0125",
+      "aName": "Peih-Gee Law",
+      "bName": "Ami Cusack"
+    },
+    {
+      "date": "2027-05-23",
+      "num": 166,
+      "kind": "seasons",
+      "a": "S14",
+      "b": "S29",
+      "aName": "Fiji",
+      "bName": "San Juan del Sur"
+    },
+    {
+      "date": "2027-05-24",
+      "num": 167,
+      "kind": "winners",
+      "a": "US0130_9",
+      "b": "US0197_16",
+      "aName": "Chris Daugherty",
+      "bName": "Parvati Shallow"
+    },
+    {
+      "date": "2027-05-25",
+      "num": 168,
+      "kind": "returnees",
+      "a": "US0045",
+      "b": "US0013",
+      "aName": "Tom Buchanan",
+      "bName": "Susan Hawk"
+    },
+    {
+      "date": "2027-05-26",
+      "num": 169,
+      "kind": "seasons",
+      "a": "S34",
+      "b": "S16",
+      "aName": "Game Changers",
+      "bName": "Micronesia"
+    },
+    {
+      "date": "2027-05-27",
+      "num": 170,
+      "kind": "winners",
+      "a": "US0559_38",
+      "b": "US0424_28",
+      "aName": "Chris Underwood",
+      "bName": "Tony Vlachos"
+    },
+    {
+      "date": "2027-05-28",
+      "num": 171,
+      "kind": "returnees",
+      "a": "US0024",
+      "b": "US0288",
+      "aName": "Alicia Calaway",
+      "bName": "Russell Swan"
+    },
+    {
+      "date": "2027-05-29",
+      "num": 172,
+      "kind": "seasons",
+      "a": "S43",
+      "b": "S33",
+      "aName": "43",
+      "bName": "Millennials vs. Gen X"
+    },
+    {
+      "date": "2027-05-30",
+      "num": 173,
+      "kind": "winners",
+      "a": "US0516_35",
+      "b": "US0726_48",
+      "aName": "Ben Driebergen",
+      "bName": "Kyle Fraser"
+    },
+    {
+      "date": "2027-05-31",
+      "num": 174,
+      "kind": "returnees",
+      "a": "US0014",
+      "b": "US0337",
+      "aName": "Rudy Boesch",
+      "bName": "Phillip Sheppard"
+    },
+    {
+      "date": "2027-06-01",
+      "num": 175,
+      "kind": "seasons",
+      "a": "S48",
+      "b": "S46",
+      "aName": "48",
+      "bName": "46"
+    },
+    {
+      "date": "2027-06-02",
+      "num": 176,
+      "kind": "winners",
+      "a": "US0414_34",
+      "b": "US0182_12",
+      "aName": "Sarah Lacina",
+      "bName": "Aras Baskauskas"
+    },
+    {
+      "date": "2027-06-03",
+      "num": 177,
+      "kind": "returnees",
+      "a": "US0236",
+      "b": "US0364",
+      "aName": "Courtney Yates",
+      "bName": "Troy Robertson"
+    },
+    {
+      "date": "2027-06-04",
+      "num": 178,
+      "kind": "seasons",
+      "a": "S45",
+      "b": "S35",
+      "aName": "45",
+      "bName": "Heroes vs. Healers vs. Hustlers"
+    },
+    {
+      "date": "2027-06-05",
+      "num": 179,
+      "kind": "winners",
+      "a": "US0055_22",
+      "b": "US0112_7",
+      "aName": "Rob Mariano",
+      "bName": "Sandra Diaz-Twine"
+    },
+    {
+      "date": "2027-06-06",
+      "num": 180,
+      "kind": "returnees",
+      "a": "US0451",
+      "b": "US0021",
+      "aName": "Joe Anglim",
+      "bName": "Kimmi Kappenberg"
+    },
+    {
+      "date": "2027-06-07",
+      "num": 181,
+      "kind": "seasons",
+      "a": "S24",
+      "b": "S41",
+      "aName": "One World",
+      "bName": "41"
+    },
+    {
+      "date": "2027-06-08",
+      "num": 182,
+      "kind": "winners",
+      "a": "US0112_20",
+      "b": "US0590_39",
+      "aName": "Sandra Diaz-Twine",
+      "bName": "Tommy Sheehan"
+    },
+    {
+      "date": "2027-06-09",
+      "num": 183,
+      "kind": "returnees",
+      "a": "US0094",
+      "b": "US0439",
+      "aName": "Rob Cesternino",
+      "bName": "Keith Nale"
+    },
+    {
+      "date": "2027-06-10",
+      "num": 184,
+      "kind": "seasons",
+      "a": "S9",
+      "b": "S20",
+      "aName": "Vanuatu",
+      "bName": "Heroes vs. Villains"
+    },
+    {
+      "date": "2027-06-11",
+      "num": 185,
+      "kind": "winners",
+      "a": "US0348_26",
+      "b": "US0064_4",
+      "aName": "John Cochran",
+      "bName": "Vecepia Towery"
+    },
+    {
+      "date": "2027-06-12",
+      "num": 186,
+      "kind": "returnees",
+      "a": "US0383",
+      "b": "US0046",
+      "aName": "Abi-Maria Gomes",
+      "bName": "Lex van den Berghe"
+    },
+    {
+      "date": "2027-06-13",
+      "num": 187,
+      "kind": "seasons",
+      "a": "S30",
+      "b": "S23",
+      "aName": "Worlds Apart",
+      "bName": "South Pacific"
+    },
+    {
+      "date": "2027-06-14",
+      "num": 188,
+      "kind": "winners",
+      "a": "US0536_36",
+      "b": "US0221_14",
+      "aName": "Wendell Holland",
+      "bName": "Earl Cole"
+    },
+    {
+      "date": "2027-06-15",
+      "num": 189,
+      "kind": "returnees",
+      "a": "US0346",
+      "b": "US0450",
+      "aName": "Dawn Meehan",
+      "bName": "Hali Ford"
+    },
+    {
+      "date": "2027-06-16",
+      "num": 190,
+      "kind": "seasons",
+      "a": "S36",
+      "b": "S22",
+      "aName": "Ghost Island",
+      "bName": "Redemption Island"
+    },
+    {
+      "date": "2027-06-17",
+      "num": 191,
+      "kind": "winners",
+      "a": "US0202_13",
+      "b": "US0353_23",
+      "aName": "Yul Kwon",
+      "bName": "Sophie Clarke"
+    },
+    {
+      "date": "2027-06-18",
+      "num": 192,
+      "kind": "returnees",
+      "a": "US0233",
+      "b": "US0406",
+      "aName": "Peih-Gee Law",
+      "bName": "Ciera Eastin"
+    },
+    {
+      "date": "2027-06-19",
+      "num": 193,
+      "kind": "seasons",
+      "a": "S21",
+      "b": "S44",
+      "aName": "Nicaragua",
+      "bName": "44"
+    },
+    {
+      "date": "2027-06-20",
+      "num": 194,
+      "kind": "winners",
+      "a": "US0150_10",
+      "b": "US0166_11",
+      "aName": "Tom Westman",
+      "bName": "Danni Boatwright"
+    },
+    {
+      "date": "2027-06-21",
+      "num": 195,
+      "kind": "returnees",
+      "a": "US0312",
+      "b": "US0464",
+      "aName": "Brenda Lowe",
+      "bName": "Caleb Reynolds"
+    },
+    {
+      "date": "2027-06-22",
+      "num": 196,
+      "kind": "seasons",
+      "a": "S26",
+      "b": "S1",
+      "aName": "Caramoan",
+      "bName": "Borneo"
+    },
+    {
+      "date": "2027-06-23",
+      "num": 197,
+      "kind": "winners",
+      "a": "US0197_16",
+      "b": "US0498_33",
+      "aName": "Parvati Shallow",
+      "bName": "Adam Klein"
+    },
+    {
+      "date": "2027-06-24",
+      "num": 198,
+      "kind": "returnees",
+      "a": "US0263",
+      "b": "US0125",
+      "aName": "Jessica Kiper",
+      "bName": "Ami Cusack"
+    },
+    {
+      "date": "2027-06-25",
+      "num": 199,
+      "kind": "seasons",
+      "a": "S10",
+      "b": "S2",
+      "aName": "Palau",
+      "bName": "The Australian Outback"
+    },
+    {
+      "date": "2027-06-26",
+      "num": 200,
+      "kind": "winners",
+      "a": "US0478_32",
+      "b": "US0559_38",
+      "aName": "Michele Fitzgerald",
+      "bName": "Chris Underwood"
+    },
+    {
+      "date": "2027-06-27",
+      "num": 201,
+      "kind": "returnees",
+      "a": "US0322",
+      "b": "US0453",
+      "aName": "Francesca Hogi",
+      "bName": "Shirin Oskooi"
+    },
+    {
+      "date": "2027-06-28",
+      "num": 202,
+      "kind": "seasons",
+      "a": "S4",
+      "b": "S19",
+      "aName": "Marquesas",
+      "bName": "Samoa"
+    },
+    {
+      "date": "2027-06-29",
+      "num": 203,
+      "kind": "winners",
+      "a": "US0027_8",
+      "b": "US0726_48",
+      "aName": "Amber Brkich",
+      "bName": "Kyle Fraser"
+    },
+    {
+      "date": "2027-06-30",
+      "num": 204,
+      "kind": "returnees",
+      "a": "US0485",
+      "b": "US0062",
+      "aName": "Michaela Bradshaw",
+      "bName": "Kathy Vavrick-O'Brien"
+    },
+    {
+      "date": "2027-07-01",
+      "num": 205,
+      "kind": "seasons",
+      "a": "S8",
+      "b": "S11",
+      "aName": "All-Stars",
+      "bName": "Guatemala"
+    },
+    {
+      "date": "2027-07-02",
+      "num": 206,
+      "kind": "winners",
+      "a": "US0707_47",
+      "b": "US0424_40",
+      "aName": "Rachel LaMont",
+      "bName": "Tony Vlachos"
+    },
+    {
+      "date": "2027-07-03",
+      "num": 207,
+      "kind": "returnees",
+      "a": "US0024",
+      "b": "US0127",
+      "aName": "Alicia Calaway",
+      "bName": "Eliza Orlins"
+    },
+    {
+      "date": "2027-07-04",
+      "num": 208,
+      "kind": "seasons",
+      "a": "S46",
+      "b": "S45",
+      "aName": "46",
+      "bName": "45"
+    },
+    {
+      "date": "2027-07-05",
+      "num": 209,
+      "kind": "winners",
+      "a": "US0619_42",
+      "b": "US0386_25",
+      "aName": "Maryanne Oketch",
+      "bName": "Denise Stapley"
+    },
+    {
+      "date": "2027-07-06",
+      "num": 210,
+      "kind": "returnees",
+      "a": "US0422",
+      "b": "US0013",
+      "aName": "Kassandra McQuillen",
+      "bName": "Susan Hawk"
+    },
+    {
+      "date": "2027-07-07",
+      "num": 211,
+      "kind": "seasons",
+      "a": "S3",
+      "b": "S41",
+      "aName": "Africa",
+      "bName": "41"
+    },
+    {
+      "date": "2027-07-08",
+      "num": 212,
+      "kind": "winners",
+      "a": "US0281_18",
+      "b": "US0433_31",
+      "aName": "James Thomas Jr.",
+      "bName": "Jeremy Collins"
+    },
+    {
+      "date": "2027-07-09",
+      "num": 213,
+      "kind": "returnees",
+      "a": "US0180",
+      "b": "US0195",
+      "aName": "Terry Deitz",
+      "bName": "Candice Cody"
+    },
+    {
+      "date": "2027-07-10",
+      "num": 214,
+      "kind": "seasons",
+      "a": "S32",
+      "b": "S28",
+      "aName": "Kaoh Rong",
+      "bName": "Cagayan"
+    },
+    {
+      "date": "2027-07-11",
+      "num": 215,
+      "kind": "winners",
+      "a": "US0130_9",
+      "b": "US0414_34",
+      "aName": "Chris Daugherty",
+      "bName": "Sarah Lacina"
+    },
+    {
+      "date": "2027-07-12",
+      "num": 216,
+      "kind": "returnees",
+      "a": "US0107",
+      "b": "US0196",
+      "aName": "Rupert Boneham",
+      "bName": "Jonathan Penner"
+    },
+    {
+      "date": "2027-07-13",
+      "num": 217,
+      "kind": "seasons",
+      "a": "S30",
+      "b": "S18",
+      "aName": "Worlds Apart",
+      "bName": "Tocantins"
+    },
+    {
+      "date": "2027-07-14",
+      "num": 218,
+      "kind": "winners",
+      "a": "US0442_29",
+      "b": "US0237_15",
+      "aName": "Natalie Anderson",
+      "bName": "Todd Herzog"
+    },
+    {
+      "date": "2027-07-15",
+      "num": 219,
+      "kind": "returnees",
+      "a": "US0014",
+      "b": "US0141",
+      "aName": "Rudy Boesch",
+      "bName": "Bobby Jon Drinkard"
+    },
+    {
+      "date": "2027-07-16",
+      "num": 220,
+      "kind": "seasons",
+      "a": "S39",
+      "b": "S33",
+      "aName": "Island of the Idols",
+      "bName": "Millennials vs. Gen X"
+    },
+    {
+      "date": "2027-07-17",
+      "num": 221,
+      "kind": "winners",
+      "a": "US0265_17",
+      "b": "US0016_1",
+      "aName": "Robert Crowley",
+      "bName": "Richard Hatch"
+    },
+    {
+      "date": "2027-07-18",
+      "num": 222,
+      "kind": "returnees",
+      "a": "US0295",
+      "b": "US0045",
+      "aName": "Monica Padilla",
+      "bName": "Tom Buchanan"
+    },
+    {
+      "date": "2027-07-19",
+      "num": 223,
+      "kind": "seasons",
+      "a": "S42",
+      "b": "S25",
+      "aName": "42",
+      "bName": "Philippines"
+    },
+    {
+      "date": "2027-07-20",
+      "num": 224,
+      "kind": "winners",
+      "a": "US0080_5",
+      "b": "US0594_41",
+      "aName": "Brian Heidik",
+      "bName": "Erika Casupanan"
+    },
+    {
+      "date": "2027-07-21",
+      "num": 225,
+      "kind": "returnees",
+      "a": "US0657",
+      "b": "US0025",
+      "aName": "Bruce Perreault",
+      "bName": "Jerri Manthey"
+    },
+    {
+      "date": "2027-07-22",
+      "num": 226,
+      "kind": "seasons",
+      "a": "S17",
+      "b": "S2",
+      "aName": "Gabon",
+      "bName": "The Australian Outback"
+    },
+    {
+      "date": "2027-07-23",
+      "num": 227,
+      "kind": "winners",
+      "a": "US0516_35",
+      "b": "US0048_3",
+      "aName": "Ben Driebergen",
+      "bName": "Ethan Zohn"
+    },
+    {
+      "date": "2027-07-24",
+      "num": 228,
+      "kind": "returnees",
+      "a": "US0259",
+      "b": "US0235",
+      "aName": "Corinne Kaplan",
+      "bName": "Amanda Kimmel"
+    },
+    {
+      "date": "2027-07-25",
+      "num": 229,
+      "kind": "seasons",
+      "a": "S10",
+      "b": "S12",
+      "aName": "Palau",
+      "bName": "Panama"
+    },
+    {
+      "date": "2027-07-26",
+      "num": 230,
+      "kind": "winners",
+      "a": "US0274_27",
+      "b": "US0301_19",
+      "aName": "Tyson Apostol",
+      "bName": "Natalie White"
+    },
+    {
+      "date": "2027-07-27",
+      "num": 231,
+      "kind": "returnees",
+      "a": "US0111",
+      "b": "US0023",
+      "aName": "Jon Dalton",
+      "bName": "Jeff Varner"
+    },
+    {
+      "date": "2027-07-28",
+      "num": 232,
+      "kind": "seasons",
+      "a": "S19",
+      "b": "S24",
+      "aName": "Samoa",
+      "bName": "One World"
+    },
+    {
+      "date": "2027-07-29",
+      "num": 233,
+      "kind": "winners",
+      "a": "US0371_24",
+      "b": "US0182_12",
+      "aName": "Kim Spradlin",
+      "bName": "Aras Baskauskas"
+    },
+    {
+      "date": "2027-07-30",
+      "num": 234,
+      "kind": "returnees",
+      "a": "US0350",
+      "b": "US0071",
+      "aName": "Brandon Hantz",
+      "bName": "Shii Ann Huang"
+    },
+    {
+      "date": "2027-07-31",
+      "num": 235,
+      "kind": "seasons",
+      "a": "S4",
+      "b": "S6",
+      "aName": "Marquesas",
+      "bName": "The Amazon"
+    },
+    {
+      "date": "2027-08-01",
+      "num": 236,
+      "kind": "winners",
+      "a": "US0032_2",
+      "b": "US0559_38",
+      "aName": "Tina Wesson",
+      "bName": "Chris Underwood"
+    },
+    {
+      "date": "2027-08-02",
+      "num": 237,
+      "kind": "returnees",
+      "a": "US0358",
+      "b": "US0046",
+      "aName": "Monica Culpepper",
+      "bName": "Lex van den Berghe"
+    },
+    {
+      "date": "2027-08-03",
+      "num": 238,
+      "kind": "seasons",
+      "a": "S22",
+      "b": "S8",
+      "aName": "Redemption Island",
+      "bName": "All-Stars"
+    },
+    {
+      "date": "2027-08-04",
+      "num": 239,
+      "kind": "winners",
+      "a": "US0055_22",
+      "b": "US0498_33",
+      "aName": "Rob Mariano",
+      "bName": "Adam Klein"
+    },
+    {
+      "date": "2027-08-05",
+      "num": 240,
+      "kind": "returnees",
+      "a": "US0365",
+      "b": "US0406",
+      "aName": "Kat Edorsson",
+      "bName": "Ciera Eastin"
+    },
+    {
+      "date": "2027-08-06",
+      "num": 241,
+      "kind": "seasons",
+      "a": "S31",
+      "b": "S38",
+      "aName": "Cambodia",
+      "bName": "Edge of Extinction"
+    },
+    {
+      "date": "2027-08-07",
+      "num": 242,
+      "kind": "winners",
+      "a": "US0386_25",
+      "b": "US0478_32",
+      "aName": "Denise Stapley",
+      "bName": "Michele Fitzgerald"
+    },
+    {
+      "date": "2027-08-08",
+      "num": 243,
+      "kind": "returnees",
+      "a": "US0280",
+      "b": "US0180",
+      "aName": "Stephen Fishbach",
+      "bName": "Terry Deitz"
+    },
+    {
+      "date": "2027-08-09",
+      "num": 244,
+      "kind": "seasons",
+      "a": "S14",
+      "b": "S1",
+      "aName": "Fiji",
+      "bName": "Borneo"
+    },
+    {
+      "date": "2027-08-10",
+      "num": 245,
+      "kind": "winners",
+      "a": "US0442_29",
+      "b": "US0666_45",
+      "aName": "Natalie Anderson",
+      "bName": "Dee Valladares"
+    },
+    {
+      "date": "2027-08-11",
+      "num": 246,
+      "kind": "returnees",
+      "a": "US0024",
+      "b": "US0015",
+      "aName": "Alicia Calaway",
+      "bName": "Kelly Wiglesworth"
+    },
+    {
+      "date": "2027-08-12",
+      "num": 247,
+      "kind": "seasons",
+      "a": "S41",
+      "b": "S30",
+      "aName": "41",
+      "bName": "Worlds Apart"
+    },
+    {
+      "date": "2027-08-13",
+      "num": 248,
+      "kind": "winners",
+      "a": "US0016_1",
+      "b": "US0281_18",
+      "aName": "Richard Hatch",
+      "bName": "James Thomas Jr."
+    },
+    {
+      "date": "2027-08-14",
+      "num": 249,
+      "kind": "returnees",
+      "a": "US0419",
+      "b": "US0062",
+      "aName": "Latasha Fox",
+      "bName": "Kathy Vavrick-O'Brien"
+    },
+    {
+      "date": "2027-08-15",
+      "num": 250,
+      "kind": "seasons",
+      "a": "S25",
+      "b": "S32",
+      "aName": "Philippines",
+      "bName": "Kaoh Rong"
+    },
+    {
+      "date": "2027-08-16",
+      "num": 251,
+      "kind": "winners",
+      "a": "US0662_44",
+      "b": "US0726_48",
+      "aName": "Yam Yam Arocho",
+      "bName": "Kyle Fraser"
+    },
+    {
+      "date": "2027-08-17",
+      "num": 252,
+      "kind": "returnees",
+      "a": "US0107",
+      "b": "US0246",
+      "aName": "Rupert Boneham",
+      "bName": "Erik Reichenbach"
+    },
+    {
+      "date": "2027-08-18",
+      "num": 253,
+      "kind": "seasons",
+      "a": "S45",
+      "b": "S48",
+      "aName": "45",
+      "bName": "48"
+    },
+    {
+      "date": "2027-08-19",
+      "num": 254,
+      "kind": "winners",
+      "a": "US0353_23",
+      "b": "US0619_42",
+      "aName": "Sophie Clarke",
+      "bName": "Maryanne Oketch"
+    },
+    {
+      "date": "2027-08-20",
+      "num": 255,
+      "kind": "returnees",
+      "a": "US0402",
+      "b": "US0141",
+      "aName": "Vytas Baskauskas",
+      "bName": "Bobby Jon Drinkard"
+    },
+    {
+      "date": "2027-08-21",
+      "num": 256,
+      "kind": "seasons",
+      "a": "S33",
+      "b": "S7",
+      "aName": "Millennials vs. Gen X",
+      "bName": "Pearl Islands"
+    },
+    {
+      "date": "2027-08-22",
+      "num": 257,
+      "kind": "winners",
+      "a": "US0064_4",
+      "b": "US0048_3",
+      "aName": "Vecepia Towery",
+      "bName": "Ethan Zohn"
+    },
+    {
+      "date": "2027-08-23",
+      "num": 258,
+      "kind": "returnees",
+      "a": "US0333",
+      "b": "US0022",
+      "aName": "Andrea Boehlke",
+      "bName": "Michael Skupin"
+    },
+    {
+      "date": "2027-08-24",
+      "num": 259,
+      "kind": "seasons",
+      "a": "S42",
+      "b": "S9",
+      "aName": "42",
+      "bName": "Vanuatu"
+    },
+    {
+      "date": "2027-08-25",
+      "num": 260,
+      "kind": "winners",
+      "a": "US0536_36",
+      "b": "US0197_16",
+      "aName": "Wendell Holland",
+      "bName": "Parvati Shallow"
+    },
+    {
+      "date": "2027-08-26",
+      "num": 261,
+      "kind": "returnees",
+      "a": "US0025",
+      "b": "US0023",
+      "aName": "Jerri Manthey",
+      "bName": "Jeff Varner"
+    },
+    {
+      "date": "2027-08-27",
+      "num": 262,
+      "kind": "seasons",
+      "a": "S17",
+      "b": "S4",
+      "aName": "Gabon",
+      "bName": "Marquesas"
+    },
+    {
+      "date": "2027-08-28",
+      "num": 263,
+      "kind": "winners",
+      "a": "US0687_46",
+      "b": "US0516_35",
+      "aName": "Kenzie Petty",
+      "bName": "Ben Driebergen"
+    },
+    {
+      "date": "2027-08-29",
+      "num": 264,
+      "kind": "returnees",
+      "a": "US0258",
+      "b": "US0657",
+      "aName": "Randy Bailey",
+      "bName": "Bruce Perreault"
+    },
+    {
+      "date": "2027-08-30",
+      "num": 265,
+      "kind": "seasons",
+      "a": "S39",
+      "b": "S15",
+      "aName": "Island of the Idols",
+      "bName": "China"
+    },
+    {
+      "date": "2027-08-31",
+      "num": 266,
+      "kind": "winners",
+      "a": "US0265_17",
+      "b": "US0055_22",
+      "aName": "Robert Crowley",
+      "bName": "Rob Mariano"
+    },
+    {
+      "date": "2027-09-01",
+      "num": 267,
+      "kind": "returnees",
+      "a": "US0383",
+      "b": "US0236",
+      "aName": "Abi-Maria Gomes",
+      "bName": "Courtney Yates"
+    },
+    {
+      "date": "2027-09-02",
+      "num": 268,
+      "kind": "seasons",
+      "a": "S27",
+      "b": "S8",
+      "aName": "Blood vs. Water",
+      "bName": "All-Stars"
+    },
+    {
+      "date": "2027-09-03",
+      "num": 269,
+      "kind": "winners",
+      "a": "US0027_8",
+      "b": "US0166_11",
+      "aName": "Amber Brkich",
+      "bName": "Danni Boatwright"
+    },
+    {
+      "date": "2027-09-04",
+      "num": 270,
+      "kind": "returnees",
+      "a": "US0295",
+      "b": "US0231",
+      "aName": "Monica Padilla",
+      "bName": "James Clement"
+    },
+    {
+      "date": "2027-09-05",
+      "num": 271,
+      "kind": "seasons",
+      "a": "S49",
+      "b": "S2",
+      "aName": "49",
+      "bName": "The Australian Outback"
+    },
+    {
+      "date": "2027-09-06",
+      "num": 272,
+      "kind": "winners",
+      "a": "US0096_6",
+      "b": "US0433_31",
+      "aName": "Jenna Morasca",
+      "bName": "Jeremy Collins"
+    },
+    {
+      "date": "2027-09-07",
+      "num": 273,
+      "kind": "returnees",
+      "a": "US0010",
+      "b": "US0292",
+      "aName": "Gervase Peterson",
+      "bName": "Laura Morett"
+    },
+    {
+      "date": "2027-09-08",
+      "num": 274,
+      "kind": "seasons",
+      "a": "S13",
+      "b": "S38",
+      "aName": "Cook Islands",
+      "bName": "Edge of Extinction"
+    },
+    {
+      "date": "2027-09-09",
+      "num": 275,
+      "kind": "winners",
+      "a": "US0424_40",
+      "b": "US0321_21",
+      "aName": "Tony Vlachos",
+      "bName": "Jud Birza"
+    },
+    {
+      "date": "2027-09-10",
+      "num": 276,
+      "kind": "returnees",
+      "a": "US0423",
+      "b": "US0259",
+      "aName": "Yung Hwang",
+      "bName": "Corinne Kaplan"
+    },
+    {
+      "date": "2027-09-11",
+      "num": 277,
+      "kind": "seasons",
+      "a": "S29",
+      "b": "S21",
+      "aName": "San Juan del Sur",
+      "bName": "Nicaragua"
+    },
+    {
+      "date": "2027-09-12",
+      "num": 278,
+      "kind": "winners",
+      "a": "US0112_20",
+      "b": "US0130_9",
+      "aName": "Sandra Diaz-Twine",
+      "bName": "Chris Daugherty"
+    },
+    {
+      "date": "2027-09-13",
+      "num": 279,
+      "kind": "returnees",
+      "a": "US0312",
+      "b": "US0406",
+      "aName": "Brenda Lowe",
+      "bName": "Ciera Eastin"
+    },
+    {
+      "date": "2027-09-14",
+      "num": 280,
+      "kind": "seasons",
+      "a": "S40",
+      "b": "S18",
+      "aName": "Winners at War",
+      "bName": "Tocantins"
+    },
+    {
+      "date": "2027-09-15",
+      "num": 281,
+      "kind": "winners",
+      "a": "US0353_23",
+      "b": "US0594_41",
+      "aName": "Sophie Clarke",
+      "bName": "Erika Casupanan"
+    },
+    {
+      "date": "2027-09-16",
+      "num": 282,
+      "kind": "returnees",
+      "a": "US0280",
+      "b": "US0384",
+      "aName": "Stephen Fishbach",
+      "bName": "Malcolm Freberg"
+    },
+    {
+      "date": "2027-09-17",
+      "num": 283,
+      "kind": "seasons",
+      "a": "S24",
+      "b": "S7",
+      "aName": "One World",
+      "bName": "Pearl Islands"
+    },
+    {
+      "date": "2027-09-18",
+      "num": 284,
+      "kind": "winners",
+      "a": "US0478_32",
+      "b": "US0221_14",
+      "aName": "Michele Fitzgerald",
+      "bName": "Earl Cole"
+    },
+    {
+      "date": "2027-09-19",
+      "num": 285,
+      "kind": "returnees",
+      "a": "US0021",
+      "b": "US0495",
+      "aName": "Kimmi Kappenberg",
+      "bName": "David Wright"
+    },
+    {
+      "date": "2027-09-20",
+      "num": 286,
+      "kind": "seasons",
+      "a": "S20",
+      "b": "S34",
+      "aName": "Heroes vs. Villains",
+      "bName": "Game Changers"
+    },
+    {
+      "date": "2027-09-21",
+      "num": 287,
+      "kind": "winners",
+      "a": "US0442_29",
+      "b": "US0064_4",
+      "aName": "Natalie Anderson",
+      "bName": "Vecepia Towery"
+    },
+    {
+      "date": "2027-09-22",
+      "num": 288,
+      "kind": "returnees",
+      "a": "US0333",
+      "b": "US0346",
+      "aName": "Andrea Boehlke",
+      "bName": "Dawn Meehan"
+    },
+    {
+      "date": "2027-09-23",
+      "num": 289,
+      "kind": "seasons",
+      "a": "S35",
+      "b": "S10",
+      "aName": "Heroes vs. Healers vs. Hustlers",
+      "bName": "Palau"
+    },
+    {
+      "date": "2027-09-24",
+      "num": 290,
+      "kind": "winners",
+      "a": "US0048_3",
+      "b": "US0707_47",
+      "aName": "Ethan Zohn",
+      "bName": "Rachel LaMont"
+    },
+    {
+      "date": "2027-09-25",
+      "num": 291,
+      "kind": "returnees",
+      "a": "US0453",
+      "b": "US0127",
+      "aName": "Shirin Oskooi",
+      "bName": "Eliza Orlins"
+    },
+    {
+      "date": "2027-09-26",
+      "num": 292,
+      "kind": "seasons",
+      "a": "S45",
+      "b": "S26",
+      "aName": "45",
+      "bName": "Caramoan"
+    },
+    {
+      "date": "2027-09-27",
+      "num": 293,
+      "kind": "winners",
+      "a": "US0619_42",
+      "b": "US0032_2",
+      "aName": "Maryanne Oketch",
+      "bName": "Tina Wesson"
+    },
+    {
+      "date": "2027-09-28",
+      "num": 294,
+      "kind": "returnees",
+      "a": "US0464",
+      "b": "US0180",
+      "aName": "Caleb Reynolds",
+      "bName": "Terry Deitz"
+    },
+    {
+      "date": "2027-09-29",
+      "num": 295,
+      "kind": "seasons",
+      "a": "S23",
+      "b": "S42",
+      "aName": "South Pacific",
+      "bName": "42"
+    },
+    {
+      "date": "2027-09-30",
+      "num": 296,
+      "kind": "winners",
+      "a": "US0027_8",
+      "b": "US0638_43",
+      "aName": "Amber Brkich",
+      "bName": "Mike Gabler"
+    },
+    {
+      "date": "2027-10-01",
+      "num": 297,
+      "kind": "returnees",
+      "a": "US0359",
+      "b": "US0024",
+      "aName": "Colton Cumbie",
+      "bName": "Alicia Calaway"
+    },
+    {
+      "date": "2027-10-02",
+      "num": 298,
+      "kind": "seasons",
+      "a": "S11",
+      "b": "S41",
+      "aName": "Guatemala",
+      "bName": "41"
+    },
+    {
+      "date": "2027-10-03",
+      "num": 299,
+      "kind": "winners",
+      "a": "US0096_6",
+      "b": "US0166_11",
+      "aName": "Jenna Morasca",
+      "bName": "Danni Boatwright"
+    },
+    {
+      "date": "2027-10-04",
+      "num": 300,
+      "kind": "returnees",
+      "a": "US0010",
+      "b": "US0364",
+      "aName": "Gervase Peterson",
+      "bName": "Troy Robertson"
+    },
+    {
+      "date": "2027-10-05",
+      "num": 301,
+      "kind": "seasons",
+      "a": "S39",
+      "b": "S25",
+      "aName": "Island of the Idols",
+      "bName": "Philippines"
+    },
+    {
+      "date": "2027-10-06",
+      "num": 302,
+      "kind": "winners",
+      "a": "US0433_31",
+      "b": "US0590_39",
+      "aName": "Jeremy Collins",
+      "bName": "Tommy Sheehan"
+    },
+    {
+      "date": "2027-10-07",
+      "num": 303,
+      "kind": "returnees",
+      "a": "US0490",
+      "b": "US0476",
+      "aName": "Zeke Smith",
+      "bName": "Tai Trang"
+    },
+    {
+      "date": "2027-10-08",
+      "num": 304,
+      "kind": "seasons",
+      "a": "S46",
+      "b": "S44",
+      "aName": "46",
+      "bName": "44"
+    },
+    {
+      "date": "2027-10-09",
+      "num": 305,
+      "kind": "winners",
+      "a": "US0498_33",
+      "b": "US0747_49",
+      "aName": "Adam Klein",
+      "bName": "Savannah Louie"
+    },
+    {
+      "date": "2027-10-10",
+      "num": 306,
+      "kind": "returnees",
+      "a": "US0125",
+      "b": "US0657",
+      "aName": "Ami Cusack",
+      "bName": "Bruce Perreault"
+    },
+    {
+      "date": "2027-10-11",
+      "num": 307,
+      "kind": "seasons",
+      "a": "S8",
+      "b": "S47",
+      "aName": "All-Stars",
+      "bName": "47"
+    },
+    {
+      "date": "2027-10-12",
+      "num": 308,
+      "kind": "winners",
+      "a": "US0371_24",
+      "b": "US0536_36",
+      "aName": "Kim Spradlin",
+      "bName": "Wendell Holland"
+    },
+    {
+      "date": "2027-10-13",
+      "num": 309,
+      "kind": "returnees",
+      "a": "US0236",
+      "b": "US0023",
+      "aName": "Courtney Yates",
+      "bName": "Jeff Varner"
+    },
+    {
+      "date": "2027-10-14",
+      "num": 310,
+      "kind": "seasons",
+      "a": "S24",
+      "b": "S18",
+      "aName": "One World",
+      "bName": "Tocantins"
+    },
+    {
+      "date": "2027-10-15",
+      "num": 311,
+      "kind": "winners",
+      "a": "US0516_35",
+      "b": "US0112_7",
+      "aName": "Ben Driebergen",
+      "bName": "Sandra Diaz-Twine"
+    },
+    {
+      "date": "2027-10-16",
+      "num": 312,
+      "kind": "returnees",
+      "a": "US0439",
+      "b": "US0402",
+      "aName": "Keith Nale",
+      "bName": "Vytas Baskauskas"
+    },
+    {
+      "date": "2027-10-17",
+      "num": 313,
+      "kind": "seasons",
+      "a": "S30",
+      "b": "S37",
+      "aName": "Worlds Apart",
+      "bName": "David vs. Goliath"
+    },
+    {
+      "date": "2027-10-18",
+      "num": 314,
+      "kind": "winners",
+      "a": "US0348_26",
+      "b": "US0265_17",
+      "aName": "John Cochran",
+      "bName": "Robert Crowley"
+    },
+    {
+      "date": "2027-10-19",
+      "num": 315,
+      "kind": "returnees",
+      "a": "US0235",
+      "b": "US0470",
+      "aName": "Amanda Kimmel",
+      "bName": "Debbie Wanner"
+    },
+    {
+      "date": "2027-10-20",
+      "num": 316,
+      "kind": "seasons",
+      "a": "S13",
+      "b": "S36",
+      "aName": "Cook Islands",
+      "bName": "Ghost Island"
+    },
+    {
+      "date": "2027-10-21",
+      "num": 317,
+      "kind": "winners",
+      "a": "US0182_12",
+      "b": "US0386_25",
+      "aName": "Aras Baskauskas",
+      "bName": "Denise Stapley"
+    },
+    {
+      "date": "2027-10-22",
+      "num": 318,
+      "kind": "returnees",
+      "a": "US0107",
+      "b": "US0288",
+      "aName": "Rupert Boneham",
+      "bName": "Russell Swan"
+    },
+    {
+      "date": "2027-10-23",
+      "num": 319,
+      "kind": "seasons",
+      "a": "S40",
+      "b": "S27",
+      "aName": "Winners at War",
+      "bName": "Blood vs. Water"
+    },
+    {
+      "date": "2027-10-24",
+      "num": 320,
+      "kind": "winners",
+      "a": "US0726_48",
+      "b": "US0281_18",
+      "aName": "Kyle Fraser",
+      "bName": "James Thomas Jr."
+    },
+    {
+      "date": "2027-10-25",
+      "num": 321,
+      "kind": "returnees",
+      "a": "US0421",
+      "b": "US0071",
+      "aName": "Spencer Bledsoe",
+      "bName": "Shii Ann Huang"
+    },
+    {
+      "date": "2027-10-26",
+      "num": 322,
+      "kind": "seasons",
+      "a": "S42",
+      "b": "S10",
+      "aName": "42",
+      "bName": "Palau"
+    },
+    {
+      "date": "2027-10-27",
+      "num": 323,
+      "kind": "winners",
+      "a": "US0556_37",
+      "b": "US0032_2",
+      "aName": "Nick Wilson",
+      "bName": "Tina Wesson"
+    },
+    {
+      "date": "2027-10-28",
+      "num": 324,
+      "kind": "returnees",
+      "a": "US0231",
+      "b": "US0495",
+      "aName": "James Clement",
+      "bName": "David Wright"
+    },
+    {
+      "date": "2027-10-29",
+      "num": 325,
+      "kind": "seasons",
+      "a": "S9",
+      "b": "S31",
+      "aName": "Vanuatu",
+      "bName": "Cambodia"
+    },
+    {
+      "date": "2027-10-30",
+      "num": 326,
+      "kind": "winners",
+      "a": "US0130_9",
+      "b": "US0027_8",
+      "aName": "Chris Daugherty",
+      "bName": "Amber Brkich"
+    },
+    {
+      "date": "2027-10-31",
+      "num": 327,
+      "kind": "returnees",
+      "a": "US0453",
+      "b": "US0010",
+      "aName": "Shirin Oskooi",
+      "bName": "Gervase Peterson"
+    },
+    {
+      "date": "2027-11-01",
+      "num": 328,
+      "kind": "seasons",
+      "a": "S14",
+      "b": "S7",
+      "aName": "Fiji",
+      "bName": "Pearl Islands"
+    },
+    {
+      "date": "2027-11-02",
+      "num": 329,
+      "kind": "winners",
+      "a": "US0353_23",
+      "b": "US0687_46",
+      "aName": "Sophie Clarke",
+      "bName": "Kenzie Petty"
+    },
+    {
+      "date": "2027-11-03",
+      "num": 330,
+      "kind": "returnees",
+      "a": "US0450",
+      "b": "US0451",
+      "aName": "Hali Ford",
+      "bName": "Joe Anglim"
+    },
+    {
+      "date": "2027-11-04",
+      "num": 331,
+      "kind": "seasons",
+      "a": "S2",
+      "b": "S44",
+      "aName": "The Australian Outback",
+      "bName": "44"
+    },
+    {
+      "date": "2027-11-05",
+      "num": 332,
+      "kind": "winners",
+      "a": "US0460_30",
+      "b": "US0433_31",
+      "aName": "Mike Holloway",
+      "bName": "Jeremy Collins"
+    },
+    {
+      "date": "2027-11-06",
+      "num": 333,
+      "kind": "returnees",
+      "a": "US0180",
+      "b": "US0401",
+      "aName": "Terry Deitz",
+      "bName": "Brad Culpepper"
+    },
+    {
+      "date": "2027-11-07",
+      "num": 334,
+      "kind": "seasons",
+      "a": "S16",
+      "b": "S41",
+      "aName": "Micronesia",
+      "bName": "41"
+    },
+    {
+      "date": "2027-11-08",
+      "num": 335,
+      "kind": "winners",
+      "a": "US0301_19",
+      "b": "US0424_28",
+      "aName": "Natalie White",
+      "bName": "Tony Vlachos"
+    },
+    {
+      "date": "2027-11-09",
+      "num": 336,
+      "kind": "returnees",
+      "a": "US0094",
+      "b": "US0322",
+      "aName": "Rob Cesternino",
+      "bName": "Francesca Hogi"
+    },
+    {
+      "date": "2027-11-10",
+      "num": 337,
+      "kind": "seasons",
+      "a": "S35",
+      "b": "S48",
+      "aName": "Heroes vs. Healers vs. Hustlers",
+      "bName": "48"
+    },
+    {
+      "date": "2027-11-11",
+      "num": 338,
+      "kind": "winners",
+      "a": "US0096_6",
+      "b": "US0080_5",
+      "aName": "Jenna Morasca",
+      "bName": "Brian Heidik"
+    },
+    {
+      "date": "2027-11-12",
+      "num": 339,
+      "kind": "returnees",
+      "a": "US0423",
+      "b": "US0246",
+      "aName": "Yung Hwang",
+      "bName": "Erik Reichenbach"
+    },
+    {
+      "date": "2027-11-13",
+      "num": 340,
+      "kind": "seasons",
+      "a": "S45",
+      "b": "S8",
+      "aName": "45",
+      "bName": "All-Stars"
+    },
+    {
+      "date": "2027-11-14",
+      "num": 341,
+      "kind": "winners",
+      "a": "US0424_40",
+      "b": "US0516_35",
+      "aName": "Tony Vlachos",
+      "bName": "Ben Driebergen"
+    },
+    {
+      "date": "2027-11-15",
+      "num": 342,
+      "kind": "returnees",
+      "a": "US0021",
+      "b": "US0022",
+      "aName": "Kimmi Kappenberg",
+      "bName": "Michael Skupin"
+    },
+    {
+      "date": "2027-11-16",
+      "num": 343,
+      "kind": "seasons",
+      "a": "S15",
+      "b": "S32",
+      "aName": "China",
+      "bName": "Kaoh Rong"
+    },
+    {
+      "date": "2027-11-17",
+      "num": 344,
+      "kind": "winners",
+      "a": "US0202_13",
+      "b": "US0666_45",
+      "aName": "Yul Kwon",
+      "bName": "Dee Valladares"
+    },
+    {
+      "date": "2027-11-18",
+      "num": 345,
+      "kind": "returnees",
+      "a": "US0258",
+      "b": "US0236",
+      "aName": "Randy Bailey",
+      "bName": "Courtney Yates"
+    },
+    {
+      "date": "2027-11-19",
+      "num": 346,
+      "kind": "seasons",
+      "a": "S18",
+      "b": "S43",
+      "aName": "Tocantins",
+      "bName": "43"
+    },
+    {
+      "date": "2027-11-20",
+      "num": 347,
+      "kind": "winners",
+      "a": "US0498_33",
+      "b": "US0386_25",
+      "aName": "Adam Klein",
+      "bName": "Denise Stapley"
+    },
+    {
+      "date": "2027-11-21",
+      "num": 348,
+      "kind": "returnees",
+      "a": "US0125",
+      "b": "US0406",
+      "aName": "Ami Cusack",
+      "bName": "Ciera Eastin"
+    },
+    {
+      "date": "2027-11-22",
+      "num": 349,
+      "kind": "seasons",
+      "a": "S12",
+      "b": "S27",
+      "aName": "Panama",
+      "bName": "Blood vs. Water"
+    },
+    {
+      "date": "2027-11-23",
+      "num": 350,
+      "kind": "winners",
+      "a": "US0048_3",
+      "b": "US0747_49",
+      "aName": "Ethan Zohn",
+      "bName": "Savannah Louie"
+    },
+    {
+      "date": "2027-11-24",
+      "num": 351,
+      "kind": "returnees",
+      "a": "US0295",
+      "b": "US0419",
+      "aName": "Monica Padilla",
+      "bName": "Latasha Fox"
+    },
+    {
+      "date": "2027-11-25",
+      "num": 352,
+      "kind": "seasons",
+      "a": "S34",
+      "b": "S33",
+      "aName": "Game Changers",
+      "bName": "Millennials vs. Gen X"
+    },
+    {
+      "date": "2027-11-26",
+      "num": 353,
+      "kind": "winners",
+      "a": "US0027_8",
+      "b": "US0221_14",
+      "aName": "Amber Brkich",
+      "bName": "Earl Cole"
+    },
+    {
+      "date": "2027-11-27",
+      "num": 354,
+      "kind": "returnees",
+      "a": "US0464",
+      "b": "US0337",
+      "aName": "Caleb Reynolds",
+      "bName": "Phillip Sheppard"
+    },
+    {
+      "date": "2027-11-28",
+      "num": 355,
+      "kind": "seasons",
+      "a": "S38",
+      "b": "S20",
+      "aName": "Edge of Extinction",
+      "bName": "Heroes vs. Villains"
+    },
+    {
+      "date": "2027-11-29",
+      "num": 356,
+      "kind": "winners",
+      "a": "US0016_1",
+      "b": "US0556_37",
+      "aName": "Richard Hatch",
+      "bName": "Nick Wilson"
+    },
+    {
+      "date": "2027-11-30",
+      "num": 357,
+      "kind": "returnees",
+      "a": "US0470",
+      "b": "US0046",
+      "aName": "Debbie Wanner",
+      "bName": "Lex van den Berghe"
+    },
+    {
+      "date": "2027-12-01",
+      "num": 358,
+      "kind": "seasons",
+      "a": "S11",
+      "b": "S44",
+      "aName": "Guatemala",
+      "bName": "44"
+    },
+    {
+      "date": "2027-12-02",
+      "num": 359,
+      "kind": "winners",
+      "a": "US0055_22",
+      "b": "US0112_20",
+      "aName": "Rob Mariano",
+      "bName": "Sandra Diaz-Twine"
+    },
+    {
+      "date": "2027-12-03",
+      "num": 360,
+      "kind": "returnees",
+      "a": "US0402",
+      "b": "US0451",
+      "aName": "Vytas Baskauskas",
+      "bName": "Joe Anglim"
+    },
+    {
+      "date": "2027-12-04",
+      "num": 361,
+      "kind": "seasons",
+      "a": "S16",
+      "b": "S21",
+      "aName": "Micronesia",
+      "bName": "Nicaragua"
+    },
+    {
+      "date": "2027-12-05",
+      "num": 362,
+      "kind": "winners",
+      "a": "US0032_2",
+      "b": "US0265_17",
+      "aName": "Tina Wesson",
+      "bName": "Robert Crowley"
+    },
+    {
+      "date": "2027-12-06",
+      "num": 363,
+      "kind": "returnees",
+      "a": "US0218",
+      "b": "US0476",
+      "aName": "Yau-Man Chan",
+      "bName": "Tai Trang"
+    },
+    {
+      "date": "2027-12-07",
+      "num": 364,
+      "kind": "seasons",
+      "a": "S47",
+      "b": "S1",
+      "aName": "47",
+      "bName": "Borneo"
+    },
+    {
+      "date": "2027-12-08",
+      "num": 365,
+      "kind": "winners",
+      "a": "US0594_41",
+      "b": "US0536_36",
+      "aName": "Erika Casupanan",
+      "bName": "Wendell Holland"
+    }
+  ]
+}

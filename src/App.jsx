@@ -4,7 +4,7 @@ import CSS, { POLISH_CSS, TAB_CSS, SUBTAB_CSS, PRIVACY_CSS, STATS_PAGE_CSS, ABOU
 import NavBar from "./components/NavBar";
 import BBNavBar from "./components/BBNavBar";
 import RankNavBar from "./components/RankNavBar";
-import { isRankUnlocked } from "./shared/rankStorage";
+import { isNewLook, LAUNCHED, BB_RANK_LAUNCHED } from "./shared/flags";
 import Footer from "./components/Footer";
 import Ramp from "./components/RAMP";
 import Daily from "./pages/Daily";
@@ -64,7 +64,7 @@ export default function App() {
   const [showConnectionsAnnouncement, setShowConnectionsAnnouncement] = useState(false);
   const [showBBS28Announcement, setShowBBS28Announcement] = useState(false);
   const [showCommunityAnnouncement, setShowCommunityAnnouncement] = useState(false);
-  const [rankUnlocked, setRankUnlocked] = useState(isRankUnlocked);
+  const [newLook, setNewLook] = useState(isNewLook);
   const navigate = useNavigate();
   const location = useLocation();
   const isBB = location.pathname === "/bb" || location.pathname.startsWith("/bb/");
@@ -89,7 +89,7 @@ export default function App() {
   }, [isBB]);
 
   useEffect(() => {
-    const onUnlock = () => setRankUnlocked(true);
+    const onUnlock = () => setNewLook(true);
     window.addEventListener("rank-unlock", onUnlock);
     return () => window.removeEventListener("rank-unlock", onUnlock);
   }, []);
@@ -214,11 +214,13 @@ export default function App() {
       <style>{CSS}</style>
       <style>{TAB_CSS}{SUBTAB_CSS}{PRIVACY_CSS}{STATS_PAGE_CSS}{ABOUT_CSS}{FOOTER_CSS}{RECALL_CSS}{SANDWICH_CSS}{CONNECTIONS_CSS}{POLISH_CSS}</style>
       <style>{lightMode ? "body{background:#f5f0e8}" : "body{background:#0a0a0a}"}</style>
-      <div className={`${lightMode ? "light" : ""}${isBB ? " bb-theme" : ""}`}>
+      {/* New look: room under the footer so the last links can scroll clear of the mobile anchor ad. */}
+      {newLook && <style>{".site-shell{padding-bottom:calc(96px + env(safe-area-inset-bottom))}"}</style>}
+      <div className={`site-shell ${lightMode ? "light" : ""}${isBB ? " bb-theme" : ""}`}>
 
         <Ramp PUB_ID={PUB_ID} WEBSITE_ID={WEBSITE_ID} />
 
-        {rankUnlocked ? (
+        {newLook ? (
           <RankNavBar
             isBB={isBB}
             lightMode={lightMode}
@@ -269,8 +271,8 @@ export default function App() {
             <Route path="/connections/community"     element={<Connections colorblind={colorblind} />} />
             <Route path="/connections/stats" element={<Navigate to="/stats?tab=connections" replace />} />
             <Route path="/connections/faq"           element={<ConnectionsFAQ />} />
-            <Route path="/rank/*" element={<RankGate><Rank contestants={contestants} /></RankGate>} />
-            <Route path="/bb/rank/*" element={<RankGate><Rank show="bb" /></RankGate>} />
+            <Route path="/rank/*" element={<RankGate open={LAUNCHED}><Rank contestants={contestants} /></RankGate>} />
+            <Route path="/bb/rank/*" element={<RankGate open={BB_RANK_LAUNCHED}><Rank show="bb" /></RankGate>} />
             <Route path="/bb"           element={<BB colorblind={colorblind} />} />
             <Route path="/bb/archive"   element={<BB colorblind={colorblind} />} />
             <Route path="/bb/unlimited" element={<BB colorblind={colorblind} />} />

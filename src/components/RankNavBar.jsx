@@ -1,6 +1,21 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { otherShowPath } from "../shared/rankShow";
+import { BB_RANK_LAUNCHED } from "../shared/flags";
+import { doneToday } from "../shared/upNext";
+import { dailyNumber, etToday, streakOf } from "../shared/rank";
+import { loadDailyVotes } from "../shared/rankStorage";
+import { track } from "../shared/track";
+
+// The Rank card's line: today's poll status and streak (Survivor's daily poll).
+function rankStatus(fallback) {
+  const num = dailyNumber(etToday());
+  if (num < 1) return fallback; // before the first matchup
+  const votes = loadDailyVotes("");
+  const streak = streakOf(votes, num);
+  if (votes[num] != null) return `Today's matchup ✓${streak > 1 ? ` · 🔥 ${streak}-day streak` : ""}`;
+  return streak > 0 ? `Vote today to keep your ${streak}-day streak` : "Vote on today's matchup";
+}
 
 // Experimental nav shown only to visitors who unlocked Rank (see App.jsx).
 // Mobile first: slim top bar + one menu sheet. Desktop also gets inline links.
@@ -39,7 +54,11 @@ export default function RankNavBar({ isBB, lightMode, onToggleLight, colorblind,
   const [open, setOpen] = useState(false);
   const keepOpen = useRef(false); // switching shows from the menu keeps it open
   const s = SHOWS[isBB ? "bb" : "sv"];
-  const swapTo = otherShowPath(location.pathname);
+  const swapTo = otherShowPath(location.pathname, BB_RANK_LAUNCHED);
+  const hasRank = !isBB || BB_RANK_LAUNCHED;
+  // Read when the sheet opens, so marks and streak are fresh without polling.
+  const done = useMemo(() => (open ? doneToday(isBB ? "bb" : "sv") : new Map()), [open, isBB]);
+  const rankLine = useMemo(() => (open && !isBB ? rankStatus(s.rankBlurb) : s.rankBlurb), [open, isBB, s.rankBlurb]);
 
   useEffect(() => {
     if (keepOpen.current) keepOpen.current = false;
@@ -68,7 +87,7 @@ export default function RankNavBar({ isBB, lightMode, onToggleLight, colorblind,
           {s.games.map(g => (
             <NavLink key={g.to} to={g.to} className={`rnav-inline-link${active(g) ? " on" : ""}`}>{g.name}</NavLink>
           ))}
-          <NavLink to={s.rank} className={`rnav-inline-link rank${location.pathname.startsWith(s.rank) ? " on" : ""}`}>Rank</NavLink>
+          {hasRank && <NavLink to={s.rank} className={`rnav-inline-link rank${inRank ? " on" : ""}`}>Rank</NavLink>}
         </nav>
 
         <div className="rnav-actions">
@@ -84,7 +103,7 @@ export default function RankNavBar({ isBB, lightMode, onToggleLight, colorblind,
             className={`rnav-icon rnav-burger${open ? " x" : ""}`}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            onClick={() => setOpen(o => !o)}
+            onClick={() => { if (!open) track("nav_open", { from: location.pathname }); setOpen(o => !o); }}
           ><span /><span /></button>
         </div>
       </header>
@@ -92,7 +111,12 @@ export default function RankNavBar({ isBB, lightMode, onToggleLight, colorblind,
       <div className={`rnav-scrim${open ? " open" : ""}`} onClick={() => setOpen(false)} />
       {/* Any link closes the sheet, even one to the page you're on (e.g. Daily right after switching shows). */}
       <div className={`rnav-sheet${open ? " open" : ""}`} role="dialog" aria-modal="true" aria-label="Menu" inert={!open}
-        onClick={e => { if (e.target.closest("a")) setOpen(false); }}>
+        onClick={e => {
+          const a = e.target.closest("a");
+          if (!a) return;
+          track("nav_click", { from: location.pathname, to: a.getAttribute("href") });
+          setOpen(false);
+        }}>
         <div className="rnav-seg" role="tablist">
           {[false, true].map(bb => (
             <button key={bb} role="tab" aria-selected={isBB === bb} className={isBB === bb ? "on" : ""}
@@ -103,12 +127,14 @@ export default function RankNavBar({ isBB, lightMode, onToggleLight, colorblind,
           <span className="rnav-seg-pill" style={{ transform: `translateX(${isBB ? 100 : 0}%)` }} />
         </div>
 
-        <NavLink to={s.rank} className={`rnav-rank${inRank ? " on" : ""}`} style={{ "--i": 0 }}>
-          <span className="rnav-tag">NEW</span>
-          <span className="rnav-rank-title">RANK</span>
-          <span className="rnav-blurb">{s.rankBlurb}</span>
-          <span className="rnav-arrow">→</span>
-        </NavLink>
+        {hasRank && (
+          <NavLink to={s.rank} className={`rnav-rank${inRank ? " on" : ""}`} style={{ "--i": 0 }}>
+            <span className="rnav-tag">NEW</span>
+            <span className="rnav-rank-title">RANK</span>
+            <span className="rnav-blurb">{rankLine}</span>
+            <span className="rnav-arrow">→</span>
+          </NavLink>
+        )}
 
         <NavLink to={s.stats} className={`rnav-statcard${location.pathname === s.stats ? " on" : ""}`} style={{ "--i": 1 }}>
           <svg className="rnav-statcard-icon" width="22" height="22" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
@@ -125,7 +151,10 @@ export default function RankNavBar({ isBB, lightMode, onToggleLight, colorblind,
         <div className="rnav-grid">
           {s.games.map((g, i) => (
             <NavLink key={g.to} to={g.to} className={`rnav-tile${active(g) ? " on" : ""}`} style={{ "--i": i + 1 }}>
-              <span className="rnav-tile-name">{g.name}</span>
+              <span className="rnav-tile-name">
+                {g.name}
+                {done.get(g.to) && <span className="rnav-done" aria-label="done today">✓</span>}
+              </span>
               <span className="rnav-blurb">{g.blurb}</span>
             </NavLink>
           ))}
@@ -268,7 +297,8 @@ const RNAV_CSS = `
   }
   .rnav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
   .rnav-tile { padding: 12px 14px; min-height: 64px; }
-  .rnav-tile-name { font: 600 15px 'DM Sans', sans-serif; }
+  .rnav-tile-name { display: flex; align-items: baseline; gap: 6px; font: 600 15px 'DM Sans', sans-serif; }
+  .rnav-done { margin-left: auto; color: #4aaa4a; font-weight: 700; }
   .rnav-blurb { font: 400 12.5px 'DM Sans', sans-serif; color: var(--text3); margin-top: 2px; }
 
   .rnav-settings { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }

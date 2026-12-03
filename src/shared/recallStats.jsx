@@ -4,7 +4,7 @@ import {
   loadAllBBRecallDailyResults, loadBBRecallUnlimitedHistory,
 } from "./storage";
 import { fetchRecallGlobalStats, fetchBBRecallGlobalStats } from "./supabase";
-import { isRankUnlocked } from "./rankStorage";
+import { isNewLook } from "./flags";
 // Rank testers get the restyled stats (GPA tile, theme-tinted grade bars); everyone
 // else keeps the classic look until the new look ships.
 
@@ -34,7 +34,7 @@ const CLASSIC_BAR = { A: ["#1a4d1a", "#4aaa4a"], B: ["#4a2a05", "#f09030"], C: [
 // One grade-distribution row; the grade color is tinted into the theme so it reads in light and dark.
 function GradeRow({ letter, count, max, text }) {
   const c = GRADE_HEX[letter];
-  const newLook = isRankUnlocked();
+  const newLook = isNewLook();
   const [bg, border] = CLASSIC_BAR[letter];
   const width = count > 0 ? `${Math.max(Math.round((count / max) * 100), 4)}%` : "0%";
   return (
@@ -52,7 +52,7 @@ function GradeRow({ letter, count, max, text }) {
 }
 
 function RecallStatsSection({ results, emptyMsg }) {
-  const newLook = isRankUnlocked();
+  const newLook = isNewLook();
   if (!results.length) {
     return <p style={newLook
       ? { textAlign: "center", color: "var(--text3)", font: "400 14px 'DM Sans', sans-serif", margin: "8px 0 4px" }
@@ -117,7 +117,7 @@ function friendlyK(n) {
 }
 
 export function RecallRankCol({ title, rows, color }) {
-  if (!isRankUnlocked()) return (
+  if (!isNewLook()) return (
     <div>
       <div className="sp-sub-title" style={{ color }}>{title}</div>
       {(rows || []).map((row, i) => (
@@ -146,7 +146,7 @@ function RecallGlobal({ fetchGlobal }) {
   const [loading, setLoading] = useState(true);
   useEffect(() => { fetchGlobal().then(d => { setData(d); setLoading(false); }); }, [fetchGlobal]);
 
-  const newLook = isRankUnlocked();
+  const newLook = isNewLook();
   const msg = { textAlign: "center", color: "var(--text3)", marginTop: "24px" };
   if (loading) return <p style={msg}>Loading…</p>;
   if (!data)   return <p style={msg}>Could not load global stats.</p>;

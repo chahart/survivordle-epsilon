@@ -30,7 +30,9 @@ export async function submitRankRemote(anonId, kind, seasons) {
   }
 }
 
-// Raw consensus inputs: { total, pairs: [{ hi, lo, n }], board: [{ season, votes }] }, or null.
+// Raw consensus inputs: { total, pairs: [{ hi, lo, n }], board: [{ season, votes }], refreshedAt }, or null.
+// refreshedAt (ms): when the server's consensus cache was last rebuilt (rank_consensus_cache.sql);
+// null when the server computes it live (Big Brother, or before that file is run).
 export async function fetchRankRaw(kind) {
   try {
     const [board, pairs] = await Promise.all([
@@ -42,6 +44,7 @@ export async function fetchRankRaw(kind) {
       total: board.length ? Number(board[0].total_subs) : 0,
       pairs: pairs.map(p => ({ hi: p.hi, lo: p.lo, n: Number(p.n) })),
       board: board.map(r => ({ season: r.win_season, votes: Number(r.votes) })),
+      refreshedAt: board[0]?.refreshed_at ? Date.parse(board[0].refreshed_at) : null,
     };
   } catch {
     return null;

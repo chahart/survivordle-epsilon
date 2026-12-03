@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { isRankUnlocked } from "../shared/rankStorage";
+import { isNewLook } from "../shared/flags";
 
 // Daily / Archive / Unlimited switcher shared by every game page.
 // Rank testers get the new segmented control; everyone else keeps the old
@@ -12,7 +12,7 @@ export default function ModeTabs({
   active,       // optional path of the lit tab, when the URL alone can't tell
   children,     // e.g. the "What is Recall?" popover
 }) {
-  const newLook = isRankUnlocked();
+  const newLook = isNewLook();
   const navigate = useNavigate();
   const path = useLocation().pathname.replace(/\/$/, "") || "/";
   if (!newLook && !legacy) return null;

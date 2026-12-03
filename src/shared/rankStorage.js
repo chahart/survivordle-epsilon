@@ -47,9 +47,10 @@ export function getRankAnonId() {
 
 // Today's Matchup picks: { [matchup number]: season number picked }.
 const DAILY_KEY = "rank_daily_v1";
-export function loadDailyVotes() {
+// store: the show's key prefix; defaults to the current Rank show ("" Survivor, "bb_").
+export function loadDailyVotes(store = show().store) {
   try {
-    const v = JSON.parse(read(show().store + DAILY_KEY));
+    const v = JSON.parse(read(store + DAILY_KEY));
     if (v && typeof v === "object") return v;
   } catch { /* fall through */ }
   return {};
@@ -59,5 +60,33 @@ export function saveDailyVote(num, season) {
 }
 
 // Signature of the last ranking sent, to avoid re-sending identical data.
+// "Predict the crowd" on Today's Matchup: { [matchup number]: { yes, right } }.
+// yes: you predicted most people would agree with you. right: null until the split
+// was seen, then whether you called it. Feeds the local "crowd reader" record.
+const PREDICT_KEY = "rank_predict_v1";
+export function loadPredictions() {
+  try {
+    const v = JSON.parse(read(show().store + PREDICT_KEY));
+    if (v && typeof v === "object") return v;
+  } catch { /* fall through */ }
+  return {};
+}
+export function savePrediction(num, rec) {
+  write(show().store + PREDICT_KEY, JSON.stringify({ ...loadPredictions(), [num]: rec }));
+}
+
+// The pool picked on a subject screen: { preset: key } or { preset: "custom", ids }.
+const POOL_KEY = "rank_pool_v1_"; // + kind
+export function loadPool(kind) {
+  try { return JSON.parse(read(show().store + POOL_KEY + kind)); } catch { return null; }
+}
+export function savePool(kind, pool) { write(show().store + POOL_KEY + kind, JSON.stringify(pool)); }
+
+// The send time is kept too, so "You vs the tribe" can tell whether the server's
+// consensus cache already includes this ranking.
 export function getSubmittedSig(kind) { return read(show().store + SUBMITTED_KEY + kind); }
-export function setSubmittedSig(kind, sig) { write(show().store + SUBMITTED_KEY + kind, sig); }
+export function getSubmittedAt(kind) { return Number(read(show().store + SUBMITTED_KEY + kind + "_at")) || 0; }
+export function setSubmittedSig(kind, sig) {
+  write(show().store + SUBMITTED_KEY + kind, sig);
+  write(show().store + SUBMITTED_KEY + kind + "_at", String(Date.now()));
+}

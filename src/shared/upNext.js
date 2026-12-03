@@ -11,6 +11,15 @@ import {
   loadStorage, loadSandwichStorage, loadConnectionsStorage,
   loadBBStorage, loadBBSandwichStorage, loadBBRecallResult,
 } from "./storage";
+import { BB_RANK_LAUNCHED } from "./flags";
+import { dailyNumber, etToday } from "./rank";
+import { loadDailyVotes } from "./rankStorage";
+
+// Voted on today's Rank matchup? Votes are saved per show ("" Survivor, "bb_" Big Brother).
+export function rankVotedToday(show) {
+  const num = dailyNumber(etToday());
+  return num >= 1 && loadDailyVotes(show === "bb" ? "bb_" : "")[num] != null;
+}
 
 const finished = (s, num) => s.puzzleNum === num && !!s.gameOver;
 
@@ -37,12 +46,24 @@ const GAMES = {
 // Returns [{ to, name, blurb, done, show, kind? }]; kind "rank" | "switch" for styling.
 export function getMoreTiles(show, currentPath) {
   const other = show === "bb" ? "sv" : "bb";
-  // shortcut: Rank has no "done today" check (its storage is keyed per show via the URL); add one if Rank gets a daily goal.
+  const rank = show === "sv" || BB_RANK_LAUNCHED; // Big Brother Rank isn't public yet
+  const voted = rank && rankVotedToday(show);
   return [
     ...GAMES[show].filter(g => g.to !== currentPath).map(g => ({ ...g, done: g.done(), show })),
-    { to: show === "bb" ? "/bb/rank" : "/rank", name: "Rank", blurb: "Today's matchup", done: false, kind: "rank", show },
+    ...(rank ? [{ to: show === "bb" ? "/bb/rank" : "/rank", name: "Rank", blurb: voted ? "Voted · see the split" : "Today's matchup", done: voted, kind: "rank", show }] : []),
     { ...GAMES[other][0], blurb: other === "bb" ? "Switch to Big Brother" : "Switch to Survivor", done: GAMES[other][0].done(), kind: "switch", show: other },
   ];
+}
+
+// Which of a show's daily games are finished today, by path (for the nav's ✓ marks).
+// Connections counts once this week's puzzle is played.
+export function doneToday(show) {
+  const done = new Map(GAMES[show].map(g => [g.to, g.done()]));
+  if (show === "sv") {
+    const conn = getDailyConnectionsPuzzle();
+    done.set("/connections", !!conn && connectionsDone(conn));
+  }
+  return done;
 }
 
 // The live Connections puzzle while it's unplayed; null otherwise or on Connections pages.

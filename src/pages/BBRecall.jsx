@@ -14,7 +14,7 @@ import {
   computeGPA, computeGradeDist,
 } from "../shared/bbRecallLogic";
 import useSEO from "../shared/useSEO";
-import { isRankUnlocked } from "../shared/rankStorage";
+import { isNewLook } from "../shared/flags";
 import ResultCard from "../components/ResultCard";
 
 const BB_HEADER_CSS = `
@@ -287,7 +287,7 @@ function FlipResults({
         />
       </div>
 
-      {isRankUnlocked() ? (
+      {isNewLook() ? (
         <div className={`rfc-summary${scoreVisible ? " rfc-summary--visible" : ""}`}>
           {scoreVisible && (
             <ResultCard

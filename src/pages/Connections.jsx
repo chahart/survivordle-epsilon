@@ -18,7 +18,7 @@ import CustomPuzzleForm from "../components/CustomPuzzleForm";
 import CommunitySearchModal, { CommunityItem } from "../components/CommunitySearchModal";
 import { getConnectionsSEO } from "../shared/connectionsSEO";
 import useSEO from "../shared/useSEO";
-import { isRankUnlocked } from "../shared/rankStorage";
+import { isNewLook } from "../shared/flags";
 
 // ── Daily mode ─────────────────────────────────────────────────────────────────
 function ConnectionsDaily({ colorblind }) {
@@ -60,7 +60,7 @@ function ConnectionsDaily({ colorblind }) {
       <div className="mode-banner">
         <div className="mode-banner-left">
           <span className="mode-banner-label">Connections Weekly</span>
-          <span className="mode-banner-title">{isRankUnlocked() ? "" : "⛓️ "}Puzzle #{puzzle.puzzleNumber}{puzzle.title ? ` - ${puzzle.title}` : ""}</span>
+          <span className="mode-banner-title">{isNewLook() ? "" : "⛓️ "}Puzzle #{puzzle.puzzleNumber}{puzzle.title ? ` - ${puzzle.title}` : ""}</span>
         </div>
       </div>
       <ConnectionsGame

@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import { isRankUnlocked } from "../shared/rankStorage";
+import { isNewLook } from "../shared/flags";
 
 // Rank testers get the new centered footer (no emojis, built around the fixed-size
 // Playwire badge); everyone else keeps the classic one until the new look ships.
 export default function Footer({ isBB }) {
   const year = new Date().getFullYear();
-  if (!isRankUnlocked()) return (
+  if (!isNewLook()) return (
 <footer className="site-footer">
   <div className="site-footer-inner">
     <div className="footer-left">

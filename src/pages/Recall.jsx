@@ -11,7 +11,7 @@ import {
   computeGPA, computeGradeDist, RECALL_SCHEDULE, RECALL_START_KEY,
 } from "../shared/recallLogic";
 import useSEO from "../shared/useSEO";
-import { isRankUnlocked } from "../shared/rankStorage";
+import { isNewLook } from "../shared/flags";
 import ResultCard from "../components/ResultCard";
 
 // ── Tribe color dot ────────────────────────────────────────────────────────────
@@ -263,7 +263,7 @@ function FlipResults({
         />
       </div>
 
-      {isRankUnlocked() ? (
+      {isNewLook() ? (
         <div className={`rfc-summary${scoreVisible ? " rfc-summary--visible" : ""}`}>
           {scoreVisible && (
             <ResultCard

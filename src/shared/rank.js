@@ -73,6 +73,28 @@ export function syncSession(session, winnerIds) {
   return { ...session, order, segEnds };
 }
 
+// About how many picks a head-to-head over n items takes (log2(n!) is the
+// minimum; the small extra term matches this engine's measured average: ~26 for
+// 11 items, ~63 for 20, ~220 for 50).
+export function estimatePicks(n) {
+  let bits = 0;
+  for (let k = 2; k <= n; k++) bits += Math.log2(k);
+  return n < 2 ? 0 : Math.round(bits + 0.03 * n * Math.log2(n));
+}
+
+// Adds items to a session as a new batch (same mechanism as syncSession), e.g.
+// growing the poll's 5-item mini-rank into a full board. Earlier answers keep
+// their meaning, so nothing already decided is asked again.
+export function expandSession(session, ids) {
+  const have = new Set(session.order);
+  const added = ids.filter(id => !have.has(id));
+  if (!added.length) return session;
+  const order = [...session.order, ...shuffledIds(added, session.seed + session.order.length)];
+  const segEnds = [...(session.segEnds || [session.order.length]), order.length];
+  const addedSet = new Set(added);
+  return { ...session, order, segEnds, excluded: (session.excluded || []).filter(id => !addedSet.has(id)), manual: null };
+}
+
 // Rebuilds the full state from the session.
 // Returns { ranked, cur, other, flip, done }.
 export function replay(session) {
@@ -157,8 +179,23 @@ export function replay(session) {
   }
 
   const m = next(choices.length);
-  if (!m) return { ranked, cur: null, other: null, flip: false, done: true };
-  return { ranked, cur: m.a.id, other: ranked[m.p], flip: m.flip, done: false };
+  if (!m) return { ranked, cur: null, other: null, flip: false, done: true, left: 0 };
+  // Picks still to go, roughly: log2 of each in-flight item's open range, plus a
+  // binary insertion for each item not dealt yet.
+  let left = 0;
+  for (const a of active) { const [lo, hi] = range(a); left += Math.log2(hi - lo + 1); }
+  for (let j = 0; j < order.length - idx; j++) left += Math.log2(ranked.length + active.length + j + 1);
+  return { ranked, cur: m.a.id, other: ranked[m.p], flip: m.flip, done: false, left: Math.max(1, Math.round(left)) };
+}
+
+// Head-to-head progress: picks made, the estimated total, and a percent for the UI.
+// Players see only the percent (a big pick count up front scares people off);
+// picks and total are for analytics. pct stays under 100 until it's really done.
+export function pickProgress(session) {
+  const { left, done } = replay(session);
+  const picks = session.choices.length;
+  const total = picks + left;
+  return { picks, total, done, pct: done ? 100 : Math.min(99, Math.floor((100 * picks) / total)) };
 }
 
 export function choose(session, code) {
@@ -207,7 +244,7 @@ export function playersOf(contestants, season) {
     .sort((a, b) => a.placement - b.placement || a.name.localeCompare(b.name))
     .map(c => ({
       id: c.id, season: +c.castaway_id.slice(2), name: c.name, seasonName: c.seasonName,
-      label, tribes: [c.tribe_color], sub: `Finished ${ord(c.placement)}`, card: label,
+      label, tribes: [c.tribe_color], sub: `Finished ${ord(c.placement)}`, card: label, finish: c.juryTier,
     }));
 }
 
@@ -282,7 +319,7 @@ export function bbCast(contestants, season) {
     .sort((a, b) => a.placement - b.placement || a.name.localeCompare(b.name))
     .map(c => ({
       id: c.id, season: +c.houseguest_id.slice(2), name: c.name, seasonName: label,
-      label, tribes: [FINISH_HEX[c.juryTier] || "#888"], sub: `Finished ${ord(c.placement)}`, card: label,
+      label, tribes: [FINISH_HEX[c.juryTier] || "#888"], sub: `Finished ${ord(c.placement)}`, card: label, finish: c.juryTier,
     }));
 }
 
@@ -319,9 +356,11 @@ export function seasonItems(contestants) {
     bySeason.set(c.season, e);
   }
   return [...bySeason.values()].sort((a, b) => a.season - b.season).map(e => ({
-    id: `S${e.season}`, season: e.season, name: e.name, seasonName: e.seasonName, winner: e.winner,
+    // Numbered seasons (41+) have no title in the data ("46"), so name them "Survivor 46".
+    id: `S${e.season}`, season: e.season, name: /^\d+$/.test(e.name) ? `Survivor ${e.season}` : e.name, seasonName: e.seasonName, winner: e.winner,
     tribes: [e.winnerColor, ...[...e.colors.values()].filter(c => c !== e.winnerColor)].filter(Boolean),
-    sub: `Season ${e.season}`, // winner stays off boards and shares; only matchup cards show it
+    // Winner stays off boards and shares; only matchup cards show it.
+    sub: /^\d+$/.test(e.name) ? "New era" : `Season ${e.season}`,
   }));
 }
 
@@ -424,7 +463,7 @@ export function compareToConsensus(mine, tribe) {
 
 // ---- Today's Matchup ----
 
-export const RANK_DAILY_START = "2026-11-17"; // matchup #1; set to launch day
+export const RANK_DAILY_START = "2026-12-09"; // matchup #1 = launch day (rankSchedule.mjs reads this too)
 export const etToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }); // "YYYY-MM-DD", same clock as the Daily
 export const dailyNumber = day => Math.round((Date.parse(day) - Date.parse(RANK_DAILY_START)) / 864e5) + 1;
 
@@ -437,17 +476,37 @@ export function streakOf(votes, num) {
   return n;
 }
 
-// Same pair for everyone on a given day; rotates seasons / winners / returnees.
-// The newest season in the data never appears (it may still be airing): not the
-// season, not its winner, and no returnee who played in it.
-// shortcut: the pick depends on list length, so the day a new season is added the
-// schedule reshuffles; add a hand-made override list if that ever matters.
-const DAILY_KINDS = ["returnees", "seasons", "winners"]; // by matchup number % 3
+// Which subject a matchup number gets: returnees, seasons, winners in turn.
+export const DAILY_KINDS = ["returnees", "seasons", "winners"];
+export const dailyKind = num => DAILY_KINDS[((num % 3) + 3) % 3];
+
+// Items that can appear in a daily matchup. The newest season in the data never
+// does (it may still be airing): not the season, not its winner, and no returnee
+// who played in it.
+export function dailyPool(kind, lists) {
+  const latest = Math.max(...lists.seasons.map(s => s.season));
+  return (lists[kind] || []).filter(w => (kind === "returnees" ? !w.seasons.includes(latest) : w.season !== latest));
+}
+
+// Today's matchup: the hand-editable schedule entry ({ date, kind, a, b } with item
+// ids, from rankSchedule.json) when it exists and its items still do, else the
+// generated one below.
+export function matchupFor(day, lists, entry) {
+  if (entry && entry.date === day) {
+    const items = lists[entry.kind] || [];
+    const a = items.find(w => w.id === entry.a);
+    const b = items.find(w => w.id === entry.b);
+    if (a && b && a !== b) return { num: dailyNumber(day), kind: entry.kind, a, b };
+  }
+  return dailyMatchup(day, lists);
+}
+
+// Generated fallback: same pair for everyone on a given day. It depends on list
+// length, so it reshuffles when a season is added; the schedule file doesn't.
 export function dailyMatchup(day, lists) {
   const num = dailyNumber(day);
-  const kind = DAILY_KINDS[num % 3];
-  const latest = Math.max(...lists.seasons.map(s => s.season));
-  const items = (lists[kind] || []).filter(w => (kind === "returnees" ? !w.seasons.includes(latest) : w.season !== latest));
+  const kind = dailyKind(num);
+  const items = dailyPool(kind, lists);
   if (items.length < 2) return null;
   const rand = mulberry32(Math.imul(num, 0x9e3779b1) >>> 0);
   const a = Math.floor(rand() * items.length);

@@ -8,12 +8,12 @@ import {
   loadConnectionsStats,
 } from "../shared/storage";
 import { RecallStatsTab, RecallRankings, RecallRankCol } from "../shared/recallStats";
-import { isRankUnlocked } from "../shared/rankStorage";
+import { isNewLook } from "../shared/flags";
 import StatsHub from "./StatsHub";
 
 // Rank testers get the new hub; everyone else keeps the classic page.
 export default function Stats(props) {
-  return isRankUnlocked()
+  return isNewLook()
     ? <StatsHub show={props.show || "sv"} {...{ SHOWS, MyStatsTab, DailyTab, GlobalTab, SandwichGlobal, ConnectionsTab }} />
     : <StatsClassic {...props} />;
 }

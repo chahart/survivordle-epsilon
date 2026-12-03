@@ -1,12 +1,13 @@
 import { useLocation } from "react-router-dom";
 import { MoreTiles } from "./ResultCard";
-import { getMoreTiles } from "../shared/upNext";
+import { getMoreTiles, rankVotedToday } from "../shared/upNext";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { fetchRankLeaderboard, fetchRankRaw } from "../shared/rankApi";
-import { subOf, barColors, compareToConsensus, consensusRows, withoutRanking } from "../shared/rank";
-import { getSubmittedSig } from "../shared/rankStorage";
+import { subOf, barColors, compareToConsensus, consensusRows, withoutRanking, moveItem } from "../shared/rank";
+import { getSubmittedSig, getSubmittedAt } from "../shared/rankStorage";
 import { show, rp, shareUrl, cap } from "../shared/rankShow";
 import { renderRankImage, shareOrDownloadImage } from "../shared/rankImage";
+import { track, subjectOf } from "../shared/track";
 
 // Text-only on purpose (no contestant photos). Tribe colors are just an accent.
 // A season shows one stripe per starting tribe, the winner's tribe on top.
@@ -98,7 +99,7 @@ export const RANK_CSS = `
     text-align: left; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border); border-top: 4px solid var(--rk-accent);
     background: var(--bg2); color: var(--text); cursor: pointer; font-family: inherit; box-shadow: 0 3px 0 var(--border2);
     transition: transform .14s var(--rk-out), box-shadow .14s var(--rk-out), background .12s; }
-  .rk-tile:hover { background: var(--bg3); transform: translateY(-2px); box-shadow: 0 5px 0 var(--border2); }
+  @media (hover: hover) { .rk-tile:hover { background: var(--bg3); transform: translateY(-2px); box-shadow: 0 5px 0 var(--border2); } }
   .rk-tile:active { transform: translateY(2px) scale(.98, .96); box-shadow: 0 1px 0 var(--border2); }
   .rk-tile .k { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text3);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -134,7 +135,8 @@ export const RANK_CSS = `
   .rk-btn.small { min-height: 32px; min-width: 32px; }
   .rk-pop { animation: rk-pop .26s var(--rk-spring); }
   .rk-big, .rk-pick { box-shadow: 0 3px 0 var(--border2); transition: transform .14s var(--rk-out), box-shadow .14s var(--rk-out), background .12s, border-color .12s, opacity .14s; }
-  .rk-big:hover, .rk-pick:not(.rk-static):hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--border2); }
+  /* Lifts only where hover exists; on touch they'd stick after a tap (iOS). */
+  @media (hover: hover) { .rk-big:hover, .rk-pick:not(.rk-static):hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--border2); } }
   .rk-big:active, .rk-pick:not(.rk-static):active { transform: translateY(2px) scale(.985, .96); box-shadow: 0 1px 0 var(--border2); }
   /* Hit areas reach past what you can see. */
   .rk-link, .rk-grip { position: relative; }
@@ -177,7 +179,8 @@ export const RANK_CSS = `
   .rk-tray { min-height: 58px; border-radius: 10px; border: 1px dashed var(--border); user-select: none; -webkit-user-select: none; }
   .rk-tray .rk-note { margin: auto; }
   .rk-tiers.aiming .rk-tier { cursor: pointer; border-color: var(--border); }
-  .rk-tiers.aiming .rk-tier:hover, .rk-tier.over, .rk-tray.over { border-color: var(--rk-accent); background: var(--bg3); transform: scale(1.01); }
+  .rk-tier.over, .rk-tray.over { border-color: var(--rk-accent); background: var(--bg3); transform: scale(1.01); }
+  @media (hover: hover) { .rk-tiers.aiming .rk-tier:hover { border-color: var(--rk-accent); background: var(--bg3); transform: scale(1.01); } }
   .rk-tiers.aiming .lab { animation: rk-nudge .3s var(--rk-out); }
   .rk-tchip { position: relative; overflow: hidden; padding: 7px 10px 7px 14px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg3);
     color: var(--text); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 0 var(--border2);
@@ -195,9 +198,10 @@ export const RANK_CSS = `
   .rk-tbtns button { min-width: 52px; min-height: 52px; padding: 6px 12px; border: none; border-radius: 10px; cursor: pointer;
     font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 1px; box-shadow: 0 3px 0 rgba(0, 0, 0, .35);
     transition: transform .12s var(--rk-out), box-shadow .12s; }
-  .rk-tbtns button:hover { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(0, 0, 0, .35); }
+  @media (hover: hover) { .rk-tbtns button:hover { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(0, 0, 0, .35); } }
   .rk-tbtns button:active { transform: translateY(3px) scale(.96, .92); box-shadow: none; }
-  .rk-dock { position: fixed; left: 50%; bottom: 12px; z-index: 40; transform: translateX(-50%); width: min(600px, calc(100vw - 16px));
+  /* Docked under the sticky nav (54px), not at the bottom: the mobile anchor ad lives there. */
+  .rk-dock { position: fixed; left: 50%; top: 62px; z-index: 40; transform: translateX(-50%); width: min(600px, calc(100vw - 16px));
     padding: 10px 10px 2px; border-radius: 14px; border: 1px solid var(--rk-accent); background: var(--bg2); box-shadow: 0 10px 30px var(--shadow);
     animation: rk-dock .2s var(--rk-out); }
   .rk-dock .who { text-align: center; font-weight: 700; font-size: 15px; }
@@ -210,7 +214,7 @@ export const RANK_CSS = `
   .rk-tedit .sw { display: flex; gap: 6px; align-items: center; flex: 1; flex-wrap: wrap; }
   .rk-tedit .sw button { position: relative; width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; transition: transform .12s var(--rk-spring); }
   .rk-tedit .sw button::after { content: ''; position: absolute; inset: -5px; }
-  .rk-tedit .sw button:hover { transform: scale(1.15); }
+  @media (hover: hover) { .rk-tedit .sw button:hover { transform: scale(1.15); } }
   .rk-tedit .sw button.on { border-color: var(--text); transform: scale(1.15); }
   .rk-tedit .sw input { width: 30px; height: 28px; padding: 0; border: none; background: none; cursor: pointer; }
   .rk-tedit .mv { display: flex; gap: 4px; }
@@ -221,7 +225,7 @@ export const RANK_CSS = `
   @keyframes rk-land { 0% { transform: translate(-8px, -12px) rotate(-5deg) scale(1.12); } 55% { transform: translate(1px, 2px) rotate(1deg) scale(.95, .9); } }
   @keyframes rk-deal { from { opacity: 0; transform: translate(28px, -10px) rotate(4deg); } }
   @keyframes rk-nudge { 40% { transform: scale(1.08); } }
-  @keyframes rk-dock { from { opacity: 0; transform: translate(-50%, 16px); } }
+  @keyframes rk-dock { from { opacity: 0; transform: translate(-50%, -16px); } }
   @keyframes rk-shimmer { to { background-position: -200% 0; } }
   @media (prefers-reduced-motion: reduce) {
     .rk *, .rk *::before, .rk *::after { animation: none !important; transition: none !important; }
@@ -315,6 +319,91 @@ export const RANK_CSS = `
     .rk-tier .lab { flex-basis: 48px; font-size: 22px; }
     .rk-btn.big { min-width: 0; }
   }
+
+  /* ---- Rank home and subject screens (launch, Dec 2026) ---- */
+  .rk-subjects { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 6px; }
+  .rk-subject { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 72px; padding: 12px 14px; text-align: left;
+    border-radius: 12px; border: 1px solid var(--border2); border-top: 3px solid var(--rk-accent); background: var(--bg2); color: var(--text);
+    cursor: pointer; font-family: inherit; touch-action: manipulation; transition: transform .12s var(--rk-out), border-color .12s; }
+  .rk-subject:active { transform: scale(.97); }
+  @media (hover: hover) { .rk-subject:hover { border-color: var(--rk-accent); } }
+  .rk-subject .t { font-size: 15px; font-weight: 700; }
+  .rk-subject .d { font-size: 12px; color: var(--text3); }
+  .rk-subject .d.go { color: var(--rk-accent); font-weight: 600; }
+
+  .rk-ask { text-align: center; font-size: 14px; font-weight: 600; margin: 6px 0 10px; }
+  .rk-presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 14px; }
+  .rk-preset { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border2); background: var(--bg2); color: var(--text2);
+    font: 600 13px 'DM Sans', sans-serif; cursor: pointer; touch-action: manipulation; transition: background .12s, border-color .12s, color .12s; }
+  .rk-preset.on { background: var(--rk-accent); border-color: var(--rk-accent); color: #fff; }
+  .rk-count { text-align: center; padding: 10px 12px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--border2);
+    font-size: 14px; color: var(--text2); font-variant-numeric: tabular-nums; }
+  .rk-count b { color: var(--text); }
+  .rk-startbar.sticky { position: sticky; top: 54px; z-index: 5; padding: 8px 0 2px; background: var(--bg); }
+  .rk-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin: 6px 0 16px; }
+  .rk-picker .rk-chip { min-height: 40px; }
+
+  .rk-more { margin: 18px 0 4px; border: 1px solid var(--border2); border-radius: 12px; background: var(--bg2); }
+  .rk-more > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 14px;
+    font-size: 14px; font-weight: 600; cursor: pointer; }
+  .rk-more > summary::-webkit-details-marker { display: none; }
+  .rk-more > summary::after { content: '▾'; color: var(--rk-accent); transition: transform .15s var(--rk-out); }
+  .rk-more[open] > summary::after { transform: rotate(180deg); }
+  .rk-more .rk-cards { margin: 0; padding: 0 10px 4px; }
+  .rk-more .rk-big:disabled { opacity: .45; cursor: default; }
+  .rk-seg.fill { display: flex; width: 100%; }
+  .rk-seg.fill button { flex: 1; padding: 0 6px; }
+
+  /* ---- Play, results and the daily poll (launch) ---- */
+  .rk-armed { border-color: #c0504a !important; color: #ec8a84 !important; }
+  /* Play: back and progress share one row so the cards sit higher, clear of the
+     bottom of the screen (anchor ad + floating video zone). */
+  .rk-playhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .rk-playhead .rk-backbtn { margin: 0; }
+  .rk-pct { font-size: 13px; font-weight: 700; color: var(--rk-accent); font-variant-numeric: tabular-nums; }
+  .rk-vs .rk-pick { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .rk-playfoot { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; }
+  .rk-playfoot .rk-btn { flex: 1; }
+
+  .rk-done { text-align: center; font-size: 13px; font-weight: 600; color: var(--rk-accent); margin: 6px 0 14px; }
+  .rk-podium { list-style: none; display: grid; gap: 6px; margin: 0 0 14px; padding: 0; }
+  .rk-podium li { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 20px;
+    border-radius: 12px; background: var(--bg2); border: 1px solid var(--border2); }
+  .rk-podium li:first-child { border-color: var(--rk-accent); }
+  .rk-podium .n { font: 400 30px/1 'Bebas Neue', sans-serif; color: var(--rk-accent); width: 22px; text-align: center; }
+  .rk-podium .nm { font-size: 16px; font-weight: 700; }
+  .rk-podium .se { font-size: 12px; color: var(--text3); }
+  .rk-fulllist { padding: 0 10px 10px; }
+  /* Editable lists: a 44px drag handle, tap-to-pick rows. */
+  .rk-grip { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 44px; margin: -8px 0 -8px -8px; }
+  .rk-item.tap { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .rk-item.rk-sel { background: var(--bg3); outline: 2px solid var(--rk-accent); outline-offset: -2px; }
+  .rk-list.moving .rk-item:not(.rk-sel) .pos { color: var(--text3); }
+  .rk-item .mv .rk-btn.small { min-width: 40px; min-height: 36px; }
+  .rk-grow { margin: 14px 0; padding: 14px; border-radius: 12px; border: 1px dashed var(--rk-accent); background: var(--bg2); text-align: center; }
+  .rk-grow .rk-note { margin: 0 0 10px; }
+
+  .rk-dots { display: inline-flex; gap: 5px; vertical-align: middle; margin-left: 8px; }
+  .rk-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--border2); }
+  .rk-dots i.on { background: var(--rk-accent); border-color: var(--rk-accent); }
+  .rk-streak { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 13px; color: var(--text2); margin: 8px 0; }
+  .rk-predict { text-align: center; margin: 14px 0; padding: 14px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--border2); }
+  .rk-predict .q { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+  .rk-predict .rk-row { margin: 0; }
+  .rk-predict .rk-btn { min-width: 96px; }
+  /* Tribe colors ride along with names everywhere: the stripe on poll result rows,
+     a swatch where a name sits inline in text. */
+  .rk-split .side { padding-left: 18px; }
+  .rk-split .side .rk-bar { position: absolute; z-index: 1; } /* beats ".rk-split .side span { position: relative }" */
+  .rk-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 5px 0 3px; vertical-align: -1px; }
+  .rk-read { text-align: center; font-size: 13.5px; font-weight: 600; margin: 8px 0; }
+  .rk-read.yes { color: #4aaa4a; }
+  .rk-read.no { color: var(--text2); }
+
+  @media (max-width: 480px) {
+    .rk-pick { min-height: 104px; padding: 16px 14px 16px 20px; }
+    .rk-pick .nm { font-size: 17px; }
+  }
 `;
 
 export function WinnerLine({ w }) {
@@ -390,49 +479,90 @@ export function Matchup({ cur, other, flip, question, onChoose, unsure = true })
   );
 }
 
+// A ranked list. With onMove it's editable two ways, both touch-first:
+//  - drag the ⠿ handle (44px, the only part that captures touch, so swiping the
+//    rest of the list still scrolls the page). Rows reorder live, but the move is
+//    saved once, on drop.
+//  - tap a row to pick it up, then tap the row whose place it should take; or use
+//    the ↑ ↓ that appear on the picked row. Works one-handed and without dragging.
 export function RankList({ ids, byId, onMove, scores, drag }) {
-  const dragging = useRef(null);
-  const [active, setActive] = useState(null);
+  const dragRef = useRef(null);            // { id, from } while a handle is held
+  const [live, setLive] = useState(null);  // order shown during a drag
+  const [dragId, setDragId] = useState(null); // the row being dragged (for its lifted look)
+  const [sel, setSel] = useState(null);    // id picked up by a tap
   // Rows rise in once. The class comes off afterwards so reordering doesn't replay it.
   const [enter, setEnter] = useState(true);
   useEffect(() => {
     const t = setTimeout(() => setEnter(false), 700);
     return () => clearTimeout(t);
   }, []);
-  // Pointer-based so it works on touch too; reorders live as the handle crosses rows.
+
+  const shown = live || ids;
   const onDrag = e => {
-    if (dragging.current == null) return;
+    const d = dragRef.current;
+    if (!d) return;
     const rows = [...e.currentTarget.closest("ol").children];
     let t = rows.findIndex(li => e.clientY < li.getBoundingClientRect().bottom);
     if (t < 0) t = rows.length - 1;
-    if (t !== dragging.current) { onMove(dragging.current, t); dragging.current = t; setActive(t); }
+    const cur = shown.indexOf(d.id);
+    if (t !== cur) setLive(moveItem(shown, cur, t));
     if (e.clientY < 70) window.scrollBy(0, -12);
     else if (e.clientY > window.innerHeight - 70) window.scrollBy(0, 12);
   };
+  const endDrag = () => {
+    const d = dragRef.current;
+    if (!d) return;
+    dragRef.current = null;
+    const to = shown.indexOf(d.id);
+    setLive(null);
+    setDragId(null);
+    if (to !== d.from) onMove(d.from, to);
+  };
+  const tapRow = i => {
+    const id = shown[i];
+    if (sel == null) setSel(id);
+    else if (sel === id) setSel(null);
+    else { onMove(shown.indexOf(sel), i); setSel(null); }
+  };
+  const step = (i, d) => onMove(i, i + d); // the picked row stays picked (sel is an id)
+
   return (
-    <ol className={`rk-list${enter ? " enter" : ""}`}>
-      {ids.map((id, i) => {
+    <ol className={`rk-list${enter ? " enter" : ""}${sel ? " moving" : ""}`}>
+      {shown.map((id, i) => {
         const w = byId.get(id);
         if (!w) return null;
+        const picked = sel === id;
+        const dragged = dragId === id;
         return (
-          <li key={id} className={`rk-item${active === i ? " rk-drag" : ""}`} style={{ "--i": i }}>
+          <li
+            key={id}
+            className={`rk-item${onMove ? " tap" : ""}${picked ? " rk-sel" : ""}${dragged ? " rk-drag" : ""}`}
+            style={{ "--i": i }}
+            {...(onMove && {
+              role: "button", tabIndex: 0, "aria-pressed": picked,
+              "aria-label": picked ? `${w.name}, picked up. Tap another row to move it there.` : undefined,
+              onClick: () => tapRow(i),
+              onKeyDown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapRow(i); } },
+            })}
+          >
             <Bar w={w} />
             {drag && onMove && (
               <span
                 className="rk-grip" aria-hidden="true"
-                onPointerDown={e => { dragging.current = i; setActive(i); e.currentTarget.setPointerCapture(e.pointerId); }}
+                onClick={e => e.stopPropagation()}
+                onPointerDown={e => { setSel(null); setDragId(id); dragRef.current = { id, from: i }; e.currentTarget.setPointerCapture(e.pointerId); }}
                 onPointerMove={onDrag}
-                onPointerUp={() => { dragging.current = null; setActive(null); }}
-                onPointerCancel={() => { dragging.current = null; setActive(null); }}
+                onPointerUp={endDrag}
+                onPointerCancel={endDrag}
               >⠿</span>
             )}
             <span className="pos">{i + 1}</span>
             <WinnerLine w={w} />
             {scores && <span className="sc">{scores[i]}</span>}
-            {onMove && (
-              <span className="mv">
-                <button className="rk-btn small" disabled={i === 0} onClick={() => onMove(i, i - 1)} aria-label="Move up">↑</button>
-                <button className="rk-btn small" disabled={i === ids.length - 1} onClick={() => onMove(i, i + 1)} aria-label="Move down">↓</button>
+            {picked && (
+              <span className="mv" onClick={e => e.stopPropagation()}>
+                <button className="rk-btn small" disabled={i === 0} onClick={() => step(i, -1)} aria-label="Move up">↑</button>
+                <button className="rk-btn small" disabled={i === shown.length - 1} onClick={() => step(i, 1)} aria-label="Move down">↓</button>
               </span>
             )}
           </li>
@@ -500,8 +630,10 @@ export function TribeCompare({ kind, seasons, bySeason, cfg }) {
   const cmp = useMemo(() => {
     if (!raw) return null;
     const mine = sig.split(",").map(Number);
-    // Leave your own (already submitted) ranking out of the tribe you're compared with.
-    const [pairs, board] = getSubmittedSig(kind) ? withoutRanking(raw.pairs, raw.board, mine) : [raw.pairs, raw.board];
+    // Leave your own (already submitted) ranking out of the tribe you're compared with,
+    // but only once the server's consensus includes it (it's cached for up to 10 min).
+    const counted = getSubmittedSig(kind) && (raw.refreshedAt == null || getSubmittedAt(kind) <= raw.refreshedAt);
+    const [pairs, board] = counted ? withoutRanking(raw.pairs, raw.board, mine) : [raw.pairs, raw.board];
     return compareToConsensus(mine, consensusRows(pairs, board).map(r => r.season));
   }, [raw, sig, kind]);
   if (!cmp) return null;
@@ -538,68 +670,13 @@ export function TribeCompare({ kind, seasons, bySeason, cfg }) {
   );
 }
 
-// Season picker shown before ranking starts. `seasons` = [{ season, seasonName }].
-const RANGES = [[1, 20], [21, 40], [41, 99]];
-
-export function SeasonPicker({ seasons, selected, onChange }) {
-  const toggle = n => onChange(selected.includes(n) ? selected.filter(x => x !== n) : [...selected, n]);
-  const toggleRange = ([a, b]) => {
-    const inRange = seasons.map(x => x.season).filter(n => n >= a && n <= b);
-    const all = inRange.every(n => selected.includes(n));
-    onChange(all ? selected.filter(n => !inRange.includes(n)) : [...new Set([...selected, ...inRange])]);
-  };
-  const last = seasons[seasons.length - 1]?.season;
-  return (
-    <>
-      <div className="rk-row">
-        <button className="rk-btn small" onClick={() => onChange(seasons.map(x => x.season))}>All</button>
-        <button className="rk-btn small" onClick={() => onChange([])}>None</button>
-        {RANGES.filter(([a]) => a <= last).map(r => (
-          <button key={r[0]} className="rk-btn small" onClick={() => toggleRange(r)}>
-            {r[0]}–{Math.min(r[1], last)}
-          </button>
-        ))}
-      </div>
-      <div className="rk-chips">
-        {seasons.map(x => (
-          <button
-            key={x.season}
-            className={`rk-chip${selected.includes(x.season) ? " on" : ""}`}
-            aria-pressed={selected.includes(x.season)}
-            onClick={() => toggle(x.season)}
-          >
-            <b>{x.season}</b> {x.seasonName}
-          </button>
-        ))}
-      </div>
-    </>
-  );
-}
-
-// Copy-text and image sharing for a finished (or partial) ranking.
-export function ShareButtons({ ranking, byId, cfg, kind, blind }) {
-  const [copied, setCopied] = useState(null);
+// Image sharing for a finished (or partial) ranking: one primary button (your top
+// 10, or the whole list when it's short) and the full list as a secondary option.
+// primary: false when another button on the screen is the main action.
+export function ShareButtons({ ranking, byId, cfg, kind, blind, primary = true }) {
   const [busy, setBusy] = useState(null);
-  const timer = useRef(null);
-  useEffect(() => () => clearTimeout(timer.current), []);
-
   const sizes = ranking.length > 10 ? [10, 0] : [0];
   const word = blind ? "blind " : "";
-
-  async function share(count) {
-    const top = count ? ranking.slice(0, count) : ranking;
-    const text = [
-      count ? `My top ${top.length} ${cfg.noun} ${show().emoji}` : `My ${word}${cfg.noun} ranking ${show().emoji}`,
-      "",
-      ...top.map((id, i) => `${i + 1}. ${cfg.line(byId.get(id))}`),
-      "",
-      shareUrl(),
-    ].join("\n");
-    try { await navigator.clipboard.writeText(text); } catch { /* ignore */ }
-    setCopied(count);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(null), 2000);
-  }
 
   async function shareImage(count) {
     setBusy(count);
@@ -608,30 +685,38 @@ export function ShareButtons({ ranking, byId, cfg, kind, blind }) {
       const title = count ? `My Top ${ids.length}` : blind ? "My Blind Ranking" : "My Ranking";
       const light = !!document.querySelector(".light");
       const blob = await renderRankImage(ids, byId, { title, subtitle: cfg.noun, light });
-      await shareOrDownloadImage(blob, count ? `survivor-${kind}-top-${ids.length}.png` : `survivor-${kind}-${word ? "blind-" : ""}ranking.png`);
+      const outcome = await shareOrDownloadImage(blob, count ? `survivor-${kind}-top-${ids.length}.png` : `survivor-${kind}-${word ? "blind-" : ""}ranking.png`);
+      if (outcome) track("rank_share", { surface: blind ? "blind" : "ranking", format: "image", outcome, ...subjectOf(kind), size: ids.length, show: show().id });
     } finally {
       setBusy(null);
     }
   }
 
   return (
-    <>
-      <div className="rk-h2">Share</div>
-      <div className="rk-row">
-        {sizes.map(c => (
-          <button key={c} className="rk-btn" onClick={() => share(c)}>
-            {copied === c ? "Copied!" : c ? `Copy top ${c}` : sizes.length > 1 ? "Copy full ranking" : "Copy ranking"}
-          </button>
-        ))}
-      </div>
-      <div className="rk-row">
-        {sizes.map(c => (
-          <button key={c} className="rk-btn" disabled={busy !== null} onClick={() => shareImage(c)}>
-            {busy === c ? "Making image…" : c ? `Image: top ${c}` : sizes.length > 1 ? "Image: full ranking" : "Image"}
-          </button>
-        ))}
-      </div>
-    </>
+    <div className="rk-row">
+      {sizes.map((c, i) => (
+        <button key={c} className={`rk-btn${i === 0 && primary ? " primary big" : ""}`} disabled={busy !== null} onClick={() => shareImage(c)}>
+          {busy === c ? "Making image…" : c ? `Share my top ${c}` : sizes.length > 1 ? "Full list image" : "Share image"}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// A destructive action without a browser confirm() pop-up: the first tap arms it
+// ("Tap again to …"), a second tap within 4s does it. Stays where the thumb is.
+export function ConfirmButton({ className = "rk-btn small", label, confirmLabel, onConfirm, disabled }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const t = setTimeout(() => setArmed(false), 4000);
+    return () => clearTimeout(t);
+  }, [armed]);
+  return (
+    <button className={`${className}${armed ? " rk-armed" : ""}`} disabled={disabled} aria-live="polite"
+      onClick={() => { if (armed) { setArmed(false); onConfirm(); } else setArmed(true); }}>
+      {armed ? confirmLabel : label}
+    </button>
   );
 }
 
@@ -640,7 +725,7 @@ export function KeepPlaying({ skip = [] }) {
   const { pathname } = useLocation();
   const id = show().id;
   const rank = [
-    { to: rp("/today"), name: "Today's Matchup", blurb: "One vote a day" },
+    { to: rp("/today"), name: "Today's Matchup", blurb: "One vote a day", done: rankVotedToday(id) },
     { to: rp("/seasons"), name: "Rank the seasons", blurb: "Head to head" },
     { to: rp("/winners"), name: "Rank the winners", blurb: "Head to head" },
   ].map(t => ({ ...t, show: id, kind: "rank" }));

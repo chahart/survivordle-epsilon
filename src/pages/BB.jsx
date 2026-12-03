@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { isRankUnlocked } from "../shared/rankStorage";
+import { isNewLook } from "../shared/flags";
 import ModeTabs from "../components/ModeTabs";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
@@ -471,7 +471,7 @@ export default function BB({ colorblind }) {
         <div className="tagline">Guess the Big Brother Houseguest</div>
       </header>
 
-      {isRankUnlocked() ? (
+      {isNewLook() ? (
         <ModeTabs base="/bb" legacy={false}><BBInfoPopover /></ModeTabs>
       ) : (
         <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "8px" }}>

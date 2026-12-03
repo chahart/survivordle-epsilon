@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { normalize } from "../shared/gameLogic";
 import { BB_SANDWICH_MAX_GUESSES, getBBNeighborPlacements } from "../shared/bbSandwichLogic";
 import { logBBSandwichEvent } from "../shared/supabase";
-import { isRankUnlocked } from "../shared/rankStorage";
+import { isNewLook } from "../shared/flags";
 import ResultCard from "./ResultCard";
 
 const SANDWICH_SHARE_EMOJI = { correct: "🟩", wrong: "🟥" };
@@ -227,7 +227,7 @@ export default function BBSandwichGame({
         </div>
       )}
 
-      {gameOver && isRankUnlocked() && (
+      {gameOver && isNewLook() && (
         <ResultCard
           show="bb" won={won} label={bannerLabel} guessCount={guesses.length}
           lossTitle="Evicted" name={answer.name} sub={`${answer.seasonNameFull} · ${answer.result}`}
@@ -237,7 +237,7 @@ export default function BBSandwichGame({
       )}
 
       {/* Game over banner */}
-      {gameOver && !isRankUnlocked() && (
+      {gameOver && !isNewLook() && (
         <div className={`status-banner ${won ? "win" : "lose"}`}>
           {won
             ? <>🥪 {bannerLabel} — got it in {guesses.length}!</>

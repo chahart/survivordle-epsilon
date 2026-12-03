@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { isRankUnlocked } from "../shared/rankStorage";
+import { isNewLook } from "../shared/flags";
 import ModeTabs from "../components/ModeTabs";
 import { useNavigate } from "react-router-dom";
 import { getRandomAnswer } from "../shared/gameLogic";
@@ -51,7 +51,7 @@ export default function Unlimited({ contestants, colorblind }) {
 
       {/* Top tabs: Play / Stats (old look) */}
       <ModeTabs base="" legacy={false} />
-      {!isRankUnlocked() && (
+      {!isNewLook() && (
       <div className="ul-tabs">
         <button className={`ul-tab${activeTab === "play" ? " active" : ""}`} onClick={() => setActiveTab("play")}>
           ♾️ Play

@@ -93,13 +93,14 @@ export async function renderRankImage(ids, byId, { title = "My Ranking", subtitl
 
 // Uses the native share sheet with the image when the device supports it,
 // otherwise downloads the PNG.
+// Returns "shared" (share sheet), "downloaded" (fallback), or false (cancelled / no image).
 export async function shareOrDownloadImage(blob, filename) {
   if (!blob) return false;
   const file = new File([blob], filename, { type: "image/png" });
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file] });
-      return true;
+      return "shared";
     }
   } catch (e) {
     if (e && e.name === "AbortError") return false; // user closed the sheet
@@ -112,7 +113,7 @@ export async function shareOrDownloadImage(blob, filename) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  return true;
+  return "downloaded";
 }
 
 // Tier list as a PNG: one row per tier (colored label, then the names as wrapped pills).

@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { CONNECTIONS_MAX_MISTAKES, checkGuess, shuffleTiles } from "../shared/connectionsLogic";
-import { isRankUnlocked } from "../shared/rankStorage";
+import { isNewLook } from "../shared/flags";
 import ResultCard from "./ResultCard";
 
 const DIFF_EMOJI = { 1: "🟩", 2: "🟧", 3: "🟪", 4: "🟥" };
@@ -453,7 +453,7 @@ export default function ConnectionsGame({
         </>
       )}
 
-      {gameOver && !askContinue && !revealing && !bonusMode && isRankUnlocked() && (
+      {gameOver && !askContinue && !revealing && !bonusMode && isNewLook() && (
         <ResultCard
           show="sv" won={won} label={bannerLabel}
           title={won ? "Solved!" : bonusSolved ? "Solved on bonus guesses" : "Out of guesses"}
@@ -466,7 +466,7 @@ export default function ConnectionsGame({
         </ResultCard>
       )}
 
-      {gameOver && !askContinue && !revealing && !bonusMode && !isRankUnlocked() && (
+      {gameOver && !askContinue && !revealing && !bonusMode && !isNewLook() && (
         <div className={`status-banner ${won ? "win" : "lose"}`}>
           {won
             ? <>⛓️ {bannerLabel} solved with {mistakes} mistake{mistakes !== 1 ? "s" : ""}!</>

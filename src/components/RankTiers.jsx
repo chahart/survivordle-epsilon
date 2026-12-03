@@ -3,7 +3,8 @@ import { show } from "../shared/rankShow";
 import { TIER_COLORS, defaultTiers, placeItem, unplacedOf, loadTiers, saveTiers, inkOn, isSTier, S_LOGO, FLAME_NUDGE, S_DROP } from "../shared/rankTiers";
 import { barColors, moveItem } from "../shared/rank";
 import { renderTierImage, shareOrDownloadImage } from "../shared/rankImage";
-import { CardBody } from "./RankParts";
+import { CardBody, ConfirmButton } from "./RankParts";
+import { track, subjectOf } from "../shared/track";
 import { submitRankTiers } from "../shared/rankApi";
 import { getRankAnonId } from "../shared/rankStorage";
 
@@ -41,7 +42,13 @@ function TierButtons({ tiers, onPick }) {
 export default function RankTiers({ kind, cfg, items, byId, navigate, base, title = "Tier List", blurb }) {
   const ids = useMemo(() => items.map(w => w.id), [items]);
   const [tiers, setTiers] = useState(() => loadTiers(kind));
-  const [view, setView] = useState("board"); // "board" | "quick" | "edit"
+  // "board" | "quick" | "edit". On a touch screen a fresh list (nothing placed yet)
+  // opens in Quick place: one name at a time with big tier buttons, instead of a
+  // crowded board. Once anything is placed it opens on the board.
+  const [view, setView] = useState(() => {
+    const touch = typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches;
+    return touch && unplacedOf(tiers, ids).length === ids.length ? "quick" : "board";
+  });
   const [sel, setSel] = useState(null);       // id picked up by a tap
   const [landed, setLanded] = useState(null); // id that just moved (gets the landing animation)
   const [drag, setDrag] = useState(null);     // { id, x, y, over } while a mouse drag is in flight
@@ -127,7 +134,8 @@ export default function RankTiers({ kind, cfg, items, byId, navigate, base, titl
     try {
       const light = !!document.querySelector(".light");
       const blob = await renderTierImage(tiers, byId, { title: "My Tier List", subtitle: cfg.noun, light });
-      await shareOrDownloadImage(blob, `survivor-${kind}-tier-list.png`);
+      const outcome = await shareOrDownloadImage(blob, `survivor-${kind}-tier-list.png`);
+      if (outcome) track("rank_share", { surface: "tier", format: "image", outcome, ...subjectOf(kind), size: placedCount, show: show().id });
     } finally {
       setBusy(false);
     }
@@ -182,7 +190,7 @@ export default function RankTiers({ kind, cfg, items, byId, navigate, base, titl
             className="rk-btn" disabled={tiers.length >= MAX_TIERS}
             onClick={() => update([...tiers, { id: `t${Date.now().toString(36)}`, name: "New", color: TIER_COLORS[tiers.length % TIER_COLORS.length], items: [] }])}
           >+ Add tier</button>
-          <button className="rk-btn" onClick={() => { if (window.confirm("Reset to S–F? This also clears your tier list.")) update(defaultTiers()); }}>Reset</button>
+          <ConfirmButton className="rk-btn" label="Reset" confirmLabel="Tap again: back to S–F, list cleared" onConfirm={() => update(defaultTiers())} />
           <button className="rk-btn primary" onClick={() => setView("board")}>Done</button>
         </div>
       </>
@@ -216,7 +224,7 @@ export default function RankTiers({ kind, cfg, items, byId, navigate, base, titl
 
       <div className="rk-row">
         <button className="rk-btn primary" disabled={busy || !placedCount} onClick={share}>{busy ? "Making image…" : "Share image"}</button>
-        <button className="rk-btn" disabled={!placedCount} onClick={() => { if (window.confirm("Clear your tier list? Your tiers stay.")) update(tiers.map(t => ({ ...t, items: [] }))); }}>Clear</button>
+        <ConfirmButton className="rk-btn" disabled={!placedCount} label="Clear" confirmLabel="Tap again to clear" onConfirm={() => update(tiers.map(t => ({ ...t, items: [] })))} />
       </div>
       {!placedCount && <div className="rk-note">Place at least one to share. You don't have to place them all.</div>}
 

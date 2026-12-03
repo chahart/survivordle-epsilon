@@ -8,7 +8,12 @@ const BB_TITLE = "Big Brotherdle: Daily Big Brother Houseguest Guessing Game";
 const BB_DESCRIPTION = "Guess the Big Brother houseguest in 8 tries. New puzzle every day: match by season, comp wins, placement, age, and more!";
 
 const CONNECTIONS_TITLE = "Survivor Connections: Daily Survivor Word Grouping Puzzle";
-const CONNECTIONS_DESCRIPTION = "Group 16 Survivor words into 4 hidden categories. Play the daily puzzle or community-made puzzles!";
+const RANK_TITLE = "Survivordle Rank: Rank Every Survivor Season, Winner and Returnee";
+const RANK_DESCRIPTION = "Rank Survivor seasons, winners and returnees head to head, then see how your list compares with everyone else's. Plus a new matchup to vote on every day.";
+const RANK_TODAY_TITLE = "Survivordle Rank: Today's Matchup";
+const RANK_TODAY_DESCRIPTION = "One Survivor matchup a day. Pick a side, guess whether the crowd agrees, and see how everyone split.";
+
+const CONNECTIONS_DESCRIPTION ="Group 16 Survivor words into 4 hidden categories. Play the daily puzzle or community-made puzzles!";
 
 // bigbrotherdle.com normally 301s to survivordle.com (see vercel.json / domain settings).
 // That redirect is invisible to real browsers but breaks most link-preview crawlers, which
@@ -65,17 +70,20 @@ export default async function middleware(request) {
 
   const isBB = url.pathname === "/bb" || url.pathname.startsWith("/bb/");
   const isConnections = url.pathname === "/connections" || url.pathname.startsWith("/connections/");
-  if (!isBB && !isConnections) return;
+  const isRank = url.pathname === "/rank" || url.pathname.startsWith("/rank/");
+  if (!isBB && !isConnections && !isRank) return;
 
   // Connections pages get per-page title/description/canonical (see connectionsSEO.js).
+  // Rank: Today's Matchup links (the ones people share) get their own preview.
   const cx = isConnections ? getConnectionsSEO(url.pathname) : null;
-  const BB_TITLE_ = isBB ? BB_TITLE : cx?.title ?? CONNECTIONS_TITLE;
-  const BB_DESCRIPTION_ = isBB ? BB_DESCRIPTION : cx?.description ?? CONNECTIONS_DESCRIPTION;
+  const rankToday = isRank && url.pathname.startsWith("/rank/today");
+  const BB_TITLE_ = isBB ? BB_TITLE : isRank ? (rankToday ? RANK_TODAY_TITLE : RANK_TITLE) : cx?.title ?? CONNECTIONS_TITLE;
+  const BB_DESCRIPTION_ = isBB ? BB_DESCRIPTION : isRank ? (rankToday ? RANK_TODAY_DESCRIPTION : RANK_DESCRIPTION) : cx?.description ?? CONNECTIONS_DESCRIPTION;
   const pageUrl = cx?.canonical ?? `https://survivordle.com${url.pathname}`;
 
   // og:url/canonical intentionally stay pinned to the production domain (SEO identity).
   // og:image must use the requesting host so crawlers can actually fetch it on preview deployments.
-  const BB_IMAGE = `${url.origin}/${isBB ? "Big_Brotherdle_Thumbnail.png" : "og-connections-image.png"}`;
+  const BB_IMAGE = `${url.origin}/${isBB ? "Big_Brotherdle_Thumbnail.png" : isRank ? "og-image.png" : "og-connections-image.png"}`;
 
   const response = await fetch(new URL("/index.html", url));
   let html = await response.text();

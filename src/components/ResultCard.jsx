@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getUpNext, getMoreTiles, getModeLinks } from "../shared/upNext";
+import { track } from "../shared/track";
 
 const SHOW_HEX = { sv: "#e8742a", bb: "#5aaedd" };
 
@@ -60,7 +61,8 @@ export default function ResultCard({
       <MoreTiles tiles={tiles} />
 
       {next && (
-        <Link to={next.to} className={`rc-next${next.featured ? " featured" : ""}`}>
+        <Link to={next.to} className={`rc-next${next.featured ? " featured" : ""}`}
+          onClick={() => track("promo_click", { from: pathname, to: next.to, tile: "up_next", done: false })}>
           <span className="rc-next-label">{next.featured ? "New today" : "Still to play"}</span>
           <span className="rc-next-name">{next.name}</span>
           <span className="rc-next-blurb">{next.blurb}</span>
@@ -74,6 +76,7 @@ export default function ResultCard({
 // "Keep playing" tile grid: the result cards and Rank's end screens share it.
 // tiles: from getMoreTiles, optionally with extra { to, name, blurb, show, kind } entries.
 export function MoreTiles({ tiles }) {
+  const { pathname } = useLocation();
   return (
     <nav className="rc-more" aria-label="Keep playing">
       <style>{TILES_CSS}</style>
@@ -81,7 +84,8 @@ export function MoreTiles({ tiles }) {
       <div className="rc-tiles">
         {tiles.map(t => (
           <Link key={t.to} to={t.to} className={`rc-tile${t.kind ? ` ${t.kind}` : ""}${t.done ? " done" : ""}`}
-            style={{ "--tile-accent": SHOW_HEX[t.show] }}>
+            style={{ "--tile-accent": SHOW_HEX[t.show] }}
+            onClick={() => track("promo_click", { from: pathname, to: t.to, tile: t.kind || "game", done: !!t.done })}>
             <span className="rc-tile-name">
               {t.kind === "rank" && <span aria-hidden="true">★ </span>}{t.name}
               {t.done && <span className="rc-tile-check" aria-label="done today">✓</span>}

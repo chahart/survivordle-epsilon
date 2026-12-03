@@ -1,53 +1,62 @@
-import { Component, useEffect, useMemo, useState } from "react";
+import { Component, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   winnersOf, seasonItems, newSession, syncSession, replay, choose, undo,
-  currentRanking, moveItem, seasonsOf, isDone, toSortSession, playersOf, shuffledIds,
-  templateItems, returneesOf, bbLists, bbCast,
+  currentRanking, moveItem, seasonsOf, isDone, toSortSession, playersOf,
+  templateItems, returneesOf, bbLists, bbCast, estimatePicks, pickProgress, expandSession, subOf,
 } from "../shared/rank";
+import { presetsFor, resolvePool, MIN_POOL } from "../shared/rankPresets";
+import { track, subjectOf } from "../shared/track";
+import { BB_RANK_LAUNCHED, LAUNCHED } from "../shared/flags";
+import useSEO from "../shared/useSEO";
 import { SHOWS, show, setShow, rp } from "../shared/rankShow";
 import TIER_TEMPLATES from "../shared/tierTemplates.json";
 import {
   loadRankSession, saveRankSession, clearRankSession,
-  getRankAnonId, getSubmittedSig, setSubmittedSig,
+  getRankAnonId, getSubmittedSig, setSubmittedSig, loadPool, savePool,
 } from "../shared/rankStorage";
 import { submitRankRemote } from "../shared/rankApi";
-import { RANK_CSS, Matchup, RankList, Leaderboard, SeasonPicker, ShareButtons, TribeCompare, KeepPlaying } from "../components/RankParts";
+import { RANK_CSS, Matchup, RankList, Leaderboard, ShareButtons, TribeCompare, KeepPlaying, ConfirmButton, Bar } from "../components/RankParts";
 import RankBlind from "../components/RankBlind";
 import RankTiers from "../components/RankTiers";
 import RankToday, { TodayPeek } from "../components/RankToday";
-import { TierStrip, TierGallery } from "../components/RankTierHub";
+import { TierGallery } from "../components/RankTierHub";
+import AdSlot from "../components/AdSlot";
 
 // "Players" on Survivor, "Houseguests" on Big Brother.
 const playersWord = w => (show().id === "bb" && w === "Players" ? "Houseguests" : w);
 
-const MIN_SUBMIT = 10; // must match rank_submissions.sql
+const MIN_SUBMIT = MIN_POOL; // must match rank_submissions.sql
 
-// Board settings, worded for the current show.
+// Board settings, worded for the current show. Every subject gets the same screen:
+// pick a pool (ask), see how many picks it takes (unit), start head-to-head.
+// blind: offers Blind 5 / 10 under "More ways to rank".
 const kinds = () => ({
   winners: {
     title: "Rank the Winners",
-    blurb: "Pick the better winner, head to head, until you've built your own board.",
+    ask: "Winners from which seasons?",
+    unit: "winners",
     question: "Who's the better winner?",
     noun: `${show().name} winners`,
-    setup: "Which seasons have you watched? You'll only be asked about their winners.",
     line: w => `${w.name} (${show().short}${w.season})`,
+    blind: true,
   },
   seasons: {
     title: "Rank the Seasons",
-    blurb: "Pick the better season, head to head, until you've built your own board.",
+    ask: "Which seasons?",
+    unit: "seasons",
     question: "Which season is better?",
     noun: `${show().name} seasons`,
-    setup: "Which seasons have you watched? You'll only be asked about those.",
     line: w => (show().id === "bb" ? w.name : `${w.name} (S${w.season})`),
+    blind: true,
   },
   returnees: {
     title: "Best Returnees to Never Win",
-    blurb: "Everyone who came back without ever winning. Head to head, or drag them into order.",
+    ask: "Which returnees? (by the last season they played)",
+    unit: "returnees",
     question: "Who's the better player?",
     noun: "returnees who never won",
     line: w => w.name,
-    sortable: true,
   },
 });
 
@@ -90,14 +99,25 @@ function RankPage({ contestants }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
-  // Keep the page out of search results while it's under wraps.
+  // Keep the page out of search results while it's under wraps (until LAUNCHED;
+  // Big Brother Rank until BB_RANK_LAUNCHED).
+  const indexable = show().id === "bb" ? BB_RANK_LAUNCHED : LAUNCHED;
+  const todayPage = pathname === rp("/today");
+  useSEO({
+    title: todayPage ? `${show().title}: Today's Matchup` : `${show().title}: Rank Every ${show().name} Season, Winner and Returnee`,
+    description: todayPage
+      ? `One ${show().name} matchup a day. Pick a side, guess whether the crowd agrees, and see how everyone split.`
+      : `Rank ${show().name} seasons, winners and returnees head to head, then see how your list compares with everyone else's.`,
+    canonical: `https://survivordle.com${pathname}`,
+  });
   useEffect(() => {
+    if (indexable) return;
     const meta = document.createElement("meta");
     meta.name = "robots";
     meta.content = "noindex, nofollow";
     document.head.appendChild(meta);
     return () => meta.remove();
-  }, []);
+  }, [indexable]);
 
   const bb = show().id === "bb";
   const lists = useMemo(
@@ -113,12 +133,13 @@ function RankPage({ contestants }) {
   const players = useMemo(() => (sn ? (bb ? bbCast : playersOf)(contestants, +sn) : []), [bb, sn, contestants]);
   const cfg = sn
     ? {
-      title: `${players[0]?.label} ${playersWord("Players")}`,
-      blurb: "Rank this season's cast, one matchup at a time or by dragging them into order.",
+      title: bb ? "Rank the Houseguests" : "Rank the Cast",
+      sub: players[0]?.label, // "Survivor: Pearl Islands", "Survivor 47"
+      ask: "Who's in?",
+      unit: playersWord("Players").toLowerCase(),
       question: "Who's the better player?",
       noun: `${players[0]?.label} ${playersWord("Players").toLowerCase()}`,
       line: w => w.name,
-      sortable: true,
     }
     : KINDS[kind];
 
@@ -127,7 +148,9 @@ function RankPage({ contestants }) {
       <style>{RANK_CSS}</style>
       <div className="rk" style={{ "--rk-accent": show().accent, "--rk-deep": show().deep }}>
         {cfg && (sn ? players : lists[kind]).length
-          ? <Board key={kind} kind={kind} cfg={cfg} items={sn ? players : lists[kind]} seasonList={lists.seasons} step={step} arg={arg} navigate={navigate} />
+          ? <Board key={kind} kind={kind} cfg={cfg} items={sn ? players : lists[kind]} step={step} arg={arg} navigate={navigate} />
+          : kind === "boards" && lists.seasons.length
+            ? <Boards sub={step} lists={lists} contestants={contestants} navigate={navigate} />
           : kind === "players"
             ? <PlayerSeasons navigate={navigate} seasons={lists.seasons} />
             : kind === "tiers" && lists.seasons.length
@@ -136,7 +159,7 @@ function RankPage({ contestants }) {
               ? <TemplateTiers key={step} slug={step} templates={templates} contestants={contestants} seasons={lists.seasons} navigate={navigate} />
               : kind === "today" && lists.seasons.length
                 ? <RankToday lists={lists} navigate={navigate} />
-                : <Chooser navigate={navigate} lists={lists} contestants={contestants} templates={templates} />}
+                : <RankHome navigate={navigate} lists={lists} />}
       </div>
     </>
   );
@@ -151,7 +174,19 @@ function TemplateTiers({ slug, templates, contestants, seasons, navigate }) {
   return <RankTiers kind={`t-${slug}`} cfg={{ noun: tpl.noun }} items={items} byId={byId} navigate={navigate} base={rp("/tiers")} title={tpl.title} blurb={tpl.blurb} />;
 }
 
-function Chooser({ navigate, lists, contestants, templates }) {
+// One line under a subject tile: where you are with it.
+function subjectStatus(kind, count, unit) {
+  const session = loadRankSession(kind);
+  if (!session) return { text: `${count} ${unit}` };
+  if (isDone(session)) return { text: "Done ✓ · see your board", go: true };
+  const p = pickProgress(session);
+  return { text: `Resume · ${p.pct}% done`, go: true };
+}
+
+// /rank: today's matchup first (the daily habit), then "What do you want to rank?"
+// as four tiles, then the consensus as a reward to browse. Tier lists, quick sort
+// and blind live one level down, under each subject's "More ways to rank".
+function RankHome({ navigate, lists }) {
   // Winners are masked ("Winner of …") so the front page doesn't name anyone.
   const maps = useMemo(() => {
     const seasonName = new Map(lists.seasons.map(s => [s.season, s.name]));
@@ -160,79 +195,144 @@ function Chooser({ navigate, lists, contestants, templates }) {
       seasons: new Map(lists.seasons.map(s => [s.season, s])),
     };
   }, [lists]);
-  const [peek, setPeek] = useState("winners");
-  const card = (to, t, d) => (
-    <button key={to} className="rk-big" onClick={() => navigate(to)}>
-      <div className="t">{t}</div>
-      <div className="d">{d}</div>
-    </button>
-  );
+  const [peek, setPeek] = useState("seasons");
+  const KINDS = kinds();
+  const subjects = [
+    { kind: "seasons", title: "Seasons", status: subjectStatus("seasons", lists.seasons.length, KINDS.seasons.unit) },
+    { kind: "winners", title: "Winners", status: subjectStatus("winners", lists.winners.length, KINDS.winners.unit) },
+    { kind: "returnees", title: "Returnees", status: { text: "Best to never win" } },
+    { kind: "players", title: show().id === "bb" ? "A season's houseguests" : "A season's cast", status: { text: "Pick a season" } },
+  ];
   return (
     <>
-      {/* Show switch: each show is its own Rank, at its own address. */}
-      <div className="rk-row">
-        <div className="rk-seg" role="group" aria-label="Show">
-          {Object.values(SHOWS).map(s => (
-            <button key={s.id} className={s.id === show().id ? "on" : ""} aria-pressed={s.id === show().id} onClick={() => navigate(s.base)}>{s.name}</button>
-          ))}
+      {/* Show switch: only once Big Brother Rank is public (or you're already on it). */}
+      {(BB_RANK_LAUNCHED || show().id === "bb") && (
+        <div className="rk-row">
+          <div className="rk-seg" role="group" aria-label="Show">
+            {Object.values(SHOWS).map(s => (
+              <button key={s.id} className={s.id === show().id ? "on" : ""} aria-pressed={s.id === show().id} onClick={() => navigate(s.base)}>{s.name}</button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
       <h1>Rank</h1>
       <div className="rk-sub">The community's {show().name} rankings. Heavy spoilers ahead.</div>
       {lists.seasons.length > 0 && <RankToday lists={lists} navigate={navigate} inline />}
-      <div className="rk-hrow">
-        <div className="rk-h2">Tier lists</div>
-        <button className="rk-link" onClick={() => navigate(rp("/tiers"))}>See all</button>
+
+      <div className="rk-h2">What do you want to rank?</div>
+      <div className="rk-subjects">
+        {subjects.map(s => (
+          <button key={s.kind} className="rk-subject" onClick={() => navigate(rp(`/${s.kind}`))}>
+            <span className="t">{s.title}</span>
+            <span className={`d${s.status.go ? " go" : ""}`}>{s.status.text}</span>
+          </button>
+        ))}
       </div>
-      <TierStrip lists={lists} contestants={contestants} templates={templates} navigate={navigate} />
-      <div className="rk-h2">Consensus top 5</div>
+
+      <AdSlot id="rank-home-mid" />
+
+      <div className="rk-h2">The {show().crowd}'s top 5</div>
       <div className="rk-row">
         <div className="rk-seg">
-          <button className={peek === "winners" ? "on" : ""} onClick={() => setPeek("winners")}>Winners</button>
           <button className={peek === "seasons" ? "on" : ""} onClick={() => setPeek("seasons")}>Seasons</button>
+          <button className={peek === "winners" ? "on" : ""} onClick={() => setPeek("winners")}>Winners</button>
         </div>
       </div>
       <Leaderboard key={peek} kind={peek} bySeason={maps[peek]} top={5} empty={<TodayPeek navigate={navigate} />} />
       <div className="rk-row">
-        <button className="rk-link" onClick={() => navigate(rp(`/${peek}`))}>See the full {peek} ranking</button>
+        <button className="rk-link" onClick={() => navigate(rp(`/boards/${peek}`))}>All leaderboards →</button>
       </div>
-      <div className="rk-h2">Rank your own</div>
-      <div className="rk-cards">
-        {card(rp("/winners"), "Winners", `Who's the best ${show().winnerWord}?`)}
-        {card(rp("/seasons"), "Seasons", "Which seasons are the greatest?")}
-        {card(rp("/players"), playersWord("Players"), "Rank the cast of any season.")}
-        {card(rp("/returnees"), "Returnees", "The best to never win.")}
-      </div>
+      <KeepPlaying skip={[rp("/today"), rp("/seasons"), rp("/winners")]} />
     </>
+  );
+}
+
+// "20 Heroes vs. Villains"; numbered seasons (41+) have no name, so "Season 47".
+function SeasonLabel({ season, name }) {
+  return /^\d+$/.test(name || "") ? <b>Season {season}</b> : <><b>{season}</b> {name}</>;
+}
+
+// Newest season first; to(n) is where a season's chip goes.
+function SeasonChips({ seasons, to, navigate }) {
+  return (
+    <div className="rk-chips">
+      {[...seasons].reverse().map(x => (
+        <button key={x.season} className="rk-chip" onClick={() => navigate(to(x.season))}>
+          <SeasonLabel season={x.season} name={x.seasonName} />
+        </button>
+      ))}
+    </div>
   );
 }
 
 function PlayerSeasons({ navigate, seasons }) {
   return (
     <>
-      <button className="rk-backbtn" onClick={() => navigate(rp())}>All rankings</button>
+      <button className="rk-backbtn" onClick={() => navigate(rp())}>Rank</button>
       <h1>{playersWord("Players")}</h1>
       <div className="rk-sub">Pick a season to rank its cast.</div>
-      <div className="rk-chips">
-        {[...seasons].reverse().map(x => (
-          <button key={x.season} className="rk-chip" onClick={() => navigate(rp(`/s${x.season}`))}>
-            <b>{x.season}</b> {x.seasonName}
-          </button>
-        ))}
-      </div>
+      <SeasonChips seasons={seasons} to={n => rp(`/s${n}`)} navigate={navigate} />
     </>
   );
 }
 
-function Board({ kind, cfg, items, seasonList, step, arg, navigate }) {
+// /rank/boards/<kind>: every consensus board, browsable without ranking anything.
+// <kind> is seasons | winners | returnees | casts (season chooser) | s<N> (one cast).
+function Boards({ sub, lists, contestants, navigate }) {
+  const bb = show().id === "bb";
+  const sn = /^s(\d+)$/.exec(sub || "")?.[1];
+  const tab = sn ? "casts" : ["seasons", "winners", "returnees", "casts"].includes(sub) ? sub : "seasons";
+  const kind = sn ? `s${sn}` : tab;
+  const items = useMemo(
+    () => (sn ? (bb ? bbCast : playersOf)(contestants, +sn) : tab === "casts" ? [] : lists[tab]),
+    [bb, sn, tab, contestants, lists],
+  );
+  const bySeason = useMemo(() => new Map(items.map(w => [w.season, w])), [items]);
+  useEffect(() => {
+    if (kind !== "casts") track("rank_board_view", { ...subjectOf(kind), show: show().id });
+  }, [kind]);
+  const tabs = [["seasons", "Seasons"], ["winners", "Winners"], ["returnees", "Never won"], ["casts", "Casts"]];
+  return (
+    <>
+      <button className="rk-backbtn" onClick={() => navigate(rp())}>Rank</button>
+      <h1>Leaderboards</h1>
+      <div className="rk-sub">Built from every ranking and daily vote. Updates every few minutes.</div>
+      <div className="rk-row">
+        <div className="rk-seg fill" role="group" aria-label="Board">
+          {tabs.map(([k, label]) => (
+            <button key={k} className={tab === k ? "on" : ""} aria-pressed={tab === k} onClick={() => navigate(rp(`/boards/${k}`), { replace: true })}>{label}</button>
+          ))}
+        </div>
+      </div>
+      {tab === "casts" && !sn ? (
+        <>
+          <div className="rk-note">Pick a season to see how the {show().crowd} ranks its cast.</div>
+          <SeasonChips seasons={lists.seasons} to={n => rp(`/boards/s${n}`)} navigate={navigate} />
+        </>
+      ) : (
+        <>
+          {sn && <div className="rk-h2">{items[0]?.label}</div>}
+          <Leaderboard key={kind} kind={kind} bySeason={bySeason} />
+          <div className="rk-row">
+            <button className="rk-btn primary" onClick={() => navigate(rp(`/${kind}`))}>Rank your own</button>
+          </div>
+          <AdSlot id="rank-boards-bottom" />
+        </>
+      )}
+    </>
+  );
+}
+
+function Board({ kind, cfg, items, step, arg, navigate }) {
   const byId = useMemo(() => new Map(items.map(w => [w.id, w])), [items]);
   const bySeason = useMemo(() => new Map(items.map(w => [w.season, w])), [items]);
   const ids = useMemo(() => items.map(w => w.id), [items]);
+  const presets = useMemo(() => presetsFor(kind, items, show().id), [kind, items]);
 
   const [session, setSession] = useState(() => loadRankSession(kind));
-  const [selected, setSelected] = useState(() => seasonList.map(x => x.season));
-  const [mode, setMode] = useState("1v1");
-  const [placementStart, setPlacementStart] = useState(true);
+  // The pool to rank, remembered per subject so a refresh or back swipe keeps it.
+  const [pool, setPoolState] = useState(() => resolvePool(loadPool(kind), presets, items));
+  const setPool = next => { savePool(kind, next); setPoolState(next); };
 
   // Pick up items added by a data update (new seasons) without losing progress.
   const activeSession = useMemo(() => (session ? syncSession(session, ids) : session), [session, ids]);
@@ -245,76 +345,64 @@ function Board({ kind, cfg, items, seasonList, step, arg, navigate }) {
     setSession(next);
   }
 
+  // Callers confirm first (ConfirmButton): there's no way back to head-to-head.
   function toSort() {
-    if (!window.confirm("Switch to quick sort? You can't go back to 1v1 for this ranking.")) return;
-    update(toSortSession(session, ids));
+    update(toSortSession(activeSession, ids));
     navigate(`${base}/results`);
   }
 
-  function start() {
-    if (cfg.sortable) {
-      const s = newSession(ids);
-      if (mode === "sort") {
-        update({ ...s, mode: "sort", manual: placementStart ? ids : shuffledIds(ids, s.seed) });
-        navigate(`${base}/results`);
-      } else {
-        update(s);
-        navigate(`${base}/play`);
-      }
-      return;
+  // method: "h2h" (head-to-head) or "quick_sort" (drag the pool into order).
+  function start(method) {
+    const picked = new Set(pool.ids);
+    const poolIds = ids.filter(id => picked.has(id)); // in list order: season order, A–Z, or finish order
+    track("rank_start", {
+      ...subjectOf(kind), method, preset: pool.preset, pool_size: poolIds.length,
+      est_picks: method === "h2h" ? estimatePicks(poolIds.length) : 0, resumed: false, show: show().id,
+    });
+    const s = { ...newSession(ids, poolIds), startedAt: Date.now() }; // startedAt: for rank_complete's duration
+    if (method === "quick_sort") {
+      update({ ...s, mode: "sort", manual: poolIds });
+      navigate(`${base}/results`);
+    } else {
+      update(s);
+      navigate(`${base}/play`);
     }
-    const picked = new Set(selected);
-    update(newSession(ids, items.filter(w => picked.has(w.season)).map(w => w.id)));
-    navigate(rp(`/${kind}/play`));
   }
 
+  function resume() {
+    const p = pickProgress(activeSession);
+    track("rank_start", {
+      ...subjectOf(kind), method: "h2h", pool_size: activeSession.order.length, est_picks: p.total,
+      picks_done: p.picks, resumed: true, show: show().id,
+    });
+    navigate(`${base}/play`);
+  }
+
+  // Confirmed in the UI (ConfirmButton) before this runs.
   function startOver() {
-    if (!window.confirm("Start over? Your current ranking will be erased.")) return;
     clearRankSession(kind);
     setSession(null);
-    navigate(rp(`/${kind}/setup`));
   }
 
+  // A finished head-to-head that doesn't cover the whole chosen pool (the poll's
+  // 5-item mini-rank, or a short custom pick) can grow: earlier answers are kept.
+  const missing = activeSession ? pool.ids.filter(id => !activeSession.order.includes(id)) : [];
+  const grow = activeSession && activeSession.mode !== "sort" && missing.length && isDone(activeSession)
+    ? {
+      note: activeSession.order.length < MIN_SUBMIT
+        ? `Rankings of ${MIN_SUBMIT} or more go into the ${show().crowd}'s board.`
+        : `Keep going with ${presets.find(p => p.key === pool.preset)?.label || "your picks"}?`,
+      label: `Add ${missing.length} more ${cfg.unit}`,
+      go: () => {
+        track("rank_start", { ...subjectOf(kind), method: "h2h", preset: pool.preset, pool_size: activeSession.order.length + missing.length, resumed: true, grow: true, show: show().id });
+        update(expandSession(activeSession, missing));
+        navigate(`${base}/play`);
+      },
+    }
+    : null;
+
   const base = rp(`/${kind}`);
-  if (step === "setup") {
-    return (
-      <>
-        <button className="rk-backbtn" onClick={() => navigate(base)}>Back</button>
-        <h1>{cfg.title}</h1>
-        {cfg.sortable ? (
-          <>
-            <div className="rk-row">
-              <div className="rk-seg">
-                <button className={mode === "1v1" ? "on" : ""} onClick={() => setMode("1v1")}>1v1</button>
-                <button className={mode === "sort" ? "on" : ""} onClick={() => setMode("sort")}>Quick sort</button>
-              </div>
-            </div>
-            <div className="rk-sub">
-              {mode === "1v1"
-                ? "Pick the better player, head to head. You can switch to quick sort later."
-                : "Drag everyone into your order."}
-            </div>
-            {mode === "sort" && (
-              <div className="rk-row">
-                <div className="rk-seg">
-                  <button className={placementStart ? "on" : ""} onClick={() => setPlacementStart(true)}>{/^s\d/.test(kind) ? "Start in placement order" : "Start A–Z"}</button>
-                  <button className={placementStart ? "" : "on"} onClick={() => setPlacementStart(false)}>Start random</button>
-                </div>
-              </div>
-            )}
-          </>
-        ) : (
-          <>
-            <div className="rk-sub">{cfg.setup}</div>
-            <SeasonPicker seasons={seasonList} selected={selected} onChange={setSelected} />
-          </>
-        )}
-        <div className="rk-row">
-          <button className="rk-btn primary" disabled={!cfg.sortable && selected.length < 2} onClick={start}>Start ranking</button>
-        </div>
-      </>
-    );
-  }
+  if (step === "setup") return <Redirect to={base} navigate={navigate} />; // old address: setup now lives on the subject screen
   if (step === "tiers") {
     return <RankTiers kind={kind} cfg={cfg} items={items} byId={byId} navigate={navigate} base={base} />;
   }
@@ -324,12 +412,18 @@ function Board({ kind, cfg, items, seasonList, step, arg, navigate }) {
   if (step === "play" || step === "results") {
     if (!activeSession) return <Redirect to={base} navigate={navigate} />;
     return step === "play"
-      ? <Play cfg={cfg} session={activeSession} byId={byId} update={update} navigate={navigate} base={base} toSort={cfg.sortable ? toSort : null} />
-      : <Results kind={kind} cfg={cfg} session={activeSession} byId={byId} bySeason={bySeason} update={update} navigate={navigate} base={base} toSort={cfg.sortable ? toSort : null} />;
+      ? <Play kind={kind} cfg={cfg} session={activeSession} byId={byId} update={update} navigate={navigate} base={base} toSort={toSort} />
+      : <Results kind={kind} cfg={cfg} session={activeSession} byId={byId} bySeason={bySeason} update={update} navigate={navigate} base={base} toSort={toSort} grow={grow} />;
   }
   // Items added by a data update since the last visit (a new season's winner).
   const added = activeSession && session ? activeSession.order.length - session.order.length : 0;
-  return <Home cfg={cfg} kind={kind} session={activeSession} added={added} bySeason={bySeason} startOver={startOver} navigate={navigate} base={base} />;
+  return (
+    <Subject
+      kind={kind} cfg={cfg} items={items} session={activeSession} added={added} bySeason={bySeason}
+      presets={presets} pool={pool} setPool={setPool} start={start} resume={resume} startOver={startOver}
+      navigate={navigate} base={base}
+    />
+  );
 }
 
 function Redirect({ to, navigate }) {
@@ -337,73 +431,199 @@ function Redirect({ to, navigate }) {
   return null;
 }
 
-function Home({ cfg, kind, session, added, bySeason, startOver, navigate, base }) {
+// /rank/<kind>: the same screen for every subject. One primary action: pick a pool
+// (preset chips, or Custom), see how long it takes, start head-to-head. Other
+// methods wait under "More ways to rank"; the consensus board closes the page.
+function Subject({ kind, cfg, items, session, added, bySeason, presets, pool, setPool, start, resume, startOver, navigate, base }) {
+  const [custom, setCustom] = useState(pool.preset === "custom");
   const done = session ? isDone(session) : false;
+  const prog = session && !done ? pickProgress(session) : null;
+  const n = pool.ids.length;
+  const label = cfg.blind ? w => <SeasonLabel season={w.season} name={w.seasonName} /> : w => w.name;
+
   return (
     <>
-      <button className="rk-backbtn" onClick={() => navigate(rp())}>All rankings</button>
+      <button className="rk-backbtn" onClick={() => navigate(rp())}>Rank</button>
       <h1>{cfg.title}</h1>
-      <div className="rk-sub">{cfg.blurb}</div>
+      {cfg.sub && <div className="rk-sub">{cfg.sub}</div>}
       {added > 0 && <div className="rk-note"><b>{added} new since your last visit.</b> Resume to place {added === 1 ? "it" : "them"} in your ranking.</div>}
-      <div className="rk-row">
-        {!session && <button className="rk-btn primary big" onClick={() => navigate(`${base}/setup`)}>Start ranking</button>}
-        {session && !done && <button className="rk-btn primary big" onClick={() => navigate(`${base}/play`)}>Resume ranking</button>}
-        {done && <button className="rk-btn primary big" onClick={() => navigate(`${base}/results`)}>View my ranking</button>}
-      </div>
-      {session && (
-        <div className="rk-row">
-          {!done && <button className="rk-btn small" onClick={() => navigate(`${base}/results`)}>My board so far</button>}
-          <button className="rk-btn small" onClick={startOver}>Start over</button>
-        </div>
+
+      {session ? (
+        <>
+          <div className="rk-count">
+            {done ? <><b>Your ranking is done.</b> Fine-tune it or share it.</> : <>In progress · <b>{prog.pct}% done</b></>}
+          </div>
+          <div className="rk-row">
+            <button className="rk-btn primary big" onClick={done ? () => navigate(`${base}/results`) : resume}>
+              {done ? "View my ranking" : "Resume"}
+            </button>
+          </div>
+          <div className="rk-row">
+            {!done && <button className="rk-btn small" onClick={() => navigate(`${base}/results`)}>My board so far</button>}
+            <ConfirmButton label="Start a new one" confirmLabel="Tap again to erase it" onConfirm={startOver} />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="rk-ask">{cfg.ask}</div>
+          <div className="rk-presets" role="group" aria-label={cfg.ask}>
+            {presets.map(p => (
+              <button key={p.key} className={`rk-preset${pool.preset === p.key ? " on" : ""}`} aria-pressed={pool.preset === p.key}
+                onClick={() => { setCustom(false); setPool({ preset: p.key, ids: p.ids }); }}>
+                {p.label}
+              </button>
+            ))}
+            <button className={`rk-preset${pool.preset === "custom" ? " on" : ""}`} aria-pressed={pool.preset === "custom"} aria-expanded={custom}
+              onClick={() => { setCustom(c => !c); if (pool.preset !== "custom") setPool({ preset: "custom", ids: pool.ids }); }}>
+              Custom…
+            </button>
+          </div>
+          {/* While choosing by hand, the count and Start stay pinned under the nav. */}
+          <div className={`rk-startbar${custom ? " sticky" : ""}`}>
+            <div className="rk-count">
+              {/* No pick count here on purpose: "about 220 picks" scares people off before they start. */}
+              <b>{n} {cfg.unit}</b> · {n >= 2 ? "stop anytime, it saves" : "pick at least 2"}
+            </div>
+            <div className="rk-row">
+              <button className="rk-btn primary big" disabled={n < 2} onClick={() => start("h2h")}>Start head-to-head</button>
+            </div>
+          </div>
+          {n > 0 && n < MIN_POOL && <div className="rk-note">Fewer than {MIN_POOL} won't count toward the {show().crowd}'s ranking.</div>}
+          {custom && <ItemPicker items={items} ids={pool.ids} label={label} onChange={ids => setPool({ preset: "custom", ids })} />}
+        </>
       )}
-      <div className="rk-label">More ways to play</div>
-      <div className="rk-cards">
-        <button className="rk-big" onClick={() => navigate(`${base}/tiers`)}>
-          <div className="t">Tier list</div>
-          <div className="d">Sort them into S to F tiers.</div>
-        </button>
-        {!cfg.sortable && (
-          <>
-            <button className="rk-big" onClick={() => navigate(`${base}/blind/5`)}>
-              <div className="t">Blind · 5</div>
-              <div className="d">Rank 5 without knowing who's next.</div>
+
+      <details className="rk-more">
+        <summary>More ways to rank</summary>
+        <div className="rk-cards">
+          {!session && (
+            <button className="rk-big" disabled={n < 2} onClick={() => start("quick_sort")}>
+              <div className="t">Quick sort</div>
+              <div className="d">Drag these {n} into order yourself.</div>
             </button>
-            <button className="rk-big" onClick={() => navigate(`${base}/blind/10`)}>
-              <div className="t">Blind · 10</div>
-              <div className="d">Same, but 10 and harder.</div>
-            </button>
-          </>
-        )}
+          )}
+          <button className="rk-big" onClick={() => navigate(`${base}/tiers`)}>
+            <div className="t">Tier list</div>
+            <div className="d">Sort every one into S to F tiers.</div>
+          </button>
+          {cfg.blind && (
+            <>
+              <button className="rk-big" onClick={() => navigate(`${base}/blind/5`)}>
+                <div className="t">Blind · 5</div>
+                <div className="d">Place 5 without knowing who's next.</div>
+              </button>
+              <button className="rk-big" onClick={() => navigate(`${base}/blind/10`)}>
+                <div className="t">Blind · 10</div>
+                <div className="d">Same, but 10 and harder.</div>
+              </button>
+            </>
+          )}
+        </div>
+        <div className="rk-row">
+          <button className="rk-link" onClick={() => navigate(rp("/tiers"))}>Browse every tier list →</button>
+        </div>
+      </details>
+
+      <div className="rk-hrow">
+        <div className="rk-h2">The {show().crowd}'s board</div>
+        <button className="rk-link" onClick={() => navigate(rp(`/boards/${kind}`))}>Full board →</button>
       </div>
-      <div className="rk-h2">Consensus Ranking</div>
-      <Leaderboard kind={kind} bySeason={bySeason} />
+      <Leaderboard kind={kind} bySeason={bySeason} top={5} />
+      <AdSlot id="rank-subject-bottom" />
     </>
   );
 }
 
-function Play({ cfg, session, byId, update, navigate, base, toSort }) {
+// Custom pool: every item as a toggle chip, compact enough for 3 across on a phone.
+function ItemPicker({ items, ids, label, onChange }) {
+  const on = new Set(ids);
+  const toggle = id => onChange(items.filter(w => (w.id === id) !== on.has(w.id)).map(w => w.id));
+  return (
+    <>
+      <div className="rk-row">
+        <button className="rk-btn small" onClick={() => onChange(items.map(w => w.id))}>All</button>
+        <button className="rk-btn small" onClick={() => onChange([])}>None</button>
+      </div>
+      <div className="rk-picker">
+        {items.map(w => (
+          <button key={w.id} className={`rk-chip${on.has(w.id) ? " on" : ""}`} aria-pressed={on.has(w.id)} onClick={() => toggle(w.id)}>
+            {label(w)}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+// Head-to-head. Mobile layout: back + percent on one row, then the question and two
+// tall full-width cards, then Undo / See my board. Everything sits in the page flow
+// (no fixed bars) so nothing tappable lands on the bottom anchor ad. Percent, not
+// a pick count: "pick 12 of ~220" reads as a chore.
+function Play({ kind, cfg, session, byId, update, navigate, base, toSort }) {
   const state = useMemo(() => replay(session), [session]);
   const done = isDone(session);
 
+  // Analytics: rank_complete when the last pick lands here; rank_abandon once if the
+  // page is hidden or left mid-ranking (reason: hidden | closed | board | left).
+  const startedDone = useRef(done);
+  const finished = useRef(false);
+  const exitReason = useRef("left");
+  const latest = useRef({ session, state });
+  useEffect(() => { latest.current = { session, state }; });
+
   useEffect(() => {
-    if (done) navigate(`${base}/results`, { replace: true });
-  }, [done, navigate, base]);
+    if (!done) return;
+    if (!startedDone.current && !finished.current) {
+      finished.current = true;
+      track("rank_complete", {
+        ...subjectOf(kind), method: "h2h", pool_size: session.order.length, picks: session.choices.length,
+        seconds: session.startedAt ? Math.round((Date.now() - session.startedAt) / 1000) : null, show: show().id,
+      });
+    }
+    navigate(`${base}/results`, { replace: true });
+  }, [done, navigate, base, kind, session]);
+
+  useEffect(() => {
+    let sent = false;
+    const send = reason => {
+      const { session: s, state: st } = latest.current;
+      if (sent || finished.current || st.done) return;
+      sent = true;
+      const picks = s.choices.length;
+      const total = picks + st.left;
+      track("rank_abandon", {
+        ...subjectOf(kind), method: "h2h", picks_done: picks, est_total: total, pct: Math.floor((100 * picks) / total),
+        reason, show: show().id,
+      }, { beacon: true });
+    };
+    const onVisibility = () => { if (document.visibilityState === "hidden") send("hidden"); };
+    const onPageHide = () => send("closed");
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", onPageHide);
+      send(exitReason.current);
+    };
+  }, [kind]);
 
   if (done) return null;
   const cur = byId.get(state.cur);
   const other = byId.get(state.other);
   if (!cur || !other) return null;
 
-  const total = session.order.length;
+  const picks = session.choices.length;
+  const pct = Math.min(99, Math.floor((100 * picks) / (picks + state.left)));
+  const placed = state.ranked.length;
+  const toBoard = () => { exitReason.current = "board"; navigate(`${base}/results`); };
   return (
     <>
-      <div className="rk-prog" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={state.ranked.length}>
-        <i style={{ width: `${(state.ranked.length / total) * 100}%` }} />
+      <div className="rk-playhead">
+        <button className="rk-backbtn" onClick={() => navigate(base)}>Back</button>
+        <span className="rk-pct">{pct}% done</span>
       </div>
-      <div className="rk-note">
-        {state.ranked.length < MIN_SUBMIT
-          ? <>{state.ranked.length} of {total} placed · <b>{MIN_SUBMIT - state.ranked.length} more</b> until you can see how you compare to the {show().crowd}</>
-          : <>{state.ranked.length} of {total} placed · <button className="rk-link" onClick={() => navigate(`${base}/results`)}>Compare with the {show().crowd} now →</button></>}
+      <div className="rk-prog" role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+        <i style={{ width: `${pct}%` }} />
       </div>
       <Matchup
         key={`${cur.id}|${other.id}|${session.choices.length}`}
@@ -413,22 +633,38 @@ function Play({ cfg, session, byId, update, navigate, base, toSort }) {
         question={cfg.question}
         onChoose={code => update(choose(session, code))}
       />
-      <div className="rk-row" style={{ marginTop: 18 }}>
+      <div className="rk-playfoot">
         <button className="rk-btn" disabled={!session.choices.length} onClick={() => update(undo(session))}>↶ Undo</button>
-        <button className="rk-btn" onClick={() => navigate(`${base}/results`)}>Stop &amp; see my board</button>
-        {toSort && <button className="rk-btn" onClick={toSort}>Switch to quick sort</button>}
+        <button className="rk-btn" onClick={toBoard}>See my board</button>
       </div>
+      {session.order.length >= MIN_SUBMIT && (
+        <div className="rk-note">
+          {placed < MIN_SUBMIT
+            ? <><b>{MIN_SUBMIT - placed} more</b> placed and you can compare with the {show().crowd}</>
+            : <button className="rk-link" onClick={toBoard}>Compare with the {show().crowd} now →</button>}
+        </div>
+      )}
+      {toSort && (
+        <div className="rk-row">
+          <ConfirmButton className="rk-link" label="Switch to quick sort" confirmLabel="Tap again (you can't switch back)" onConfirm={toSort} />
+        </div>
+      )}
     </>
   );
 }
 
-function Results({ kind, cfg, session, byId, bySeason, update, navigate, base, toSort }) {
+// Results, in peak-end order: the payoff (top 3, you vs the tribe), then share and
+// what to do next, and only then the long list (folded away once it's long).
+// Quick sort is the exception: dragging the list IS the activity, so it leads.
+function Results({ kind, cfg, session, byId, bySeason, update, navigate, base, toSort, grow }) {
   const done = isDone(session);
+  const sort = session.mode === "sort";
   const ranking = useMemo(() => currentRanking(session), [session]);
   const [sentSig, setSentSig] = useState(() => getSubmittedSig(kind));
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const mySig = seasonsOf(ranking, byId).join(",");
+  const prog = useMemo(() => (done ? null : pickProgress(session)), [done, session]);
 
   async function submitNow() {
     setBusy(true);
@@ -436,6 +672,10 @@ function Results({ kind, cfg, session, byId, bySeason, update, navigate, base, t
     if (await submitRankRemote(getRankAnonId(), kind, seasonsOf(ranking, byId))) {
       setSubmittedSig(kind, mySig);
       setSentSig(mySig);
+      track("rank_complete", {
+        ...subjectOf(kind), method: "quick_sort", pool_size: ranking.length, picks: 0,
+        seconds: session.startedAt ? Math.round((Date.now() - session.startedAt) / 1000) : null, show: show().id,
+      });
     } else setFailed(true);
     setBusy(false);
   }
@@ -454,37 +694,88 @@ function Results({ kind, cfg, session, byId, bySeason, update, navigate, base, t
     return () => clearTimeout(t);
   }, [ranking, byId, kind, session.mode]);
 
+  const move = (from, to) => update({ ...session, manual: moveItem(ranking, from, to) });
+  const list = ranking.length === 0
+    ? <div className="rk-note">Nothing ranked yet.</div>
+    : <RankList ids={ranking} byId={byId} drag onMove={done ? move : null} />;
+  const back = <button className="rk-backbtn" onClick={() => navigate(base)}>Back</button>;
+  const board = (
+    <div className="rk-row">
+      <button className="rk-btn" onClick={() => navigate(rp(`/boards/${kind}`))}>See the {show().crowd}'s full board</button>
+    </div>
+  );
+
+  if (sort) {
+    return (
+      <>
+        {back}
+        <h1>Quick Sort</h1>
+        <div className="rk-sub">Drag the ⠿ handles, or tap one and then tap where it goes. Submit when it looks right.</div>
+        {list}
+        <div className="rk-row">
+          <button key={sentSig === mySig} className={`rk-btn primary big${sentSig === mySig ? " rk-pop" : ""}`} disabled={busy || sentSig === mySig} onClick={submitNow}>
+            {sentSig === mySig ? "Submitted ✓" : busy ? "Submitting…" : `Submit to the ${show().crowd}`}
+          </button>
+        </div>
+        {failed && <div className="rk-note">Couldn't submit. Try again.</div>}
+        {ranking.length >= MIN_SUBMIT && sentSig === mySig && <TribeCompare kind={kind} seasons={seasonsOf(ranking, byId)} bySeason={bySeason} cfg={cfg} />}
+        {ranking.length >= 2 && <ShareButtons ranking={ranking} byId={byId} cfg={cfg} kind={kind} primary={sentSig === mySig} />}
+        <KeepPlaying skip={[base]} />
+        <AdSlot id="rank-results-mid" />
+        {board}
+      </>
+    );
+  }
+
+  const top3 = ranking.slice(0, 3).map(id => byId.get(id)).filter(Boolean);
   return (
     <>
-      <h1>My Ranking</h1>
-      {!done && (
-        <>
-          <div className="rk-sub">{ranking.length} placed so far. You can keep going any time.</div>
-          <div className="rk-row">
-            <button className="rk-btn primary" onClick={() => navigate(`${base}/play`)}>Keep ranking</button>
-            {toSort && <button className="rk-btn" onClick={toSort}>Switch to quick sort</button>}
-          </div>
-        </>
+      {back}
+      <h1>{done ? "Your Ranking" : "Your Board So Far"}</h1>
+      {done
+        ? <div className="rk-done">✓ All {ranking.length} {cfg.unit} ranked</div>
+        : (
+          <>
+            <div className="rk-sub">{prog.pct}% done. Pick up where you left off any time.</div>
+            <div className="rk-row">
+              <button className="rk-btn primary big" onClick={() => navigate(`${base}/play`)}>Keep ranking</button>
+            </div>
+          </>
+        )}
+      {top3.length === 3 && (
+        <ol className="rk-podium" aria-label="Your top 3">
+          {top3.map((w, i) => (
+            <li key={w.id}>
+              <Bar w={w} />
+              <span className="n">{i + 1}</span>
+              <span><div className="nm">{w.name}</div><div className="se">{subOf(w)}</div></span>
+            </li>
+          ))}
+        </ol>
       )}
-      {/* Peak-end: the payoff comes before the long list, not under it. */}
       {ranking.length >= MIN_SUBMIT && <TribeCompare kind={kind} seasons={seasonsOf(ranking, byId)} bySeason={bySeason} cfg={cfg} />}
-      {done && <div className="rk-sub">{cfg.sortable ? "Drag the handles (or use the arrows) to set your order." : "Use the arrows to fine-tune your order."}</div>}
-      {ranking.length === 0
-        ? <div className="rk-note">Nothing ranked yet.</div>
-        : <RankList ids={ranking} byId={byId} drag={cfg.sortable} onMove={done ? (from, to) => update({ ...session, manual: moveItem(ranking, from, to) }) : null} />}
-      {session.mode === "sort" && (
-        <div className="rk-row">
-          <button key={sentSig === mySig} className={`rk-btn primary${sentSig === mySig ? " rk-pop" : ""}`} disabled={busy || sentSig === mySig} onClick={submitNow}>
-            {sentSig === mySig ? "Submitted to consensus" : busy ? "Submitting…" : "Submit to consensus"}
-          </button>
-          {failed && <div className="rk-note">Couldn't submit. Try again.</div>}
+      {grow && (
+        <div className="rk-grow">
+          <div className="rk-note">{grow.note}</div>
+          <button className="rk-btn primary" onClick={grow.go}>{grow.label}</button>
         </div>
       )}
       {ranking.length >= 2 && <ShareButtons ranking={ranking} byId={byId} cfg={cfg} kind={kind} />}
-      <div className="rk-row">
-        <button className="rk-btn" onClick={() => navigate(base)}>Consensus ranking</button>
-      </div>
       <KeepPlaying skip={[base]} />
+      <AdSlot id="rank-results-mid" />
+      <details className="rk-more" open={ranking.length <= 10}>
+        <summary>{done ? "Full ranking & fine-tune" : "Full board so far"} ({ranking.length})</summary>
+        <div className="rk-fulllist">
+          {done && <div className="rk-note">Drag the ⠿ handles, or tap one and then tap where it goes.</div>}
+          {list}
+        </div>
+      </details>
+      {board}
+      {toSort && done && (
+        <div className="rk-row">
+          <ConfirmButton className="rk-link" label="Switch to quick sort" confirmLabel="Tap again (you can't switch back)" onConfirm={toSort} />
+        </div>
+      )}
     </>
   );
 }

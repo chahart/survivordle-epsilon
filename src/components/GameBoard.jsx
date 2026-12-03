@@ -24,7 +24,7 @@ function TribeColorCell({ value }) {
 import { evaluateGuess, isWin, normalize } from "../shared/gameLogic";
 import { MAX_GUESSES, COLUMNS, STATUS_EMOJI } from "../shared/constants";
 import { logSolveEvent } from "../shared/supabase";
-import { isRankUnlocked } from "../shared/rankStorage";
+import { isNewLook } from "../shared/flags";
 import ResultCard from "./ResultCard";
 import HintCards from "./HintCards";
 import { hintOutcome } from "../shared/hintOutcome";
@@ -202,7 +202,7 @@ export default function GameBoard({
     ? `Archive #${puzzleNum}`
     : `Survivordle #${puzzleNum}`;
   const bannerIcon = mode === "unlimited" ? "♾️" : mode === "archive" ? "🗓️" : "🔥";
-  const newLook = isRankUnlocked(); // new result card + no-emoji buttons, Rank testers only for now
+  const newLook = isNewLook(); // new result card + no-emoji buttons, Rank testers only for now
 
   const cbStyle = colorblind ? `
     .guess-cell.correct { background: #0a2a5a; border: 1px solid #4a8aff; color: #b0d0ff; }

@@ -5,12 +5,13 @@ import { isRankUnlocked, setRankUnlocked } from "../shared/rankStorage";
 // client-side check, not real security — it only keeps casual visitors out.
 const RANK_PASSWORD = "CH";
 
-export default function RankGate({ children }) {
+// open: skip the password (set from flags.js once a show's Rank has launched).
+export default function RankGate({ open = false, children }) {
   const [unlocked, setUnlocked] = useState(isRankUnlocked);
   const [value, setValue] = useState("");
   const [error, setError] = useState(false);
 
-  if (unlocked) return children;
+  if (open || unlocked) return children;
 
   function submit(e) {
     e.preventDefault();
