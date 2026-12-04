@@ -6,8 +6,7 @@ import { fetchRankLeaderboard, fetchRankRaw } from "../shared/rankApi";
 import { subOf, barColors, compareToConsensus, consensusRows, withoutRanking, moveItem } from "../shared/rank";
 import { getSubmittedSig, getSubmittedAt } from "../shared/rankStorage";
 import { show, rp, shareUrl, cap } from "../shared/rankShow";
-import { renderRankImage, shareOrDownloadImage } from "../shared/rankImage";
-import { track, subjectOf } from "../shared/track";
+import { useShareImage } from "../shared/useShareImage";
 
 // Text-only on purpose (no contestant photos). Tribe colors are just an accent.
 // A season shows one stripe per starting tribe, the winner's tribe on top.
@@ -25,9 +24,9 @@ export const RANK_CSS = `
   .rk .rk-sub { text-align: center; color: var(--text3); font-size: 14px; margin-bottom: 18px; }
   .rk-btn { padding: 10px 16px; font-size: 15px; font-weight: 600; border-radius: 8px; border: 1px solid var(--border);
     background: var(--bg3); color: var(--text); cursor: pointer; font-family: inherit; }
-  .rk-btn:hover { background: var(--bg2); border-color: var(--rk-accent); }
+  @media (hover: hover) { .rk-btn:hover { background: var(--bg2); border-color: var(--rk-accent); } }
   .rk-btn.primary { background: var(--rk-accent); color: #1a1a1a; border-color: var(--rk-accent); }
-  .rk-btn.primary:hover { filter: brightness(1.08); }
+  @media (hover: hover) { .rk-btn.primary:hover { filter: brightness(1.08); } }
   .rk-btn.small { padding: 5px 10px; font-size: 13px; font-weight: 500; }
   .rk-btn:disabled { opacity: .4; cursor: default; }
   .rk-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
@@ -36,7 +35,7 @@ export const RANK_CSS = `
   .rk-pick { position: relative; overflow: hidden; text-align: left; padding: 22px 16px 22px 24px; border-radius: 12px; border: 1px solid var(--border);
     background: var(--bg2); color: var(--text); cursor: pointer; font-family: inherit;
     min-height: 120px; transition: transform .08s, background .12s; }
-  .rk-pick:hover { background: var(--bg3); border-color: var(--rk-accent); }
+  @media (hover: hover) { .rk-pick:hover { background: var(--bg3); border-color: var(--rk-accent); } }
   .rk-pick:active { transform: scale(.98); }
   .rk-pick .nm { font-size: 20px; font-weight: 600; line-height: 1.2; }
   .rk-pick .se { font-size: 13px; color: var(--text3); margin-top: 6px; }
@@ -59,17 +58,17 @@ export const RANK_CSS = `
   .rk-chip { text-align: left; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg2);
     color: var(--text3); font-size: 13px; cursor: pointer; font-family: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rk-chip b { color: var(--text2); margin-right: 3px; }
-  .rk-chip:hover { border-color: var(--rk-accent); }
+  @media (hover: hover) { .rk-chip:hover { border-color: var(--rk-accent); } }
   .rk-chip.on { border-color: var(--rk-accent); box-shadow: inset 0 0 0 1px var(--rk-accent); color: var(--text); font-weight: 700; }
   .rk-chip.on b { color: var(--rk-accent); }
   .rk-big { display: block; width: 100%; text-align: left; padding: 22px 18px; margin: 12px 0; border-radius: 12px;
     border: 1px solid var(--border); background: var(--bg2); color: var(--text); cursor: pointer; font-family: inherit; }
   .rk-big { border-left: 6px solid var(--rk-accent); }
-  .rk-big:hover { background: var(--bg3); border-color: var(--rk-accent); }
+  @media (hover: hover) { .rk-big:hover { background: var(--bg3); border-color: var(--rk-accent); } }
   .rk-big .t { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 1.5px; color: var(--rk-accent); }
   .rk-big .d { color: var(--text3); font-size: 14px; margin-top: 2px; }
   .rk-static { cursor: default; min-height: 0; }
-  .rk-static:hover { background: var(--bg2); border-color: var(--border); }
+  @media (hover: hover) { .rk-static:hover { background: var(--bg2); border-color: var(--border); } }
   .rk-static:active { transform: none; }
   .rk-flip { perspective: 900px; }
   .rk-flip-in { display: grid; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
@@ -78,11 +77,11 @@ export const RANK_CSS = `
   .rk-flip-in > .front { transform: rotateY(180deg); }
   .rk-back { display: flex; align-items: center; justify-content: center; background: var(--rk-accent); border-color: var(--rk-accent);
     color: #1a1a1a; font-family: 'Bebas Neue', sans-serif; font-size: 64px; }
-  .rk-back:hover { background: var(--rk-accent); border-color: var(--rk-accent); }
+  @media (hover: hover) { .rk-back:hover { background: var(--rk-accent); border-color: var(--rk-accent); } }
   @media (prefers-reduced-motion: reduce) { .rk-flip-in { transition: none; } }
   .rk-slot { flex: 1; text-align: left; background: none; border: 1px dashed var(--border); border-radius: 6px; padding: 6px 10px;
     color: var(--text3); font-family: inherit; font-size: 14px; cursor: pointer; }
-  .rk-slot:hover:not(:disabled) { border-color: var(--rk-accent); color: var(--text); }
+  @media (hover: hover) { .rk-slot:hover:not(:disabled) { border-color: var(--rk-accent); color: var(--text); } }
   .rk-slot:disabled { cursor: default; opacity: .5; }
   .rk-tent { outline: 2px solid var(--rk-accent); outline-offset: -2px; }
   .rk-grip { cursor: grab; touch-action: none; user-select: none; color: var(--text3); font-size: 20px; padding: 0 4px; }
@@ -148,7 +147,7 @@ export const RANK_CSS = `
     font-family: inherit; font-size: 14px; font-weight: 600; box-shadow: 0 2px 0 var(--border2);
     transition: transform .12s var(--rk-out), box-shadow .12s var(--rk-out), background .12s, border-color .12s; }
   .rk-backbtn::before { content: '←'; color: var(--rk-accent); font-size: 18px; font-weight: 700; line-height: 1; }
-  .rk-backbtn:hover { background: var(--bg3); border-color: var(--rk-accent); }
+  @media (hover: hover) { .rk-backbtn:hover { background: var(--bg3); border-color: var(--rk-accent); } }
   .rk-backbtn:active { transform: translateY(2px) scale(.97, .94); box-shadow: 0 0 0 transparent; }
   .rk-backbtn:focus-visible { outline: 2px solid var(--rk-accent); outline-offset: 2px; }
   .rk-link::after, .rk-grip::after { content: ''; position: absolute; inset: -9px; }
@@ -187,7 +186,7 @@ export const RANK_CSS = `
     transition: transform .12s var(--rk-out), box-shadow .12s, border-color .12s, opacity .12s; }
   .rk-tchip::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c, #888); }
   .rk-tchip small { color: var(--text3); font-weight: 500; font-size: 11px; margin-left: 6px; }
-  .rk-tchip:hover { border-color: var(--rk-accent); }
+  @media (hover: hover) { .rk-tchip:hover { border-color: var(--rk-accent); } }
   .rk-tchip:active { transform: scale(.96, .93); }
   .rk-tchip.sel { border-color: var(--rk-accent); box-shadow: 0 0 0 2px var(--rk-accent); transform: translateY(-2px) scale(1.04); }
   .rk-tchip.land { animation: rk-land .26s var(--rk-spring); }
@@ -303,7 +302,7 @@ export const RANK_CSS = `
   .rk-cast { display: grid; grid-template-columns: 34px 1fr; grid-template-rows: auto auto; column-gap: 10px; row-gap: 2px; align-items: center;
     text-align: left; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border2); background: var(--bg2);
     color: var(--text); cursor: pointer; font-family: inherit; transition: border-color .12s, background .12s, transform .12s var(--rk-out); }
-  .rk-cast:hover { border-color: var(--rk-accent); background: var(--bg3); }
+  @media (hover: hover) { .rk-cast:hover { border-color: var(--rk-accent); background: var(--bg3); } }
   .rk-cast:active { transform: scale(.98); }
   .rk-cast .n { grid-row: 1 / span 2; display: flex; align-items: center; justify-content: center; height: 34px; border-radius: 8px;
     font: 400 20px/1 'Bebas Neue', sans-serif; color: var(--rk-accent); background: color-mix(in srgb, var(--rk-accent) 14%, transparent); }
@@ -366,14 +365,23 @@ export const RANK_CSS = `
   .rk-playfoot .rk-btn { flex: 1; }
 
   .rk-done { text-align: center; font-size: 13px; font-weight: 600; color: var(--rk-accent); margin: 6px 0 14px; }
-  .rk-podium { list-style: none; display: grid; gap: 6px; margin: 0 0 14px; padding: 0; }
-  .rk-podium li { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 20px;
-    border-radius: 12px; background: var(--bg2); border: 1px solid var(--border2); }
-  .rk-podium li:first-child { border-color: var(--rk-accent); }
-  .rk-podium .n { font: 400 30px/1 'Bebas Neue', sans-serif; color: var(--rk-accent); width: 22px; text-align: center; }
-  .rk-podium .nm { font-size: 16px; font-weight: 700; }
-  .rk-podium .se { font-size: 12px; color: var(--text3); }
-  .rk-fulllist { padding: 0 10px 10px; }
+  /* Results: one list, the whole ranking visible. The top 3 are taller rows at the
+     head of the same list, so the eye runs straight on from #3 to #4. */
+  .rk-listhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 8px; min-height: 32px; }
+  .rk-listhead .rk-done { margin: 0; }
+  .rk-btn.small.on { border-color: var(--rk-accent); color: var(--rk-accent); }
+  .rk-listacts { display: flex; gap: 6px; flex-shrink: 0; }
+  .rk-list.podium .rk-item.top { padding: 12px 14px 12px 22px; gap: 12px; }
+  .rk-list.podium .rk-item.top .rk-bar { width: 8px; }
+  .rk-list.podium .rk-item.top .pos { font: 400 30px/1 'Bebas Neue', sans-serif; width: 26px; text-align: center; }
+  .rk-list.podium .rk-item.top1 { background: color-mix(in srgb, var(--rk-accent) 10%, var(--bg2)); }
+  .rk-list.podium .rk-item.top3 { border-bottom: 2px solid var(--border); }
+  .rk-item .stack { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rk-item .stack .nm { font-size: 16px; font-weight: 700; }
+  .rk-item .stack .se { display: block; font-size: 12px; }
+  .rk-list.podium .rk-item.top1 .stack .nm { font-size: 18px; }
+  .rk-showall { display: block; width: 100%; margin-top: 6px; }
+  .rk-editnote { margin: 0 0 8px; }
   /* Editable lists: a 44px drag handle, tap-to-pick rows. */
   .rk-grip { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 44px; margin: -8px 0 -8px -8px; }
   .rk-item.tap { cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -382,6 +390,34 @@ export const RANK_CSS = `
   .rk-item .mv .rk-btn.small { min-width: 40px; min-height: 36px; }
   .rk-grow { margin: 14px 0; padding: 14px; border-radius: 12px; border: 1px dashed var(--rk-accent); background: var(--bg2); text-align: center; }
   .rk-grow .rk-note { margin: 0 0 10px; }
+
+  /* Subject screen: every way to rank as a card with a drawing, two across. */
+  .rk-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 6px; }
+  .rk-method { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px 10px 12px; text-align: left;
+    border-radius: 12px; border: 1px solid var(--border2); background: var(--bg2); color: var(--text); font-family: inherit; cursor: pointer;
+    box-shadow: 0 2px 0 var(--border2); touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: transform .12s var(--rk-out), border-color .12s, box-shadow .12s; }
+  button.rk-method:active:not(:disabled) { transform: translateY(2px) scale(.98); box-shadow: none; }
+  @media (hover: hover) { button.rk-method:hover:not(:disabled) { border-color: var(--rk-accent); } }
+  .rk-method:disabled { opacity: .45; cursor: default; }
+  .rk-method .art { display: flex; align-items: center; justify-content: center; width: 100%; height: 72px; margin-bottom: 6px;
+    border-radius: 8px; background: color-mix(in srgb, var(--rk-accent) 9%, var(--bg3)); }
+  .rk-method .art svg { height: 60px; width: auto; max-width: 100%; }
+  .rk-method .tag { font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; color: var(--rk-accent); }
+  .rk-method .t { font-size: 15px; font-weight: 700; }
+  .rk-method .d { font-size: 12.5px; line-height: 1.35; color: var(--text3); }
+  .rk-method .pair { display: flex; gap: 6px; width: 100%; margin-top: auto; padding-top: 8px; }
+  .rk-method .pair .rk-btn { flex: 1; padding: 0 6px; min-height: 38px; }
+  /* Odd count: the first card spans the row, drawing on the left. */
+  .rk-method.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 128px 1fr; column-gap: 12px; row-gap: 2px; align-content: center; }
+  .rk-method.wide .art { grid-row: 1 / span 4; height: 84px; margin: 0; }
+  .rk-method.wide .pair { grid-column: 2; }
+  .rk-count { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
+  .rk-countdone { margin-left: 8px; }
+  /* .page's overflow-x: hidden makes it a scroll box, which stops position: sticky
+     (the count bar while picking Custom). clip hides overflow the same way without
+     that. Rank pages only; browsers without :has or clip keep the old behavior. */
+  .page:has(.rk) { overflow-x: clip; }
 
   .rk-dots { display: inline-flex; gap: 5px; vertical-align: middle; margin-left: 8px; }
   .rk-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--border2); }
@@ -485,7 +521,8 @@ export function Matchup({ cur, other, flip, question, onChoose, unsure = true })
 //    saved once, on drop.
 //  - tap a row to pick it up, then tap the row whose place it should take; or use
 //    the ↑ ↓ that appear on the picked row. Works one-handed and without dragging.
-export function RankList({ ids, byId, onMove, scores, drag }) {
+// podium: the first three rows are taller, with the subtitle on its own line.
+export function RankList({ ids, byId, onMove, scores, drag, podium }) {
   const dragRef = useRef(null);            // { id, from } while a handle is held
   const [live, setLive] = useState(null);  // order shown during a drag
   const [dragId, setDragId] = useState(null); // the row being dragged (for its lifted look)
@@ -527,16 +564,17 @@ export function RankList({ ids, byId, onMove, scores, drag }) {
   const step = (i, d) => onMove(i, i + d); // the picked row stays picked (sel is an id)
 
   return (
-    <ol className={`rk-list${enter ? " enter" : ""}${sel ? " moving" : ""}`}>
+    <ol className={`rk-list${enter ? " enter" : ""}${sel ? " moving" : ""}${podium ? " podium" : ""}`}>
       {shown.map((id, i) => {
         const w = byId.get(id);
         if (!w) return null;
         const picked = sel === id;
         const dragged = dragId === id;
+        const top = podium && i < 3;
         return (
           <li
             key={id}
-            className={`rk-item${onMove ? " tap" : ""}${picked ? " rk-sel" : ""}${dragged ? " rk-drag" : ""}`}
+            className={`rk-item${top ? ` top top${i + 1}` : ""}${onMove ? " tap" : ""}${picked ? " rk-sel" : ""}${dragged ? " rk-drag" : ""}`}
             style={{ "--i": i }}
             {...(onMove && {
               role: "button", tabIndex: 0, "aria-pressed": picked,
@@ -557,7 +595,9 @@ export function RankList({ ids, byId, onMove, scores, drag }) {
               >⠿</span>
             )}
             <span className="pos">{i + 1}</span>
-            <WinnerLine w={w} />
+            {top
+              ? <span className="stack"><span className="nm">{w.name}</span><span className="se">{subOf(w)}</span></span>
+              : <WinnerLine w={w} />}
             {scores && <span className="sc">{scores[i]}</span>}
             {picked && (
               <span className="mv" onClick={e => e.stopPropagation()}>
@@ -674,23 +714,8 @@ export function TribeCompare({ kind, seasons, bySeason, cfg }) {
 // 10, or the whole list when it's short) and the full list as a secondary option.
 // primary: false when another button on the screen is the main action.
 export function ShareButtons({ ranking, byId, cfg, kind, blind, primary = true }) {
-  const [busy, setBusy] = useState(null);
+  const [busy, shareImage] = useShareImage({ ranking, byId, cfg, kind, blind });
   const sizes = ranking.length > 10 ? [10, 0] : [0];
-  const word = blind ? "blind " : "";
-
-  async function shareImage(count) {
-    setBusy(count);
-    try {
-      const ids = count ? ranking.slice(0, count) : ranking;
-      const title = count ? `My Top ${ids.length}` : blind ? "My Blind Ranking" : "My Ranking";
-      const light = !!document.querySelector(".light");
-      const blob = await renderRankImage(ids, byId, { title, subtitle: cfg.noun, light });
-      const outcome = await shareOrDownloadImage(blob, count ? `survivor-${kind}-top-${ids.length}.png` : `survivor-${kind}-${word ? "blind-" : ""}ranking.png`);
-      if (outcome) track("rank_share", { surface: blind ? "blind" : "ranking", format: "image", outcome, ...subjectOf(kind), size: ids.length, show: show().id });
-    } finally {
-      setBusy(null);
-    }
-  }
 
   return (
     <div className="rk-row">

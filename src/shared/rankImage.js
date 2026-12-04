@@ -1,5 +1,8 @@
-// Draws the "My Ranking" board to a PNG (canvas, text only, no photos) so it
-// looks like the on-page list: one row per winner with a tribe-color bar.
+// Draws a ranking to a PNG (canvas, text only, no photos) that looks like the
+// results screen: the top 3 as tall rows (#1 tinted), the rest as compact rows.
+// A 1080x1350 (4:5) card, which shows uncropped in the X and Instagram feeds and
+// works in Stories. Lists over 12 put #4 onward in two columns; only very long
+// ones (40+) grow taller than 1350.
 
 import { subOf, barColors } from "./rank";
 import { inkOn, isSTier, S_LOGO, FLAME_NUDGE, S_DROP } from "./rankTiers";
@@ -7,9 +10,9 @@ import { inkOn, isSTier, S_LOGO, FLAME_NUDGE, S_DROP } from "./rankTiers";
 import { show, shareUrl } from "./rankShow";
 const W = 1080;
 const PAD = 56;
-const ROW_H = 64;
-const HEAD_H = 200;
+const HEAD_H = 200; // used by the tier image
 const FOOT_H = 110;
+const CARD_H = 1350;
 
 function fit(ctx, text, maxW) {
   if (ctx.measureText(text).width <= maxW) return text;
@@ -18,74 +21,162 @@ function fit(ctx, text, maxW) {
   return t + "…";
 }
 
-export async function renderRankImage(ids, byId, { title = "My Ranking", subtitle = "Survivor winners", light = false } = {}) {
+const sans = (weight, px) => `${weight} ${px}px 'DM Sans', Arial, sans-serif`;
+const bebas = px => `${px}px 'Bebas Neue', Impact, sans-serif`;
+
+// Tribe stripes, one band per color (a season shows each starting tribe).
+function stripes(ctx, w, x, y, wd, h) {
+  const cols = barColors(w);
+  cols.forEach((col, k) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(x, y + (k * h) / cols.length, wd, h / cols.length);
+  });
+}
+
+// headline: what was ranked ("Survivor: Micronesia"), big. kicker: whose list and
+// how much of it ("My top 10 players"), under it.
+export async function renderRankImage(ids, byId, { headline = "My Ranking", kicker = "", light = false } = {}) {
   try { await document.fonts.load("64px 'Bebas Neue'"); await document.fonts.load("600 28px 'DM Sans'"); } catch { /* fall back to system fonts */ }
 
   const list = ids.map(id => byId.get(id)).filter(Boolean);
-  const H = HEAD_H + list.length * ROW_H + FOOT_H;
   const c = {
     bg: light ? "#f5f0e8" : "#1a1a1a",
     row: light ? "#ebe4d6" : "#222222",
     line: light ? "#d8cfbd" : "#303030",
+    rule: light ? "#c9bfab" : "#3c3c3c",
     text: light ? "#1a1a1a" : "#f0ede6",
-    dim: light ? "#6b6558" : "#888888",
+    dim: light ? "#6b6558" : "#8c8c8c",
   };
+  const accent = show().accent;
+
+  // ---- Layout first, so the canvas height is known.
+  const top = list.slice(0, 3);
+  const rest = list.slice(3);
+  const cols = list.length > 12 ? 2 : 1;
+  const perCol = Math.ceil(rest.length / cols);
+  const LIST_Y = 236;
+  const TOP_H = 112;
+  const GAP = rest.length ? 16 : 0;
+  const restY0 = LIST_Y + top.length * TOP_H + GAP;
+  const avail = CARD_H - FOOT_H - restY0;
+  const maxRow = cols === 1 ? 80 : 64;
+  const rowH = perCol ? Math.max(46, Math.min(maxRow, Math.floor(avail / perCol))) : 0;
+  const H = Math.max(CARD_H, restY0 + perCol * rowH + FOOT_H);
+  // Center the list in any space left over (short lists).
+  const slack = Math.max(0, H - FOOT_H - (restY0 + perCol * rowH));
+  const dy = Math.floor(slack / 2);
 
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext("2d");
-
   ctx.fillStyle = c.bg;
   ctx.fillRect(0, 0, W, H);
 
-  ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = show().accent;
+  // ---- Header: the subject as the headline, shrunk to fit long season names.
   ctx.textAlign = "center";
-  ctx.font = "88px 'Bebas Neue', Impact, sans-serif";
-  ctx.fillText(title.toUpperCase(), W / 2, 112);
-  ctx.fillStyle = c.dim;
-  ctx.font = "500 26px 'DM Sans', Arial, sans-serif";
-  ctx.fillText(subtitle, W / 2, 156);
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = accent;
+  let hs = 100;
+  ctx.font = bebas(hs);
+  while (hs > 56 && ctx.measureText(headline.toUpperCase()).width > W - 2 * PAD) ctx.font = bebas(--hs);
+  ctx.fillText(fit(ctx, headline.toUpperCase(), W - 2 * PAD), W / 2, 124);
+  ctx.fillStyle = accent;
+  ctx.fillRect(W / 2 - 32, 146, 64, 5);
+  if (kicker) {
+    ctx.fillStyle = c.text;
+    ctx.font = sans(600, 30);
+    ctx.fillText(fit(ctx, kicker, W - 2 * PAD), W / 2, 196);
+  }
 
   const x0 = PAD;
   const x1 = W - PAD;
-  list.forEach((w, i) => {
-    const y = HEAD_H + i * ROW_H;
+
+  // ---- Top 3: tall rows, name over subtitle, #1 tinted.
+  top.forEach((w, i) => {
+    const y = LIST_Y + dy + i * TOP_H;
     ctx.fillStyle = c.row;
-    ctx.fillRect(x0, y, x1 - x0, ROW_H);
-    const cols = barColors(w);
-    cols.forEach((col, k) => {
-      ctx.fillStyle = col;
-      ctx.fillRect(x0, y + (k * ROW_H) / cols.length, 8, ROW_H / cols.length);
-    });
+    ctx.fillRect(x0, y, x1 - x0, TOP_H);
+    if (i === 0) {
+      ctx.globalAlpha = light ? 0.14 : 0.12;
+      ctx.fillStyle = accent;
+      ctx.fillRect(x0, y, x1 - x0, TOP_H);
+      ctx.globalAlpha = 1;
+    }
+    stripes(ctx, w, x0, y, 12, TOP_H);
     ctx.fillStyle = c.line;
-    ctx.fillRect(x0, y + ROW_H - 1, x1 - x0, 1);
+    ctx.fillRect(x0, y + TOP_H - 1, x1 - x0, 1);
 
-    const mid = y + ROW_H / 2;
+    const mid = y + TOP_H / 2;
     ctx.textBaseline = "middle";
+    ctx.textAlign = "center";
+    ctx.fillStyle = accent;
+    ctx.font = bebas(68);
+    ctx.fillText(String(i + 1), x0 + 66, mid + 4);
 
-    ctx.textAlign = "right";
-    ctx.fillStyle = show().accent;
-    ctx.font = "700 26px 'DM Sans', Arial, sans-serif";
-    ctx.fillText(String(i + 1), x0 + 70, mid);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = c.text;
+    ctx.font = sans(700, i === 0 ? 42 : 38);
+    ctx.fillText(fit(ctx, w.name, x1 - 28 - (x0 + 120)), x0 + 120, mid + 2);
+    ctx.fillStyle = c.dim;
+    ctx.font = sans(500, 25);
+    ctx.fillText(fit(ctx, subOf(w), x1 - 28 - (x0 + 120)), x0 + 120, mid + 36);
+  });
+  if (rest.length) {
+    ctx.fillStyle = c.rule;
+    ctx.fillRect(x0, LIST_Y + dy + top.length * TOP_H + GAP / 2 - 1, x1 - x0, 2);
+  }
 
+  // ---- #4 onward: compact rows, one or two columns, filled down then across.
+  const colGap = 16;
+  const colW = cols === 1 ? x1 - x0 : (x1 - x0 - colGap) / 2;
+  const nameSize = Math.round(Math.min(cols === 1 ? 34 : 27, rowH * 0.5));
+  const subSize = Math.round(nameSize * 0.76);
+  rest.forEach((w, j) => {
+    const col = Math.floor(j / perCol);
+    const r = j % perCol;
+    const cx = x0 + col * (colW + colGap);
+    const cx1 = cx + colW;
+    const y = restY0 + dy + r * rowH;
+    ctx.fillStyle = c.row;
+    ctx.fillRect(cx, y, colW, rowH);
+    stripes(ctx, w, cx, y, 8, rowH);
+    ctx.fillStyle = c.line;
+    ctx.fillRect(cx, y + rowH - 1, colW, 1);
+
+    const mid = y + rowH / 2;
+    ctx.textBaseline = "middle";
     ctx.textAlign = "right";
-    ctx.font = "500 22px 'DM Sans', Arial, sans-serif";
-    const seasonText = fit(ctx, subOf(w), 400);
-    ctx.fillText(seasonText, x1 - 22, mid);
-    const seasonW = ctx.measureText(seasonText).width;
+    ctx.fillStyle = accent;
+    ctx.font = sans(700, nameSize - 2);
+    const numW = cols === 1 ? 70 : 62;
+    ctx.fillText(String(j + 4), cx + numW, mid);
+
+    // The name wins: if it and the subtitle don't both fit, the subtitle goes.
+    const nx = cx + numW + 20;
+    const room = cx1 - 18 - nx;
+    ctx.font = sans(500, subSize);
+    const sub = subOf(w);
+    const subW = ctx.measureText(sub).width;
+    ctx.font = sans(600, nameSize);
+    const showSub = ctx.measureText(w.name).width + 16 + subW <= room;
+    if (showSub) {
+      ctx.fillStyle = c.dim;
+      ctx.font = sans(500, subSize);
+      ctx.fillText(sub, cx1 - 18, mid);
+    }
 
     ctx.textAlign = "left";
     ctx.fillStyle = c.text;
-    ctx.font = "600 28px 'DM Sans', Arial, sans-serif";
-    ctx.fillText(fit(ctx, w.name, x1 - 22 - seasonW - 20 - (x0 + 96)), x0 + 96, mid);
+    ctx.font = sans(600, nameSize);
+    ctx.fillText(fit(ctx, w.name, showSub ? room - subW - 16 : room), nx, mid);
   });
 
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "center";
-  ctx.fillStyle = show().accent;
-  ctx.font = "600 28px 'DM Sans', Arial, sans-serif";
+  ctx.fillStyle = accent;
+  ctx.font = sans(600, 30);
   ctx.fillText(shareUrl(), W / 2, H - 46);
 
   return new Promise(resolve => canvas.toBlob(resolve, "image/png"));

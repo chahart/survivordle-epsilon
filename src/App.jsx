@@ -68,6 +68,10 @@ export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
   const isBB = location.pathname === "/bb" || location.pathname.startsWith("/bb/");
+  // Rank pages stay popup-free: launch traffic arrives there from shared links, and a
+  // promo for another mode would be the first thing they see. Not dismissed, so the
+  // popup still shows on the rest of the site.
+  const isRank = /^\/(bb\/)?rank(\/|$)/.test(location.pathname);
 
   useEffect(() => {
     let link = document.querySelector('link[rel="icon"]');
@@ -292,7 +296,7 @@ export default function App() {
 
         <Footer isBB={isBB} />
 
-        {showAnnouncement ? (
+        {isRank ? null : showAnnouncement ? (
           <AnnouncementModal
             onClose={dismissAnnouncement}
             onPlaySandwich={goToSandwich}

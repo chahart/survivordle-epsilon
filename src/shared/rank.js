@@ -242,9 +242,10 @@ export function playersOf(contestants, season) {
   const label = /^\d+$/.test(all[0]?.seasonName) ? `Survivor ${season}` : `Survivor: ${all[0]?.seasonName}`;
   return all
     .sort((a, b) => a.placement - b.placement || a.name.localeCompare(b.name))
+    // The card names the starting tribe (it explains the stripe); the season would be the same on every card.
     .map(c => ({
       id: c.id, season: +c.castaway_id.slice(2), name: c.name, seasonName: c.seasonName,
-      label, tribes: [c.tribe_color], sub: `Finished ${ord(c.placement)}`, card: label, finish: c.juryTier,
+      label, tribes: [c.tribe_color], sub: `Finished ${ord(c.placement)}`, card: c.startingTribe ? `${c.startingTribe} tribe` : label, finish: c.juryTier,
     }));
 }
 

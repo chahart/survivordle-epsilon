@@ -1,9 +1,9 @@
-import { Component, useEffect, useMemo, useRef, useState } from "react";
+import { Children, Component, cloneElement, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   winnersOf, seasonItems, newSession, syncSession, replay, choose, undo,
   currentRanking, moveItem, seasonsOf, isDone, toSortSession, playersOf,
-  templateItems, returneesOf, bbLists, bbCast, estimatePicks, pickProgress, expandSession, subOf,
+  templateItems, returneesOf, bbLists, bbCast, estimatePicks, pickProgress, expandSession,
 } from "../shared/rank";
 import { presetsFor, resolvePool, MIN_POOL } from "../shared/rankPresets";
 import { track, subjectOf } from "../shared/track";
@@ -16,8 +16,10 @@ import {
   getRankAnonId, getSubmittedSig, setSubmittedSig, loadPool, savePool,
 } from "../shared/rankStorage";
 import { submitRankRemote } from "../shared/rankApi";
-import { RANK_CSS, Matchup, RankList, Leaderboard, ShareButtons, TribeCompare, KeepPlaying, ConfirmButton, Bar } from "../components/RankParts";
+import { RANK_CSS, Matchup, RankList, Leaderboard, ShareButtons, TribeCompare, KeepPlaying, ConfirmButton } from "../components/RankParts";
+import { useShareImage } from "../shared/useShareImage";
 import RankBlind from "../components/RankBlind";
+import { HeadToHeadArt, QuickSortArt, TierListArt, BlindArt } from "../components/RankMethodArt";
 import RankTiers from "../components/RankTiers";
 import RankToday, { TodayPeek } from "../components/RankToday";
 import { TierGallery } from "../components/RankTierHub";
@@ -38,6 +40,7 @@ const kinds = () => ({
     unit: "winners",
     question: "Who's the better winner?",
     noun: `${show().name} winners`,
+    headline: `${show().name} Winners`, // the big text on the share image
     line: w => `${w.name} (${show().short}${w.season})`,
     blind: true,
   },
@@ -47,6 +50,7 @@ const kinds = () => ({
     unit: "seasons",
     question: "Which season is better?",
     noun: `${show().name} seasons`,
+    headline: `${show().name} Seasons`,
     line: w => (show().id === "bb" ? w.name : `${w.name} (S${w.season})`),
     blind: true,
   },
@@ -56,6 +60,7 @@ const kinds = () => ({
     unit: "returnees",
     question: "Who's the better player?",
     noun: "returnees who never won",
+    headline: `${show().name}: Best Never to Win`,
     line: w => w.name,
   },
 });
@@ -139,6 +144,7 @@ function RankPage({ contestants }) {
       unit: playersWord("Players").toLowerCase(),
       question: "Who's the better player?",
       noun: `${players[0]?.label} ${playersWord("Players").toLowerCase()}`,
+      headline: players[0]?.label,
       line: w => w.name,
     }
     : KINDS[kind];
@@ -412,8 +418,8 @@ function Board({ kind, cfg, items, step, arg, navigate }) {
   if (step === "play" || step === "results") {
     if (!activeSession) return <Redirect to={base} navigate={navigate} />;
     return step === "play"
-      ? <Play kind={kind} cfg={cfg} session={activeSession} byId={byId} update={update} navigate={navigate} base={base} toSort={toSort} />
-      : <Results kind={kind} cfg={cfg} session={activeSession} byId={byId} bySeason={bySeason} update={update} navigate={navigate} base={base} toSort={toSort} grow={grow} />;
+      ? <Play kind={kind} cfg={cfg} session={activeSession} byId={byId} update={update} navigate={navigate} base={base} />
+      : <Results kind={kind} cfg={cfg} session={activeSession} byId={byId} bySeason={bySeason} update={update} navigate={navigate} base={base} grow={grow} />;
   }
   // Items added by a data update since the last visit (a new season's winner).
   const added = activeSession && session ? activeSession.order.length - session.order.length : 0;
@@ -421,7 +427,7 @@ function Board({ kind, cfg, items, step, arg, navigate }) {
     <Subject
       kind={kind} cfg={cfg} items={items} session={activeSession} added={added} bySeason={bySeason}
       presets={presets} pool={pool} setPool={setPool} start={start} resume={resume} startOver={startOver}
-      navigate={navigate} base={base}
+      navigate={navigate} base={base} toSort={toSort}
     />
   );
 }
@@ -431,10 +437,21 @@ function Redirect({ to, navigate }) {
   return null;
 }
 
-// /rank/<kind>: the same screen for every subject. One primary action: pick a pool
-// (preset chips, or Custom), see how long it takes, start head-to-head. Other
-// methods wait under "More ways to rank"; the consensus board closes the page.
-function Subject({ kind, cfg, items, session, added, bySeason, presets, pool, setPool, start, resume, startOver, navigate, base }) {
+// Two columns of method cards; with an odd number the first spans the row, so a
+// phone never shows a lone half-width card.
+function MethodCards({ children }) {
+  const kids = Children.toArray(children);
+  return (
+    <div className="rk-methods">
+      {kids.map((k, i) => (i === 0 && kids.length % 2 ? cloneElement(k, { className: `${k.props.className} wide` }) : k))}
+    </div>
+  );
+}
+
+// /rank/<kind>: the same screen for every subject. Pick a pool (preset chips, or
+// Custom), then pick how to rank from cards that show every method at once; the
+// consensus board closes the page.
+function Subject({ kind, cfg, items, session, added, bySeason, presets, pool, setPool, start, resume, startOver, navigate, base, toSort }) {
   const [custom, setCustom] = useState(pool.preset === "custom");
   const done = session ? isDone(session) : false;
   const prog = session && !done ? pickProgress(session) : null;
@@ -478,14 +495,12 @@ function Subject({ kind, cfg, items, session, added, bySeason, presets, pool, se
               Custom…
             </button>
           </div>
-          {/* While choosing by hand, the count and Start stay pinned under the nav. */}
+          {/* While choosing by hand, the count stays pinned under the nav. */}
           <div className={`rk-startbar${custom ? " sticky" : ""}`}>
             <div className="rk-count">
               {/* No pick count here on purpose: "about 220 picks" scares people off before they start. */}
-              <b>{n} {cfg.unit}</b> · {n >= 2 ? "stop anytime, it saves" : "pick at least 2"}
-            </div>
-            <div className="rk-row">
-              <button className="rk-btn primary big" disabled={n < 2} onClick={() => start("h2h")}>Start head-to-head</button>
+              <b>{n} {cfg.unit}</b> selected{n < 2 && " · pick at least 2"}
+              {custom && <button className="rk-btn small rk-countdone" onClick={() => setCustom(false)}>Done</button>}
             </div>
           </div>
           {n > 0 && n < MIN_POOL && <div className="rk-note">Fewer than {MIN_POOL} won't count toward the {show().crowd}'s ranking.</div>}
@@ -493,36 +508,54 @@ function Subject({ kind, cfg, items, session, added, bySeason, presets, pool, se
         </>
       )}
 
-      <details className="rk-more">
-        <summary>More ways to rank</summary>
-        <div className="rk-cards">
-          {!session && (
-            <button className="rk-big" disabled={n < 2} onClick={() => start("quick_sort")}>
-              <div className="t">Quick sort</div>
-              <div className="d">Drag these {n} into order yourself.</div>
-            </button>
-          )}
-          <button className="rk-big" onClick={() => navigate(`${base}/tiers`)}>
-            <div className="t">Tier list</div>
-            <div className="d">Sort every one into S to F tiers.</div>
+      {/* Every way to rank, side by side, so people pick the one that fits their
+          time: head-to-head is the most precise but the longest. One tap starts. */}
+      <div className="rk-h2">{session ? "Other ways to rank" : "How do you want to rank?"}</div>
+      <MethodCards>
+        {!session && (
+          <button className="rk-method" disabled={n < 2} onClick={() => start("h2h")}>
+            <span className="art"><HeadToHeadArt /></span>
+            <span className="tag">Most accurate</span>
+            <span className="t">Head-to-head</span>
+            <span className="d">Pick the better of two, again and again. Takes longest; stop anytime, it saves.</span>
           </button>
-          {cfg.blind && (
-            <>
-              <button className="rk-big" onClick={() => navigate(`${base}/blind/5`)}>
-                <div className="t">Blind · 5</div>
-                <div className="d">Place 5 without knowing who's next.</div>
-              </button>
-              <button className="rk-big" onClick={() => navigate(`${base}/blind/10`)}>
-                <div className="t">Blind · 10</div>
-                <div className="d">Same, but 10 and harder.</div>
-              </button>
-            </>
-          )}
-        </div>
-        <div className="rk-row">
-          <button className="rk-link" onClick={() => navigate(rp("/tiers"))}>Browse every tier list →</button>
-        </div>
-      </details>
+        )}
+        {!session && (
+          <button className="rk-method" disabled={n < 2} onClick={() => start("quick_sort")}>
+            <span className="art"><QuickSortArt /></span>
+            <span className="tag">Fastest</span>
+            <span className="t">Quick sort</span>
+            <span className="d">Drag these {n} into order yourself.</span>
+          </button>
+        )}
+        {/* Mid head-to-head: finish by dragging instead. One way only, so it asks twice. */}
+        {session && !done && session.mode !== "sort" && (
+          <ConfirmButton className="rk-method" onConfirm={toSort}
+            label={<><span className="art"><QuickSortArt /></span><span className="tag">Fastest</span><span className="t">Quick sort</span><span className="d">Drag the rest into order yourself.</span></>}
+            confirmLabel={<><span className="art"><QuickSortArt /></span><span className="tag">Can't undo</span><span className="t">Tap again to switch</span><span className="d">You can't go back to head-to-head.</span></>} />
+        )}
+        <button className="rk-method" onClick={() => navigate(`${base}/tiers`)}>
+          <span className="art"><TierListArt /></span>
+          <span className="tag">Quick · rough order</span>
+          <span className="t">Tier list</span>
+          <span className="d">Drop all {items.length} {cfg.unit} into S to F tiers.</span>
+        </button>
+        {cfg.blind && (
+          <div className="rk-method" role="group" aria-label="Blind ranking">
+            <span className="art"><BlindArt /></span>
+            <span className="tag">A game · luck counts</span>
+            <span className="t">Blind</span>
+            <span className="d">Place each one without seeing what's next.</span>
+            <span className="pair">
+              <button className="rk-btn small" onClick={() => navigate(`${base}/blind/5`)}>Blind 5</button>
+              <button className="rk-btn small" onClick={() => navigate(`${base}/blind/10`)}>Blind 10</button>
+            </span>
+          </div>
+        )}
+      </MethodCards>
+      <div className="rk-row">
+        <button className="rk-link" onClick={() => navigate(rp("/tiers"))}>Browse every tier list →</button>
+      </div>
 
       <div className="rk-hrow">
         <div className="rk-h2">The {show().crowd}'s board</div>
@@ -559,7 +592,7 @@ function ItemPicker({ items, ids, label, onChange }) {
 // tall full-width cards, then Undo / See my board. Everything sits in the page flow
 // (no fixed bars) so nothing tappable lands on the bottom anchor ad. Percent, not
 // a pick count: "pick 12 of ~220" reads as a chore.
-function Play({ kind, cfg, session, byId, update, navigate, base, toSort }) {
+function Play({ kind, cfg, session, byId, update, navigate, base }) {
   const state = useMemo(() => replay(session), [session]);
   const done = isDone(session);
 
@@ -644,25 +677,26 @@ function Play({ kind, cfg, session, byId, update, navigate, base, toSort }) {
             : <button className="rk-link" onClick={toBoard}>Compare with the {show().crowd} now →</button>}
         </div>
       )}
-      {toSort && (
-        <div className="rk-row">
-          <ConfirmButton className="rk-link" label="Switch to quick sort" confirmLabel="Tap again (you can't switch back)" onConfirm={toSort} />
-        </div>
-      )}
     </>
   );
 }
 
-// Results, in peak-end order: the payoff (top 3, you vs the tribe), then share and
-// what to do next, and only then the long list (folded away once it's long).
+// Lists longer than this open on the top 10 with a "Show all" button.
+const LONG_LIST = 25;
+
+// Results: the whole ranking leads (top 3 as bigger rows at its head, editable
+// behind "Edit order"), then share it, then you vs the tribe, then what's next.
 // Quick sort is the exception: dragging the list IS the activity, so it leads.
-function Results({ kind, cfg, session, byId, bySeason, update, navigate, base, toSort, grow }) {
+function Results({ kind, cfg, session, byId, bySeason, update, navigate, base, grow }) {
   const done = isDone(session);
   const sort = session.mode === "sort";
   const ranking = useMemo(() => currentRanking(session), [session]);
   const [sentSig, setSentSig] = useState(() => getSubmittedSig(kind));
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const [sharing, shareImage] = useShareImage({ ranking, byId, cfg, kind, from: "header" });
   const mySig = seasonsOf(ranking, byId).join(",");
   const prog = useMemo(() => (done ? null : pickProgress(session)), [done, session]);
 
@@ -727,32 +761,52 @@ function Results({ kind, cfg, session, byId, bySeason, update, navigate, base, t
     );
   }
 
-  const top3 = ranking.slice(0, 3).map(id => byId.get(id)).filter(Boolean);
+  // Casts (~16-24) show in full; long lists (seasons, winners) show the top 10
+  // until asked. Editing always shows everything, since any row may need to move.
+  const capped = ranking.length > LONG_LIST && !showAll && !editing;
+  // Shown above the list and, while editing, again below it (the top one scrolls away).
+  const editBtn = (
+    <button className={`rk-btn small${editing ? " on" : ""}`} aria-pressed={editing} onClick={() => setEditing(e => !e)}>
+      {editing ? "Done" : "Edit order"}
+    </button>
+  );
+  const shownIds = capped ? ranking.slice(0, 10) : ranking;
   return (
     <>
       {back}
       <h1>{done ? "Your Ranking" : "Your Board So Far"}</h1>
-      {done
-        ? <div className="rk-done">✓ All {ranking.length} {cfg.unit} ranked</div>
-        : (
-          <>
-            <div className="rk-sub">{prog.pct}% done. Pick up where you left off any time.</div>
-            <div className="rk-row">
-              <button className="rk-btn primary big" onClick={() => navigate(`${base}/play`)}>Keep ranking</button>
-            </div>
-          </>
-        )}
-      {top3.length === 3 && (
-        <ol className="rk-podium" aria-label="Your top 3">
-          {top3.map((w, i) => (
-            <li key={w.id}>
-              <Bar w={w} />
-              <span className="n">{i + 1}</span>
-              <span><div className="nm">{w.name}</div><div className="se">{subOf(w)}</div></span>
-            </li>
-          ))}
-        </ol>
+      {!done && (
+        <>
+          <div className="rk-sub">{prog.pct}% done. Pick up where you left off any time.</div>
+          <div className="rk-row">
+            <button className="rk-btn primary big" onClick={() => navigate(`${base}/play`)}>Keep ranking</button>
+          </div>
+        </>
       )}
+      {ranking.length === 0 ? <div className="rk-note">Nothing ranked yet.</div> : (
+        <>
+          <div className="rk-listhead">
+            <span className="rk-done">{done ? `✓ All ${ranking.length} ${cfg.unit} ranked` : `${ranking.length} ${cfg.unit} placed so far`}</span>
+            {done && ranking.length > 1 && (
+              <span className="rk-listacts">
+                {!editing && (
+                  <button className="rk-btn small" disabled={sharing !== null} onClick={() => shareImage(ranking.length > 10 ? 10 : 0)}>
+                    {sharing !== null ? "Making…" : "Share"}
+                  </button>
+                )}
+                {editBtn}
+              </span>
+            )}
+          </div>
+          {editing && <div className="rk-note rk-editnote">Drag the ⠿ handles, or tap one and then tap where it goes.</div>}
+          <RankList ids={shownIds} byId={byId} podium drag={editing} onMove={editing ? move : null} />
+          {editing && <div className="rk-row">{editBtn}</div>}
+          {capped && (
+            <button className="rk-btn rk-showall" onClick={() => setShowAll(true)}>Show all {ranking.length}</button>
+          )}
+        </>
+      )}
+      {ranking.length >= 2 && <ShareButtons ranking={ranking} byId={byId} cfg={cfg} kind={kind} primary={done} />}
       {ranking.length >= MIN_SUBMIT && <TribeCompare kind={kind} seasons={seasonsOf(ranking, byId)} bySeason={bySeason} cfg={cfg} />}
       {grow && (
         <div className="rk-grow">
@@ -760,22 +814,9 @@ function Results({ kind, cfg, session, byId, bySeason, update, navigate, base, t
           <button className="rk-btn primary" onClick={grow.go}>{grow.label}</button>
         </div>
       )}
-      {ranking.length >= 2 && <ShareButtons ranking={ranking} byId={byId} cfg={cfg} kind={kind} />}
       <KeepPlaying skip={[base]} />
       <AdSlot id="rank-results-mid" />
-      <details className="rk-more" open={ranking.length <= 10}>
-        <summary>{done ? "Full ranking & fine-tune" : "Full board so far"} ({ranking.length})</summary>
-        <div className="rk-fulllist">
-          {done && <div className="rk-note">Drag the ⠿ handles, or tap one and then tap where it goes.</div>}
-          {list}
-        </div>
-      </details>
       {board}
-      {toSort && done && (
-        <div className="rk-row">
-          <ConfirmButton className="rk-link" label="Switch to quick sort" confirmLabel="Tap again (you can't switch back)" onConfirm={toSort} />
-        </div>
-      )}
     </>
   );
 }
