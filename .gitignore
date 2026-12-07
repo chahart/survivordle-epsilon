@@ -30,3 +30,7 @@ score_first_guesses.js
 first_guess_scores.json
 first_guess_ranked.json
 .vercel
+
+# Survivordle Wrapped: rendered images and aggregate data stay local
+survivordle_wrapped/
+wrapped/
