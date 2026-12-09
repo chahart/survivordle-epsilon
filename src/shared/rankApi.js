@@ -1,8 +1,8 @@
 // Supabase calls for Rank mode (direct REST + RPC, same pattern as supabase.js).
 // Tables / functions: rank_submissions.sql, rank_players.sql, rank_consensus_v2.sql. All calls fail soft.
 
-import { consensusRows } from "./rank";
-import { show } from "./rankShow";
+import { consensusRows } from "./rank.js";
+import { show } from "./rankShow.js";
 
 const SUPABASE_URL = "https://ctznxbrgcijyjtnfesfp.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN0em54YnJnY2lqeWp0bmZlc2ZwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIyOTE1MjMsImV4cCI6MjA4Nzg2NzUyM30.qEnDJSHeSqZu7L1dx6uB5MyjN8DZNwAjL5G_0GmcncM";

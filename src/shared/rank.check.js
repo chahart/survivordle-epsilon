@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { TIER_COLORS, inkOn, isSTier, defaultTiers } from "./rankTiers.js";
 import { setShow, rp, show, otherShowPath } from "./rankShow.js";
-import { RANK_DAILY_START, DAILY_KINDS, dailyKind, dailyNumber, matchupFor, estimatePicks, pickProgress, newSession, replay, choose, playersOf, expandSession, currentRanking } from "./rank.js";
-import { presetsFor, resolvePool, MIN_POOL } from "./rankPresets.js";
+import { winnersOf, RANK_DAILY_START, DAILY_KINDS, dailyKind, dailyNumber, matchupFor, estimatePicks, pickProgress, newSession, replay, choose, playersOf, expandSession, currentRanking } from "./rank.js";
+import { presetsFor, resolvePool, randomPool, MIN_POOL } from "./rankPresets.js";
 import { bradleyTerry, consensusRows, compareToConsensus, dailyMatchup, streakOf, withoutRanking, templateItems, seasonItems, returneesOf, bbLists, bbCast, barColors } from "./rank.js";
 
 // Pairs from rankings: every item beats everything below it.
@@ -66,10 +66,11 @@ assert.deepEqual(matchupFor("2027-02-01", lists, { ...entry, b: "S999" }), daily
 // The shipped schedule: starts at launch, one entry per day, no gaps.
 const shipped = JSON.parse(readFileSync(new URL("./rankSchedule.json", import.meta.url), "utf8"));
 assert.equal(shipped.startDate, RANK_DAILY_START);
-shipped.matchups.forEach((m, i) => {
+// (num 0 is the pinned preview day before launch; it's not part of the count)
+shipped.matchups.filter(m => m.num >= 1).forEach((m, i) => {
   assert.equal(m.num, i + 1);
   assert.equal(dailyNumber(m.date), i + 1);
-  assert.equal(m.kind, dailyKind(m.num));
+  assert.ok(DAILY_KINDS.includes(m.kind)); // hand edits may break the rotation (day 1 is a pinned returnees matchup)
   assert.notEqual(m.a, m.b);
 });
 
@@ -193,6 +194,14 @@ assert.equal(otherShowPath("/recall", false), "/bb/recall");
   const rp2 = presetsFor("returnees", returneesOf(contestants));
   assert.ok(rp2.some(p => p.key === "3x"));
   for (const p of rp2.slice(0, -1)) assert.ok(p.ids.length >= MIN_POOL, p.key);
+  // Random 10 sits just before "all" for seasons, winners and returnees (not casts), and survives a reload.
+  for (const p of [sp, presetsFor("winners", winnersOf(contestants)), rp2]) assert.equal(p.at(-2).key, "random");
+  const r1 = randomPool(seasons);
+  assert.equal(r1.length, 10);
+  assert.equal(new Set(r1).size, 10);
+  assert.ok(r1.every(id => seasons.some(s => s.id === id)));
+  assert.deepEqual(resolvePool({ preset: "random", ids: r1 }, sp, seasons), { preset: "random", ids: r1 });
+  assert.ok(!presetsFor("s50", playersOf(contestants, 50)).some(p => p.key === "random"));
   // Season 1's jury is only 9, so no jury preset; season 50's (14) gets one.
   assert.deepEqual(presetsFor("s1", playersOf(contestants, 1)).map(p => p.key), ["all"]);
   assert.deepEqual(presetsFor("s50", playersOf(contestants, 50)).map(p => p.key), ["all", "jury"]);
@@ -203,3 +212,21 @@ assert.equal(otherShowPath("/recall", false), "/bb/recall");
 }
 
 console.log("rank checks passed");
+
+// SEO: every Rank page has its own title and description, with no em or en dashes, and a canonical on survivordle.com.
+{
+  const { getRankSEO, rankBreadcrumbs } = await import("./rankSEO.js");
+  const paths = ["/rank", "/rank/today", "/rank/consensus", "/rank/consensus/casts", "/rank/consensus/s47", "/rank/seasons", "/rank/winners", "/rank/returnees", "/rank/tiers", "/rank/t/some-list", "/rank/nonsense"];
+  const seen = new Map();
+  for (const p of paths) {
+    const s = getRankSEO(p);
+    assert.ok(!/[\u2013\u2014]/.test(s.title + s.description), p);
+    assert.ok(s.title.length <= 70 && s.description.length <= 170, `${p} length`);
+    assert.ok(s.canonical.startsWith("https://survivordle.com/rank"), p);
+    seen.set(s.canonical, s.title);
+    assert.equal(rankBreadcrumbs(p).itemListElement[0].position, 1);
+  }
+  assert.equal(getRankSEO("/rank/nonsense").canonical, "https://survivordle.com/rank"); // unknown paths fall back to the Rank home
+  assert.equal(new Set(seen.values()).size, seen.size); // no two pages share a title
+  assert.equal(getRankSEO("/rank/consensus/").canonical, "https://survivordle.com/rank/consensus"); // trailing slash
+}

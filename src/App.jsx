@@ -4,7 +4,7 @@ import CSS, { POLISH_CSS, TAB_CSS, SUBTAB_CSS, PRIVACY_CSS, STATS_PAGE_CSS, ABOU
 import NavBar from "./components/NavBar";
 import BBNavBar from "./components/BBNavBar";
 import RankNavBar from "./components/RankNavBar";
-import { isNewLook, LAUNCHED, BB_RANK_LAUNCHED } from "./shared/flags";
+import { isNewLook, BB_RANK_LAUNCHED } from "./shared/flags";
 import Footer from "./components/Footer";
 import Ramp from "./components/RAMP";
 import Daily from "./pages/Daily";
@@ -22,13 +22,12 @@ import Sandwich from "./pages/Sandwich";
 import Connections from "./pages/Connections";
 import ConnectionsFAQ from "./pages/ConnectionsFAQ";
 import Rank from "./pages/Rank";
-import RankGate from "./components/RankGate";
 import BB from "./pages/BB";
 import BBRecall from "./pages/BBRecall";
 import BBSandwich from "./pages/BBSandwich";
 import BBHowToPlay from "./pages/BBHowToPlay";
 import BBFAQ from "./pages/BBFAQ";
-import { AnnouncementModal, BBAnnouncementModal, ConnectionsAnnouncementModal, BBSeason28AnnouncementModal, CommunityAnnouncementModal } from "./components/Modals";
+import { AnnouncementModal, BBAnnouncementModal, RankAnnouncementModal, BBSeason28AnnouncementModal, CommunityAnnouncementModal } from "./components/Modals";
 
 const BANNER_KEY = "survivordle_announcement_sandwich_jun23";
 const BANNER_START  = new Date("2026-06-23T14:00:00Z");
@@ -39,8 +38,7 @@ const BB_BANNER_START  = new Date("2026-07-08T12:00:00Z"); // Wed Jul 8, 8am ET
 const BB_BANNER_EXPIRY = new Date("2026-07-15T12:00:00Z"); // one week later
 
 // No expiry — this stays live indefinitely, dismissed once per visitor via localStorage.
-const CONNECTIONS_BANNER_KEY = "survivordle_announcement_connections_launch";
-const CONNECTIONS_BANNER_START = new Date("2026-09-08T00:00:00Z");
+const RANK_BANNER_KEY = "survivordle_announcement_rank_launch";
 
 // Shown only on /bb pages, once per visitor.
 const BB_S28_BANNER_KEY = "survivordle_announcement_bb_season28";
@@ -61,10 +59,10 @@ export default function App() {
   const [colorblind,       setColorblind]       = useState(false);
   const [showAnnouncement, setShowAnnouncement] = useState(false);
   const [showBBAnnouncement, setShowBBAnnouncement] = useState(false);
-  const [showConnectionsAnnouncement, setShowConnectionsAnnouncement] = useState(false);
+  const [showRankAnnouncement, setShowRankAnnouncement] = useState(false);
   const [showBBS28Announcement, setShowBBS28Announcement] = useState(false);
   const [showCommunityAnnouncement, setShowCommunityAnnouncement] = useState(false);
-  const [newLook, setNewLook] = useState(isNewLook);
+  const newLook = isNewLook();
   const navigate = useNavigate();
   const location = useLocation();
   const isBB = location.pathname === "/bb" || location.pathname.startsWith("/bb/");
@@ -93,12 +91,6 @@ export default function App() {
   }, [isBB]);
 
   useEffect(() => {
-    const onUnlock = () => setNewLook(true);
-    window.addEventListener("rank-unlock", onUnlock);
-    return () => window.removeEventListener("rank-unlock", onUnlock);
-  }, []);
-
-  useEffect(() => {
     fetch("/contestants.json")
       .then(r => r.json())
       .then(data => { setContestants(data); setLoading(false); })
@@ -125,9 +117,8 @@ export default function App() {
 
   useEffect(() => {
     if (loading) return;
-    const now = new Date();
-    if (!localStorage.getItem(CONNECTIONS_BANNER_KEY) && now >= CONNECTIONS_BANNER_START) {
-      const timer = setTimeout(() => setShowConnectionsAnnouncement(true), 500);
+    if (!localStorage.getItem(RANK_BANNER_KEY)) {
+      const timer = setTimeout(() => setShowRankAnnouncement(true), 500);
       return () => clearTimeout(timer);
     }
   }, [loading]);
@@ -185,14 +176,14 @@ export default function App() {
     navigate("/bb");
   }
 
-  function dismissConnectionsAnnouncement() {
-    localStorage.setItem(CONNECTIONS_BANNER_KEY, "1");
-    setShowConnectionsAnnouncement(false);
+  function dismissRankAnnouncement() {
+    localStorage.setItem(RANK_BANNER_KEY, "1");
+    setShowRankAnnouncement(false);
   }
 
-  function goToConnections() {
-    dismissConnectionsAnnouncement();
-    navigate("/connections");
+  function goToRank() {
+    dismissRankAnnouncement();
+    navigate("/rank/today");
   }
 
   function dismissBBS28Announcement() {
@@ -275,8 +266,8 @@ export default function App() {
             <Route path="/connections/community"     element={<Connections colorblind={colorblind} />} />
             <Route path="/connections/stats" element={<Navigate to="/stats?tab=connections" replace />} />
             <Route path="/connections/faq"           element={<ConnectionsFAQ />} />
-            <Route path="/rank/*" element={<RankGate open={LAUNCHED}><Rank contestants={contestants} /></RankGate>} />
-            <Route path="/bb/rank/*" element={<RankGate open={BB_RANK_LAUNCHED}><Rank show="bb" /></RankGate>} />
+            <Route path="/rank/*" element={<Rank contestants={contestants} />} />
+            <Route path="/bb/rank/*" element={BB_RANK_LAUNCHED ? <Rank show="bb" /> : <Navigate to="/bb" replace />} />
             <Route path="/bb"           element={<BB colorblind={colorblind} />} />
             <Route path="/bb/archive"   element={<BB colorblind={colorblind} />} />
             <Route path="/bb/unlimited" element={<BB colorblind={colorblind} />} />
@@ -306,10 +297,10 @@ export default function App() {
             onClose={dismissBBAnnouncement}
             onPlayBB={goToBB}
           />
-        ) : showConnectionsAnnouncement && !isBB ? (
-          <ConnectionsAnnouncementModal
-            onClose={dismissConnectionsAnnouncement}
-            onPlayConnections={goToConnections}
+        ) : showRankAnnouncement ? (
+          <RankAnnouncementModal
+            onClose={dismissRankAnnouncement}
+            onPlayRank={goToRank}
           />
         ) : showBBS28Announcement && isBB ? (
           <BBSeason28AnnouncementModal

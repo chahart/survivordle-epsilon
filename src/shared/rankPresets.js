@@ -5,6 +5,16 @@
 
 export const MIN_POOL = 10; // must match MIN_SUBMIT in Rank.jsx and rank_submissions.sql
 
+// "Random 10": n items picked at random. The preset carries a first sample; the chip rerolls with randomPool on each tap.
+export const randomPool = (items, n = MIN_POOL) => {
+  const ids = items.map(w => w.id);
+  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+  return ids.slice(0, n);
+};
+
+// Slots Random 10 in just before "all" (a subject needs at least MIN_POOL items for it).
+const withRandom = (presets, items) => (items.length < MIN_POOL ? presets : [...presets.slice(0, -1), { key: "random", label: "Random 10", ids: randomPool(items) }, presets.at(-1)]);
+
 const keep = presets => presets.filter(p => p.key === "all" || p.ids.length >= MIN_POOL);
 
 // Season ranges, newest first: [first, last]. The newest range (null) runs to the
@@ -27,14 +37,14 @@ export function presetsFor(kind, items, showId = "sv") {
 
   if (kind === "seasons" || kind === "winners") {
     const ranges = rangePresets(items, showId, w => w.season, (a, b) => (a >= 41 ? `New era · ${a}–${b}` : `${short}${a}–${b}`));
-    return keep([...ranges, all]);
+    return withRandom(keep([...ranges, all]), items);
   }
 
   if (kind === "returnees") {
     const lastOf = w => Math.max(...w.seasons);
     const ranges = rangePresets(items, showId, lastOf, (a, b) => `${short || "S"}${a}–${b}`); // by last season played
     const veterans = { key: "3x", label: "Played 3+ times", ids: items.filter(w => w.seasons.length >= 3).map(w => w.id) };
-    return keep([...ranges, veterans, all]);
+    return withRandom(keep([...ranges, veterans, all]), items);
   }
 
   // A season's cast: everyone, or only the jury and finalists (shorter).
@@ -46,9 +56,10 @@ export function presetsFor(kind, items, showId = "sv") {
 // The saved choice ({ preset, ids }) resolved against today's presets. A preset key
 // that no longer exists falls back to the default; custom ids drop unknown items.
 export function resolvePool(saved, presets, items) {
-  if (saved?.preset === "custom" && Array.isArray(saved.ids)) {
+  // custom and random are remembered by their ids (random keeps the same 10 until it is rerolled)
+  if ((saved?.preset === "custom" || saved?.preset === "random") && Array.isArray(saved.ids)) {
     const known = new Set(items.map(w => w.id));
-    return { preset: "custom", ids: saved.ids.filter(id => known.has(id)) };
+    return { preset: saved.preset, ids: saved.ids.filter(id => known.has(id)) };
   }
   const p = presets.find(x => x.key === saved?.preset) || presets[0];
   return { preset: p.key, ids: p.ids };

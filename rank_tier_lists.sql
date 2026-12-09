@@ -24,7 +24,7 @@ begin
   if p_anon_id is null or length(p_anon_id) < 8 or length(p_anon_id) > 64 then
     raise exception 'bad id';
   end if;
-  if p_kind is null or p_kind !~ '^(winners|seasons|s[0-9]{1,3}|t-[a-z0-9-]{1,40})$' then
+  if p_kind is null or p_kind !~ '^(winners|seasons|returnees|s[0-9]{1,3}|t-[a-z0-9-]{1,40})$' then
     raise exception 'bad kind';
   end if;
   if p_tiers is null or jsonb_typeof(p_tiers) <> 'array' or jsonb_array_length(p_tiers) > 10

@@ -69,23 +69,23 @@ export function BBSeason28AnnouncementModal({ onClose, onPlayConnections }) {
   );
 }
 
-export function ConnectionsAnnouncementModal({ onClose, onPlayConnections }) {
+export function RankAnnouncementModal({ onClose, onPlayRank }) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal" onClick={e => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose}>✕</button>
         <h2 className="modal-title">What's New</h2>
 
-        <div className="modal-section-title">Introducing... Connections! ⛓️</div>
+        <div className="modal-section-title">Introducing... Rank! 🏆</div>
         <p className="modal-body">
-          Find four groups of four Survivor-themed tiles in this Connections-style puzzle. A new puzzle drops every <strong>Wednesday</strong>.
+          Rank every Survivor season, winner and returnee head to head, then see how your list stacks up against the whole tribe.
         </p>
         <p className="modal-body">
-          Revisit past puzzles in the archive, build your own custom puzzle, and send the link to your friends to challenge them!
+          There's a new matchup every <strong>day</strong>. Pick a side, guess whether the crowd agrees, and keep your streak going.
         </p>
 
-        <button className="play-recall-btn" onClick={onPlayConnections}>
-          Play Connections →
+        <button className="play-recall-btn" onClick={onPlayRank}>
+          Try today's matchup →
         </button>
       </div>
     </div>
@@ -173,8 +173,8 @@ export function HowToPlayModal({ onClose }) {
 
         <div className="modal-section-title">Hints (available after your first guess):</div>
         <p className="modal-body">
-          <strong>Reveal Outcome</strong> — shows whether the answer was a pre-jury boot, juror, finalist, or winner, plus the episode and day they were eliminated.<br/><br/>
-          <strong>Reveal Voted-Out Neighbors</strong> — shows the names of the castaways eliminated just before and after the answer.
+          <strong>Reveal Outcome</strong>: shows whether the answer was a pre-jury boot, juror, finalist, or winner, plus the episode and day they were eliminated.<br/><br/>
+          <strong>Reveal Voted-Out Neighbors</strong>: shows the names of the castaways eliminated just before and after the answer.
         </p>
 
         <div className="stats-divider" />

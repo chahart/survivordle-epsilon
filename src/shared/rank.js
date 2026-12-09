@@ -464,7 +464,7 @@ export function compareToConsensus(mine, tribe) {
 
 // ---- Today's Matchup ----
 
-export const RANK_DAILY_START = "2026-12-09"; // matchup #1 = launch day (rankSchedule.mjs reads this too)
+export const RANK_DAILY_START = "2026-12-08"; // matchup #1 = launch day (rankSchedule.mjs reads this too)
 export const etToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }); // "YYYY-MM-DD", same clock as the Daily
 export const dailyNumber = day => Math.round((Date.parse(day) - Date.parse(RANK_DAILY_START)) / 864e5) + 1;
 

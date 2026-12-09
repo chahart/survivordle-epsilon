@@ -17,7 +17,7 @@ function rankStatus(fallback) {
   return streak > 0 ? `Vote today to keep your ${streak}-day streak` : "Vote on today's matchup";
 }
 
-// Experimental nav shown only to visitors who unlocked Rank (see App.jsx).
+// Experimental nav shown only to the new look (see App.jsx).
 // Mobile first: slim top bar + one menu sheet. Desktop also gets inline links.
 
 const SHOWS = {

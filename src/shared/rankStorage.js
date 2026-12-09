@@ -1,11 +1,10 @@
 // localStorage helpers for Rank mode. Saves are per show (Big Brother keys start
-// with "bb_"); the anon id and the password unlock are shared. Kept separate from storage.js so the
+// with "bb_"); the anon id is shared. Kept separate from storage.js so the
 // existing modes are untouched. Every access is wrapped: storage can throw or
 // come back empty (private windows, blocked site data).
 import { show } from "./rankShow";
 
 const SESSION_KEY = "rank_session_v4_"; // + kind ("winners" | "seasons")
-const UNLOCK_KEY  = "rank_unlocked_v1";
 const ANON_KEY    = "rank_anon_id_v1";
 const SUBMITTED_KEY = "rank_submitted_sig_v2_"; // + kind
 
@@ -29,9 +28,6 @@ export function saveRankSession(kind, session) {
 export function clearRankSession(kind) {
   try { localStorage.removeItem(show().store + SESSION_KEY + kind); } catch { /* ignore */ }
 }
-
-export function isRankUnlocked() { return read(UNLOCK_KEY) === "1"; }
-export function setRankUnlocked() { write(UNLOCK_KEY, "1"); }
 
 // Anonymous id so one person's repeat submissions replace each other.
 export function getRankAnonId() {

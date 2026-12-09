@@ -5,10 +5,11 @@ import {
   currentRanking, moveItem, seasonsOf, isDone, toSortSession, playersOf,
   templateItems, returneesOf, bbLists, bbCast, estimatePicks, pickProgress, expandSession,
 } from "../shared/rank";
-import { presetsFor, resolvePool, MIN_POOL } from "../shared/rankPresets";
+import { presetsFor, resolvePool, randomPool, MIN_POOL } from "../shared/rankPresets";
 import { track, subjectOf } from "../shared/track";
 import { BB_RANK_LAUNCHED, LAUNCHED } from "../shared/flags";
 import useSEO from "../shared/useSEO";
+import { getRankSEO } from "../shared/rankSEO";
 import { SHOWS, show, setShow, rp } from "../shared/rankShow";
 import TIER_TEMPLATES from "../shared/tierTemplates.json";
 import {
@@ -24,6 +25,7 @@ import RankTiers from "../components/RankTiers";
 import RankToday, { TodayPeek } from "../components/RankToday";
 import { TierGallery } from "../components/RankTierHub";
 import AdSlot from "../components/AdSlot";
+import RankConsensus from "../components/RankConsensus";
 
 // "Players" on Survivor, "Houseguests" on Big Brother.
 const playersWord = w => (show().id === "bb" && w === "Players" ? "Houseguests" : w);
@@ -86,7 +88,7 @@ class RankBoundary extends Component {
   }
 }
 
-// Hidden page: reached only by typing /rank or /bb/rank (gated by RankGate in App.jsx).
+// Hidden page: reached only by typing /rank or /bb/rank (BB redirects to /bb until BB_RANK_LAUNCHED).
 // showId "bb" runs Rank on Big Brother data, which it loads itself (like the other BB modes).
 export default function Rank({ contestants, show: showId = "sv" }) {
   setShow(showId); // before any child renders; see rankShow.js
@@ -108,12 +110,15 @@ function RankPage({ contestants }) {
   // Big Brother Rank until BB_RANK_LAUNCHED).
   const indexable = show().id === "bb" ? BB_RANK_LAUNCHED : LAUNCHED;
   const todayPage = pathname === rp("/today");
+  // Survivor has per-page SEO (rankSEO.js, shared with middleware.js); Big Brother stays noindex for now.
+  const seo = show().id === "bb" ? null : getRankSEO(pathname);
   useSEO({
-    title: todayPage ? `${show().title}: Today's Matchup` : `${show().title}: Rank Every ${show().name} Season, Winner and Returnee`,
-    description: todayPage
+    title: seo ? seo.title : todayPage ? `${show().title}: Today's Matchup` : `${show().title}: Rank Every ${show().name} Season, Winner and Returnee`,
+    description: seo ? seo.description : todayPage
       ? `One ${show().name} matchup a day. Pick a side, guess whether the crowd agrees, and see how everyone split.`
       : `Rank ${show().name} seasons, winners and returnees head to head, then see how your list compares with everyone else's.`,
-    canonical: `https://survivordle.com${pathname}`,
+    canonical: seo ? seo.canonical : `https://survivordle.com${pathname}`,
+    image: seo ? "https://survivordle.com/rank-thumbnail.png" : undefined,
   });
   useEffect(() => {
     if (indexable) return;
@@ -153,10 +158,11 @@ function RankPage({ contestants }) {
     <>
       <style>{RANK_CSS}</style>
       <div className="rk" style={{ "--rk-accent": show().accent, "--rk-deep": show().deep }}>
+        {["", "today", "consensus"].includes(kind || "") && !step && <RankTabs active={kind || ""} navigate={navigate} />}
         {cfg && (sn ? players : lists[kind]).length
           ? <Board key={kind} kind={kind} cfg={cfg} items={sn ? players : lists[kind]} step={step} arg={arg} navigate={navigate} />
-          : kind === "boards" && lists.seasons.length
-            ? <Boards sub={step} lists={lists} contestants={contestants} navigate={navigate} />
+          : kind === "boards" || (kind === "consensus" && lists.seasons.length)
+            ? <ConsensusRoute old={kind === "boards"} step={step} lists={lists} contestants={contestants} navigate={navigate} />
           : kind === "players"
             ? <PlayerSeasons navigate={navigate} seasons={lists.seasons} />
             : kind === "tiers" && lists.seasons.length
@@ -183,8 +189,9 @@ function TemplateTiers({ slug, templates, contestants, seasons, navigate }) {
 // One line under a subject tile: where you are with it.
 function subjectStatus(kind, count, unit) {
   const session = loadRankSession(kind);
-  if (!session) return { text: `${count} ${unit}` };
-  if (isDone(session)) return { text: "Done ✓ · see your board", go: true };
+  // A finished ranking looks like an unstarted one: no check mark, since there are many ways to rank again.
+  // Tapping the tile still opens your finished board.
+  if (!session || isDone(session)) return { text: `${count} ${unit}` };
   const p = pickProgress(session);
   return { text: `Resume · ${p.pct}% done`, go: true };
 }
@@ -246,7 +253,7 @@ function RankHome({ navigate, lists }) {
       </div>
       <Leaderboard key={peek} kind={peek} bySeason={maps[peek]} top={5} empty={<TodayPeek navigate={navigate} />} />
       <div className="rk-row">
-        <button className="rk-link" onClick={() => navigate(rp(`/boards/${peek}`))}>All leaderboards →</button>
+        <button className="rk-link" onClick={() => navigate(rp("/consensus"))}>Full consensus →</button>
       </div>
       <KeepPlaying skip={[rp("/today"), rp("/seasons"), rp("/winners")]} />
     </>
@@ -282,45 +289,58 @@ function PlayerSeasons({ navigate, seasons }) {
   );
 }
 
-// /rank/boards/<kind>: every consensus board, browsable without ranking anything.
-// <kind> is seasons | winners | returnees | casts (season chooser) | s<N> (one cast).
-function Boards({ sub, lists, contestants, navigate }) {
+// Where "Full board" links go: the consensus page, or one season's cast board.
+const CAST_SUB = /^(casts|s\d+)$/; // the sub-pages under /consensus (and the old /boards)
+const consensusPath = kind => (/^s\d+$/.test(kind) ? `/consensus/${kind}` : "/consensus");
+
+// /rank/consensus (and the old /rank/boards, which redirects here).
+function ConsensusRoute({ old, step, lists, contestants, navigate }) {
+  const sub = CAST_SUB.test(step || "") ? step : "";
+  if (old) return <Redirect to={rp(sub ? `/consensus/${sub}` : "/consensus")} navigate={navigate} />;
+  return sub
+    ? <CastBoards sub={sub} lists={lists} contestants={contestants} navigate={navigate} />
+    : <RankConsensus lists={lists} contestants={contestants} navigate={navigate} />;
+}
+
+// Play | Today | Consensus, shown at the top of the three main Rank pages.
+function RankTabs({ active, navigate }) {
+  const tabs = [["", "Play"], ["today", "Today"], ["consensus", "Consensus"]];
+  return (
+    <div className="rk-row">
+      <div className="rk-seg fill" role="group" aria-label="Rank sections">
+        {tabs.map(([k, label]) => (
+          <button key={k} className={active === k ? "on" : ""} aria-pressed={active === k} onClick={() => active !== k && navigate(rp(k && `/${k}`))}>{label}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// /rank/consensus/casts (season chooser) and /rank/consensus/s<N> (one season's cast).
+function CastBoards({ sub, lists, contestants, navigate }) {
   const bb = show().id === "bb";
   const sn = /^s(\d+)$/.exec(sub || "")?.[1];
-  const tab = sn ? "casts" : ["seasons", "winners", "returnees", "casts"].includes(sub) ? sub : "seasons";
-  const kind = sn ? `s${sn}` : tab;
-  const items = useMemo(
-    () => (sn ? (bb ? bbCast : playersOf)(contestants, +sn) : tab === "casts" ? [] : lists[tab]),
-    [bb, sn, tab, contestants, lists],
-  );
+  const items = useMemo(() => (sn ? (bb ? bbCast : playersOf)(contestants, +sn) : []), [bb, sn, contestants]);
   const bySeason = useMemo(() => new Map(items.map(w => [w.season, w])), [items]);
   useEffect(() => {
-    if (kind !== "casts") track("rank_board_view", { ...subjectOf(kind), show: show().id });
-  }, [kind]);
-  const tabs = [["seasons", "Seasons"], ["winners", "Winners"], ["returnees", "Never won"], ["casts", "Casts"]];
+    if (sn) track("rank_board_view", { ...subjectOf(`s${sn}`), show: show().id });
+  }, [sn]);
   return (
     <>
-      <button className="rk-backbtn" onClick={() => navigate(rp())}>Rank</button>
-      <h1>Leaderboards</h1>
+      <button className="rk-backbtn" onClick={() => navigate(rp("/consensus"))}>Consensus</button>
+      <h1>Cast boards</h1>
       <div className="rk-sub">Built from every ranking and daily vote. Updates every few minutes.</div>
-      <div className="rk-row">
-        <div className="rk-seg fill" role="group" aria-label="Board">
-          {tabs.map(([k, label]) => (
-            <button key={k} className={tab === k ? "on" : ""} aria-pressed={tab === k} onClick={() => navigate(rp(`/boards/${k}`), { replace: true })}>{label}</button>
-          ))}
-        </div>
-      </div>
-      {tab === "casts" && !sn ? (
+      {!sn ? (
         <>
           <div className="rk-note">Pick a season to see how the {show().crowd} ranks its cast.</div>
-          <SeasonChips seasons={lists.seasons} to={n => rp(`/boards/s${n}`)} navigate={navigate} />
+          <SeasonChips seasons={lists.seasons} to={n => rp(`/consensus/s${n}`)} navigate={navigate} />
         </>
       ) : (
         <>
-          {sn && <div className="rk-h2">{items[0]?.label}</div>}
-          <Leaderboard key={kind} kind={kind} bySeason={bySeason} />
+          <div className="rk-h2">{items[0]?.label}</div>
+          <Leaderboard key={sn} kind={`s${sn}`} bySeason={bySeason} />
           <div className="rk-row">
-            <button className="rk-btn primary" onClick={() => navigate(rp(`/${kind}`))}>Rank your own</button>
+            <button className="rk-btn primary" onClick={() => navigate(rp(`/s${sn}`))}>Rank your own</button>
           </div>
           <AdSlot id="rank-boards-bottom" />
         </>
@@ -486,7 +506,7 @@ function Subject({ kind, cfg, items, session, added, bySeason, presets, pool, se
           <div className="rk-presets" role="group" aria-label={cfg.ask}>
             {presets.map(p => (
               <button key={p.key} className={`rk-preset${pool.preset === p.key ? " on" : ""}`} aria-pressed={pool.preset === p.key}
-                onClick={() => { setCustom(false); setPool({ preset: p.key, ids: p.ids }); }}>
+                onClick={() => { setCustom(false); setPool({ preset: p.key, ids: p.key === "random" ? randomPool(items) : p.ids }); }}>
                 {p.label}
               </button>
             ))}
@@ -559,7 +579,7 @@ function Subject({ kind, cfg, items, session, added, bySeason, presets, pool, se
 
       <div className="rk-hrow">
         <div className="rk-h2">The {show().crowd}'s board</div>
-        <button className="rk-link" onClick={() => navigate(rp(`/boards/${kind}`))}>Full board →</button>
+        <button className="rk-link" onClick={() => navigate(rp(consensusPath(kind)))}>Full board →</button>
       </div>
       <Leaderboard kind={kind} bySeason={bySeason} top={5} />
       <AdSlot id="rank-subject-bottom" />
@@ -735,7 +755,7 @@ function Results({ kind, cfg, session, byId, bySeason, update, navigate, base, g
   const back = <button className="rk-backbtn" onClick={() => navigate(base)}>Back</button>;
   const board = (
     <div className="rk-row">
-      <button className="rk-btn" onClick={() => navigate(rp(`/boards/${kind}`))}>See the {show().crowd}'s full board</button>
+      <button className="rk-btn" onClick={() => navigate(rp(consensusPath(kind)))}>See the {show().crowd}'s full board</button>
     </div>
   );
 

@@ -1,4 +1,6 @@
 import { getConnectionsSEO } from "./src/shared/connectionsSEO.js";
+import { getRankSEO, rankBreadcrumbs } from "./src/shared/rankSEO.js";
+import { consensusPrerender } from "./src/shared/rankPrerender.js";
 
 export const config = {
   matcher: "/((?!_next|api|.*\\.[\\w]+$).*)",
@@ -8,10 +10,6 @@ const BB_TITLE = "Big Brotherdle: Daily Big Brother Houseguest Guessing Game";
 const BB_DESCRIPTION = "Guess the Big Brother houseguest in 8 tries. New puzzle every day: match by season, comp wins, placement, age, and more!";
 
 const CONNECTIONS_TITLE = "Survivor Connections: Daily Survivor Word Grouping Puzzle";
-const RANK_TITLE = "Survivordle Rank: Rank Every Survivor Season, Winner and Returnee";
-const RANK_DESCRIPTION = "Rank Survivor seasons, winners and returnees head to head, then see how your list compares with everyone else's. Plus a new matchup to vote on every day.";
-const RANK_TODAY_TITLE = "Survivordle Rank: Today's Matchup";
-const RANK_TODAY_DESCRIPTION = "One Survivor matchup a day. Pick a side, guess whether the crowd agrees, and see how everyone split.";
 
 const CONNECTIONS_DESCRIPTION ="Group 16 Survivor words into 4 hidden categories. Play the daily puzzle or community-made puzzles!";
 
@@ -76,14 +74,14 @@ export default async function middleware(request) {
   // Connections pages get per-page title/description/canonical (see connectionsSEO.js).
   // Rank: Today's Matchup links (the ones people share) get their own preview.
   const cx = isConnections ? getConnectionsSEO(url.pathname) : null;
-  const rankToday = isRank && url.pathname.startsWith("/rank/today");
-  const BB_TITLE_ = isBB ? BB_TITLE : isRank ? (rankToday ? RANK_TODAY_TITLE : RANK_TITLE) : cx?.title ?? CONNECTIONS_TITLE;
-  const BB_DESCRIPTION_ = isBB ? BB_DESCRIPTION : isRank ? (rankToday ? RANK_TODAY_DESCRIPTION : RANK_DESCRIPTION) : cx?.description ?? CONNECTIONS_DESCRIPTION;
-  const pageUrl = cx?.canonical ?? `https://survivordle.com${url.pathname}`;
+  const rk = isRank ? getRankSEO(url.pathname) : null; // per-page title, description and canonical (rankSEO.js)
+  const BB_TITLE_ = isBB ? BB_TITLE : rk ? rk.title : cx?.title ?? CONNECTIONS_TITLE;
+  const BB_DESCRIPTION_ = isBB ? BB_DESCRIPTION : rk ? rk.description : cx?.description ?? CONNECTIONS_DESCRIPTION;
+  const pageUrl = cx?.canonical ?? rk?.canonical ?? `https://survivordle.com${url.pathname}`;
 
   // og:url/canonical intentionally stay pinned to the production domain (SEO identity).
   // og:image must use the requesting host so crawlers can actually fetch it on preview deployments.
-  const BB_IMAGE = `${url.origin}/${isBB ? "Big_Brotherdle_Thumbnail.png" : isRank ? "og-image.png" : "og-connections-image.png"}`;
+  const BB_IMAGE = `${url.origin}/${isBB ? "Big_Brotherdle_Thumbnail.png" : isRank ? "rank-thumbnail.png" : "og-connections-image.png"}`;
 
   const response = await fetch(new URL("/index.html", url));
   let html = await response.text();
@@ -129,6 +127,21 @@ export default async function middleware(request) {
       /<link rel="canonical" href=".*?" \/>/,
       `<link rel="canonical" href="${pageUrl}" />`
     );
+
+  // Rank: breadcrumbs for everyone; for bots on /rank/consensus also the current top 5 as plain
+  // HTML (the page fills its lists in the browser, which crawlers may not wait for).
+  if (rk) {
+    const ld = [rankBreadcrumbs(url.pathname)];
+    const bot = /bot|crawl|spider|slurp|google|bing|duckduck|facebookexternalhit|twitter|embedly|preview/i.test(request.headers.get("user-agent") || "");
+    if (bot && url.pathname.replace(/\/+$/, "") === "/rank/consensus") {
+      const pre = await consensusPrerender(async () => (await fetch(new URL("/contestants.json", url))).json());
+      if (pre) {
+        ld.push(pre.itemList);
+        html = html.replace('<div id="root"></div>', () => `<div id="root">${pre.html}</div>`); // React replaces it on load
+      }
+    }
+    html = html.replace("</head>", () => ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\u003c")}</script>`).join("") + "</head>");
+  }
 
   return new Response(html, {
     status: 200,
