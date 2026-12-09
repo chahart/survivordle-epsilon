@@ -168,7 +168,7 @@ function BBSandwichArchive({ contestants, colorblind }) {
 
       {pastPuzzles.length === 0 ? (
         <p style={{ textAlign: "center", color: "var(--text3)", fontSize: "14px" }}>
-          No past puzzles yet — check back tomorrow!
+          No past puzzles yet. Check back tomorrow!
         </p>
       ) : (
         <div className="archive-list">
@@ -335,7 +335,7 @@ function BBSandwichInfoPopover() {
         <div className="recall-info-popover" role="dialog" aria-label="What is Sandwich?">
           <p className="recall-info-heading">Who's in the middle?</p>
           <p className="recall-info-body">
-            You're shown two houseguests from the same season — one placed just above the answer,
+            You're shown two houseguests from the same season, one placed just above the answer,
             one just below. Name the houseguest sandwiched between them in <strong>4 guesses</strong>.
             Any season appearance of the right person counts.
           </p>
@@ -354,7 +354,7 @@ function BBSandwichInfoPopover() {
             </div>
             <div className="recall-info-score-row">
               <span className="recall-info-field">Miss 4</span>
-              <span className="recall-info-pts">Game over — answer revealed</span>
+              <span className="recall-info-pts">Game over, answer revealed</span>
             </div>
           </div>
           <p className="recall-info-body" style={{ marginTop: "12px", marginBottom: 0, fontSize: "12px" }}>

@@ -144,7 +144,7 @@ export default function SandwichGame({
       ? `Sandwich 🥪 Archive #${puzzleNum}`
       : `Sandwich 🥪 #${puzzleNum}`;
     const squares = guesses.map(g => isCorrect(g) ? SANDWICH_SHARE_EMOJI.correct : SANDWICH_SHARE_EMOJI.wrong).join("");
-    const text = `${label} — ${won ? guesses.length : "X"}/${SANDWICH_MAX_GUESSES}\n${squares}\nsurvivordle.com/sandwich`;
+    const text = `${label}: ${won ? guesses.length : "X"}/${SANDWICH_MAX_GUESSES}\n${squares}\nsurvivordle.com/sandwich`;
     navigator.clipboard?.writeText(text).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -247,7 +247,7 @@ export default function SandwichGame({
       {!gameOver && (
         <div className="guess-counter">
           {guesses.length === 0
-            ? `${SANDWICH_MAX_GUESSES} guesses — a hint after each miss`
+            ? `${SANDWICH_MAX_GUESSES} guesses, a hint after each miss`
             : `${remaining} guess${remaining !== 1 ? "es" : ""} remaining`}
         </div>
       )}
@@ -265,8 +265,8 @@ export default function SandwichGame({
       {gameOver && !isNewLook() && (
         <div className={`status-banner ${won ? "win" : "lose"}`}>
           {won
-            ? <>🥪 {bannerLabel} — got it in {guesses.length}!</>
-            : <>{bannerLabel} — the tribe has voted you out.</>
+            ? <>🥪 {bannerLabel}: got it in {guesses.length}!</>
+            : <>{bannerLabel}: the tribe has voted you out.</>
           }
           <span className="status-name">{answer.name}</span>
           <span className="status-sub">{answer.seasonNameFull} · {answer.result}</span>

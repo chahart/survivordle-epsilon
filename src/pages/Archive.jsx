@@ -82,7 +82,7 @@ export default function Archive({ contestants, colorblind }) {
 
       {pastPuzzles.length === 0 ? (
         <p style={{ textAlign: "center", color: "var(--text3)", fontSize: "14px" }}>
-          No past puzzles yet — check back tomorrow!
+          No past puzzles yet. Check back tomorrow!
         </p>
       ) : (
         <div className="archive-list">

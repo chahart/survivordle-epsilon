@@ -253,7 +253,7 @@ function FlipResults({
         />
         <FlipCard
           label="Tribe Color"
-          guessDisplay={tribeColorVal || "—"}
+          guessDisplay={tribeColorVal || "-"}
           answerDisplay={castaway.tribe_color}
           pts={tribePts} maxPts={8}
           flipped={flipped[3]}
@@ -650,7 +650,7 @@ function RecallArchive({ contestants, stintMap, tribeColors, eligiblePool, onNav
 
       {pastKeys.length === 0 ? (
         <p style={{ textAlign: "center", color: "var(--text3)", fontSize: "14px" }}>
-          No past puzzles yet — check back tomorrow!
+          No past puzzles yet. Check back tomorrow!
         </p>
       ) : (
         <div className="archive-list">
@@ -739,7 +739,7 @@ function RecallMyStats() {
           {[
             [results.length, "Played"],
             [`${avgPct}%`,   "Avg Score"],
-            [gpa ?? "—",     "GPA"],
+            [gpa ?? "-",     "GPA"],
             [best,           "Best Score"],
           ].map(([val, lbl]) => (
             <div className="stats-grid-item" key={lbl}>
@@ -771,7 +771,7 @@ const RECALL_GRADE_COLORS = {
 
 function friendlyK(n) {
   const num = Number(n);
-  if (isNaN(num)) return "—";
+  if (isNaN(num)) return "-";
   if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M`;
   if (num >= 1_000)     return `${Math.floor(num / 1000)}K`;
   return num.toLocaleString();
@@ -802,8 +802,8 @@ function RecallGlobalStats() {
       <div className="stats-grid sp-4col" style={{ marginBottom: "20px" }}>
         {[
           [friendlyK(total_plays),                     "Total Plays"],
-          [avg_score != null ? `${avg_score}%` : "—", "Avg Score"],
-          [avg_gpa   != null ? avg_gpa          : "—", "Total GPA"],
+          [avg_score != null ? `${avg_score}%` : "-", "Avg Score"],
+          [avg_gpa   != null ? avg_gpa          : "-", "Total GPA"],
           [friendlyK(unlimited_plays),                 "Unlimited Plays"],
         ].map(([val, lbl]) => (
           <div className="stats-grid-item" key={lbl}>

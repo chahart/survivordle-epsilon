@@ -171,14 +171,14 @@ const SECTIONS = [
         a: <>
           <p>Survivor Connections is a free daily puzzle game where you sort 16 Survivor-themed tiles into 4 hidden
             groups of 4. It's inspired by the New York Times' Connections game, but every category is built around
-            Survivor — castaways, tribes, seasons, twists, and more.</p>
+            Survivor, castaways, tribes, seasons, twists, and more.</p>
         </>
       },
       {
         q: "How do I play Survivor Connections?",
         a: <>
           <p>Select four tiles you think belong together and hit <strong>Submit</strong>. Guess correctly and that
-            group is revealed with its category name. Guess wrong and it counts as a mistake — you get <strong>4
+            group is revealed with its category name. Guess wrong and it counts as a mistake, and you get <strong>4
             mistakes</strong> before the game ends. <Link to="/connections">Play today's puzzle</Link> to try it
             yourself.</p>
         </>
@@ -186,7 +186,7 @@ const SECTIONS = [
       {
         q: "How many answers does each category have?",
         a: <>
-          <p>Exactly four, never more. Every category has four correct tiles among the 16 on the board — if a tile
+          <p>Exactly four, never more. Every category has four correct tiles among the 16 on the board. If a tile
             seems like it could belong to more than one group, that's the trick. Only one of those groupings is
             correct.</p>
         </>
@@ -195,10 +195,10 @@ const SECTIONS = [
         q: "What do the colors mean?",
         a: <>
           <ul>
-            <li><strong>🟩 Green</strong> — the most straightforward category</li>
-            <li><strong>🟧 Orange</strong> — medium difficulty</li>
-            <li><strong>🟪 Purple</strong> — tricky</li>
-            <li><strong>🟥 Red</strong> — the toughest category, usually the one with the most overlap traps</li>
+            <li><strong>🟩 Green</strong>: the most straightforward category</li>
+            <li><strong>🟧 Orange</strong>: medium difficulty</li>
+            <li><strong>🟪 Purple</strong>: tricky</li>
+            <li><strong>🟥 Red</strong>: the toughest category, usually the one with the most overlap traps</li>
           </ul>
         </>
       },
@@ -214,13 +214,13 @@ const SECTIONS = [
       },
       {
         q: "Can I play old Survivor Connections puzzles?",
-        a: <><p>Yes — every past puzzle is available in the <Link to="/connections/archive">Archive</Link>. Archive
+        a: <><p>Yes, every past puzzle is available in the <Link to="/connections/archive">Archive</Link>. Archive
           games are just for fun and don't affect your stats or streak.</p></>
       },
       {
         q: "I made a mistake I want to fix. Can I keep guessing after 4 mistakes?",
         a: <><p>After your 4th mistake, the result is locked in for your stats, but you can choose to keep guessing
-          on bonus attempts just to see the rest of the board — those extra guesses are never tracked.</p></>
+          on bonus attempts just to see the rest of the board. Those extra guesses are never tracked.</p></>
       },
     ]
   },
@@ -230,7 +230,7 @@ const SECTIONS = [
       {
         q: "Can I make my own Survivor Connections puzzle?",
         a: <><p>Yes! Head to the <Link to="/connections/custom">Custom tab</Link>, fill in 4 categories with 4 items
-          each, and you'll get a shareable link. It doesn't have to be Survivor-themed — build whatever puzzle you
+          each, and you'll get a shareable link. It doesn't have to be Survivor-themed. Build whatever puzzle you
           want.</p></>
       },
       {
@@ -285,7 +285,7 @@ function FAQItem({ q, a }) {
 // Google needs a text string here, not JSX.
 const FAQ_JSONLD_TEXT = {
   "What is Survivor Connections?": "Survivor Connections is a free daily puzzle game where you sort 16 Survivor-themed tiles into 4 hidden groups of 4. It's inspired by the New York Times' Connections game, but every category is built around Survivor.",
-  "How do I play Survivor Connections?": "Select four tiles you think belong together and hit Submit. Guess correctly and that group is revealed with its category name. Guess wrong and it counts as a mistake — you get 4 mistakes before the game ends.",
+  "How do I play Survivor Connections?": "Select four tiles you think belong together and hit Submit. Guess correctly and that group is revealed with its category name. Guess wrong and it counts as a mistake, and you get 4 mistakes before the game ends.",
   "How many answers does each category have?": "Exactly four, never more. Every category has four correct tiles among the 16 on the board.",
   "How often does a new Survivor Connections puzzle come out?": "A new puzzle goes live every Wednesday.",
   "Can I play old Survivor Connections puzzles?": "Yes, every past puzzle is available in the Archive tab, and playing them doesn't affect your stats or streak.",

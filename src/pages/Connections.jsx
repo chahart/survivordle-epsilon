@@ -50,7 +50,7 @@ function ConnectionsDaily({ colorblind }) {
   if (!puzzle) {
     return (
       <p className="modal-body" style={{ textAlign: "center" }}>
-        No puzzle has gone live yet — check back soon!
+        No puzzle has gone live yet. Check back soon!
       </p>
     );
   }
@@ -126,7 +126,7 @@ function ConnectionsArchive({ colorblind }) {
 
       {pastPuzzles.length === 0 ? (
         <p style={{ textAlign: "center", color: "var(--text3)", fontSize: "14px" }}>
-          No past puzzles yet — check back soon!
+          No past puzzles yet. Check back soon!
         </p>
       ) : (
         <div className="archive-list">
@@ -185,7 +185,7 @@ function ConnectionsCustom({ colorblind }) {
       return (
         <>
           <p className="modal-body" style={{ textAlign: "center", marginBottom: "20px" }}>
-            This puzzle link looks broken or incomplete — it may have been copied wrong.
+            This puzzle link looks broken or incomplete. It may have been copied wrong.
           </p>
           <div style={{ textAlign: "center" }}>
             <button className="cx-action-btn cx-submit" onClick={() => navigate("/connections/custom")}>
@@ -240,7 +240,7 @@ function ConnectionsCustom({ colorblind }) {
   return (
     <>
       <p className="modal-body" style={{ textAlign: "center", marginBottom: "20px" }}>
-        Build your own 4×4 puzzle and share the link with friends. Survivor-themed or not — up to you.
+        Build your own 4×4 puzzle and share the link with friends. Survivor-themed or not, up to you.
         Custom games don't affect your stats.
       </p>
       <p className="modal-body" style={{ textAlign: "center", marginBottom: "20px", fontSize: "12px", color: "var(--text3)" }}>
@@ -335,7 +335,7 @@ function ConnectionsCommunity() {
       <>
         {intro}
         <p style={{ textAlign: "center", color: "var(--text3)", fontSize: "13px" }}>
-          Couldn't load community puzzles — check your connection and try again.
+          Couldn't load community puzzles. Check your connection and try again.
         </p>
       </>
     );
@@ -346,7 +346,7 @@ function ConnectionsCommunity() {
       <>
         {intro}
         <p style={{ textAlign: "center", color: "var(--text3)", fontSize: "13px" }}>
-          No community puzzles yet — be the first!
+          No community puzzles yet. Be the first!
         </p>
       </>
     );

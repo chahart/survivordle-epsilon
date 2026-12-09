@@ -40,16 +40,16 @@ export default function About() {
         <section className="about-section">
           <h2 className="about-heading">What is Survivordle?</h2>
           <p className="about-body">
-            Survivordle is a free daily guessing game for fans of the TV show Survivor. Every day at midnight ET, a new castaway is selected from the full cast history of the show — spanning every season from Survivor: Borneo all the way through the most recent season. Your goal is to identify who that castaway is in 8 guesses or fewer.
+            Survivordle is a free daily guessing game for fans of the TV show Survivor. Every day at midnight ET, a new castaway is selected from the full cast history of the show, spanning every season from Survivor: Borneo all the way through the most recent season. Your goal is to identify who that castaway is in 8 guesses or fewer.
           </p>
           <p className="about-body">
-            After each guess, the game board gives you color-coded feedback across six attributes: season, placement, gender, tribe color, returnee status, and age. A green cell means your guess exactly matches the answer for that attribute. An orange cell means you are close but not exact — within a few seasons, a few placement spots, or a few years of age. A gray cell means no match. Use that feedback to narrow down who the answer could be, one guess at a time.
+            After each guess, the game board gives you color-coded feedback across six attributes: season, placement, gender, tribe color, returnee status, and age. A green cell means your guess exactly matches the answer for that attribute. An orange cell means you are close but not exact, within a few seasons, a few placement spots, or a few years of age. A gray cell means no match. Use that feedback to narrow down who the answer could be, one guess at a time.
           </p>
           <p className="about-body">
-            Beyond the daily puzzle, Survivordle offers two additional modes. Archive mode lets you replay every past daily puzzle from the very beginning, so you can catch up on puzzles you missed or replay your favorites. Unlimited mode lets you play as many games as you want with a randomly selected castaway each time — perfect for practicing or just passing time between daily puzzles.
+            Beyond the daily puzzle, Survivordle offers two additional modes. Archive mode lets you replay every past daily puzzle from the very beginning, so you can catch up on puzzles you missed or replay your favorites. Unlimited mode lets you play as many games as you want with a randomly selected castaway each time, perfect for practicing or just passing time between daily puzzles.
           </p>
           <p className="about-body">
-            Not affiliated with the Survivor TV show, CBS, or its producers in any way — just a tribute to the greatest show on television.
+            Not affiliated with the Survivor TV show, CBS, or its producers in any way. Just a tribute to the greatest show on television.
           </p>
         </section>
 
@@ -64,15 +64,15 @@ export default function About() {
             Here is what each column means and how the color coding works:
           </p>
           <ul className="about-list">
-            <li><strong>Season</strong> — the season number the castaway appeared on. Green if exact, orange if within two seasons of the answer, gray otherwise.</li>
-            <li><strong>Placement</strong> — their finishing position in the game, where 1st place is the winner. Green if exact, orange if within three places of the answer. An arrow indicates whether the answer placed better or worse than your guess.</li>
-            <li><strong>Gender</strong> — green if it matches exactly, gray if not. No orange for this column.</li>
-            <li><strong>Tribe Color</strong> — the color of the castaway's starting tribe, sourced from the Survivor Wiki. Green if exact, gray if not. No orange for this column.</li>
-            <li><strong>Returnee</strong> — whether this castaway has played Survivor more than once. Yes or No. Green if it matches, gray if not.</li>
-            <li><strong>Age</strong> — their age at the time of filming. Green if exact, orange if within five years of the answer, gray otherwise.</li>
+            <li><strong>Season</strong>: the season number the castaway appeared on. Green if exact, orange if within two seasons of the answer, gray otherwise.</li>
+            <li><strong>Placement</strong>: their finishing position in the game, where 1st place is the winner. Green if exact, orange if within three places of the answer. An arrow indicates whether the answer placed better or worse than your guess.</li>
+            <li><strong>Gender</strong>: green if it matches exactly, gray if not. No orange for this column.</li>
+            <li><strong>Tribe Color</strong>: the color of the castaway's starting tribe, sourced from the Survivor Wiki. Green if exact, gray if not. No orange for this column.</li>
+            <li><strong>Returnee</strong>: whether this castaway has played Survivor more than once. Yes or No. Green if it matches, gray if not.</li>
+            <li><strong>Age</strong>: their age at the time of filming. Green if exact, orange if within five years of the answer, gray otherwise.</li>
           </ul>
           <p className="about-body">
-            If you are stuck, two hints are available after your first guess. The Outcome hint reveals whether the answer was a pre-jury boot, a juror, a finalist, or the winner — along with the episode and day they were eliminated. The Voted-Out Neighbors hint reveals the names of the castaways eliminated just before and just after the answer, giving you a reference point in the season's boot order. Using hints is noted in your shared result but does not affect your personal stats.
+            If you are stuck, two hints are available after your first guess. The Outcome hint reveals whether the answer was a pre-jury boot, a juror, a finalist, or the winner, along with the episode and day they were eliminated. The Voted-Out Neighbors hint reveals the names of the castaways eliminated just before and just after the answer, giving you a reference point in the season's boot order. Using hints is noted in your shared result but does not affect your personal stats.
           </p>
           <p className="about-body">
             You have 8 guesses total. If you solve it, your result is saved to your personal stats and you can share your result. If you run out of guesses or choose to give up, the answer is revealed and your streak resets. A new puzzle is available every day at midnight ET.
@@ -108,7 +108,7 @@ export default function About() {
         <section className="about-section">
           <h2 className="about-heading">Get in Touch</h2>
           <p className="about-body">
-            Have feedback, spot an error in the data, or just want to talk Survivor? Reach out — I'd love to hear from you.
+            Have feedback, spot an error in the data, or just want to talk Survivor? Reach out. I'd love to hear from you.
           </p>
           <div className="about-links">
             <a href="mailto:survivordlegame@gmail.com" className="about-link">

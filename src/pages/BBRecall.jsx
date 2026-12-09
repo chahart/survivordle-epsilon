@@ -657,7 +657,7 @@ function BBRecallArchive({ stintMap, eligiblePool, onNavigateStats }) {
 
       {pastNums.length === 0 ? (
         <p style={{ textAlign: "center", color: "var(--text3)", fontSize: "14px" }}>
-          No past puzzles yet — check back tomorrow!
+          No past puzzles yet. Check back tomorrow!
         </p>
       ) : (
         <div className="archive-list">
@@ -747,7 +747,7 @@ function BBRecallMyStats() {
           {[
             [results.length, "Played"],
             [`${avgPct}%`,   "Avg Score"],
-            [gpa ?? "—",     "GPA"],
+            [gpa ?? "-",     "GPA"],
             [best,           "Best Score"],
           ].map(([val, lbl]) => (
             <div className="stats-grid-item" key={lbl}>
@@ -772,7 +772,7 @@ function BBRecallMyStats() {
 function BBRecallComingSoonStats({ label }) {
   return (
     <p style={{ textAlign: "center", color: "var(--text3)", fontSize: "14px", marginTop: "24px" }}>
-      {label} stats coming soon — check back once Big Brotherdle stats tracking is live.
+      {label} stats coming soon. Check back once Big Brotherdle stats tracking is live.
     </p>
   );
 }

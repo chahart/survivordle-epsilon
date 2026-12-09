@@ -165,7 +165,7 @@ export default function BBGameBoard({
     if (hintEpisode)   hintLines.push("💡 Outcome hint used");
     if (hintNeighbors) hintLines.push("💡 Neighbors hint used");
     const hintBlock = hintLines.length ? "\n" + hintLines.join("\n") : "";
-    const text = `${label} — ${won ? guesses.length : "X"}/${BB_MAX_GUESSES} 👁${hintBlock}\n`
+    const text = `${label}: ${won ? guesses.length : "X"}/${BB_MAX_GUESSES} 👁${hintBlock}\n`
       + results.map(row => row.map(c => STATUS_EMOJI[c.status] || "⬛").join("")).join("\n")
       + `\n${shareUrl}`;
     navigator.clipboard?.writeText(text).then(() => {
@@ -278,7 +278,7 @@ export default function BBGameBoard({
             {hintEpisode && (
               <div className="hint-panel">
                 <div className="hint-panel-label">Outcome</div>
-                <div className="hint-panel-value">{tierLabel} — {outcomeText}</div>
+                <div className="hint-panel-value">{tierLabel}: {outcomeText}</div>
               </div>
             )}
             {hintNeighbors && (
@@ -305,10 +305,10 @@ export default function BBGameBoard({
       {gameOver && !newLook && (
         <div className={`status-banner ${won ? "win" : "lose"}`}>
           {won
-            ? <>{bannerIcon} {bannerLabel} — got it in {guesses.length}!</>
+            ? <>{bannerIcon} {bannerLabel}: got it in {guesses.length}!</>
             : gaveUp
-            ? <>{bannerLabel} — you gave up. {mode !== "bb" ? "Try another!" : "Better luck tomorrow."}</>
-            : <>{bannerLabel} — you've been evicted.</>
+            ? <>{bannerLabel}: you gave up. {mode !== "bb" ? "Try another!" : "Better luck tomorrow."}</>
+            : <>{bannerLabel}: you've been evicted.</>
           }
           <span className="status-name">{answer.name}</span>
           <span className="status-sub">{answer.seasonNameFull} · {answer.result}</span>

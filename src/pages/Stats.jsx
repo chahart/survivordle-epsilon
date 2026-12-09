@@ -92,7 +92,7 @@ const SHOWS = {
 // ── Helpers ────────────────────────────────────────────────────────────────────
 function friendlyCount(n) {
   const num = Number(n);
-  if (isNaN(num)) return "—";
+  if (isNaN(num)) return "-";
   if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M`;
   if (num >= 1_000)     return `${Math.floor(num / 1000)}K`;
   return num.toLocaleString();
@@ -170,7 +170,7 @@ function MyStatsTab({ cfg, part, plain }) {
       {dStats.wins > 0 && (
         <>
           <p style={{ textAlign:"center", fontSize:"13px", color:"var(--text2)", marginBottom:"16px" }}>
-            Avg guesses per win — You: <strong>{(Object.entries(dDist).reduce((t,[n,c])=>t+Number(n)*c,0)/dStats.wins).toFixed(2)}</strong>
+            Avg guesses per win. You: <strong>{(Object.entries(dDist).reduce((t,[n,c])=>t+Number(n)*c,0)/dStats.wins).toFixed(2)}</strong>
             {globalAvg != null && <> · Everyone: <strong>{Number(globalAvg).toFixed(2)}</strong></>}
           </p>
           <div className="sp-sub-title">Guess Distribution</div>
@@ -202,7 +202,7 @@ function MyStatsTab({ cfg, part, plain }) {
           [unlim.wins,            "Wins"],
           [unlim.played > 0 && unlim.wins > 0
             ? (Object.entries(uDist).reduce((s,[n,c])=>s+Number(n)*c,0)/unlim.wins).toFixed(1)
-            : "—",                "Avg Guesses"],
+            : "-",                "Avg Guesses"],
         ].map(([val, lbl]) => (
           <div className="stats-grid-item" key={lbl}>
             <span className="stats-grid-num">{val}</span>
@@ -377,7 +377,7 @@ function DailyTab({ data, loading, onRetry, cfg }) {
             </span>
           )}
           {!sampleOk && (
-            <span className="sp-diff-sub">Need 100+ solves to calculate — check back later</span>
+            <span className="sp-diff-sub">Need 100+ solves to calculate. Check back later</span>
           )}
         </div>
       </div>
@@ -440,7 +440,7 @@ function SandwichGlobal({ show, plain }) {
         {[
           [friendlyCount(games), "Games Played"],
           [`${pct(wins, games)}%`, "Solve Rate"],
-          [data.avg_guesses != null ? Number(data.avg_guesses).toFixed(2) : "—", "Avg Guesses"],
+          [data.avg_guesses != null ? Number(data.avg_guesses).toFixed(2) : "-", "Avg Guesses"],
         ].map(([val, lbl]) => (
           <div className="stats-grid-item" key={lbl}>
             <span className="stats-grid-num">{val}</span>

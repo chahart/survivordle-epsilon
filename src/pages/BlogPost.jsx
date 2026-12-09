@@ -231,12 +231,12 @@ function PostHowIBuilt() {
       <p>
         One early mistake: the original version used the starting tribe name as a data point, which was redundant
         since the season was already there and less meaningful than the tribe color. Switching to color made for a
-        more interesting and universal clue. That kind of fix — responding to what players actually found useful —
+        more interesting and universal clue. That kind of fix (responding to what players actually found useful)
         became a recurring theme in how the game evolved.
       </p>
       <p>
         Once the spreadsheet was in good enough shape, I needed a reliable way to turn it into something the website
-        could use. The site runs on a JSON file — a structured list of every contestant's appearance — that loads
+        could use. The site runs on a JSON file (a structured list of every contestant's appearance) that loads
         when you open the game. Rather than manually reformat the spreadsheet every time I made a change, I wrote a
         small script that does it automatically: run the script, get a clean updated file. Getting the data structure
         right took a good amount of time. It was tricky to deal with players who appeared in multiple seasons,
@@ -254,7 +254,7 @@ function PostHowIBuilt() {
         I thought for a long time about the thresholds for orange, and consulted my closest Survivor fan friends
         about it. For the season, the cell will show up as green if correct, and orange if within 2. Survivor seasons
         have numbers associated with them, either as their title (Survivor: 46) or as the number of the season
-        (Season 15 — Survivor: China). The arrow will point up if the season number is higher, signifying a newer
+        (Season 15, Survivor: China). The arrow will point up if the season number is higher, signifying a newer
         season, and down if the season number is lower, signifying an older season. Most people's first guesses are
         based off of a middle season, hence why it should be rewarded only if you are really close. The placement is
         within 3 for orange, which felt like a good range since some of the lower placing contestants are harder to
@@ -274,7 +274,7 @@ function PostHowIBuilt() {
       <h2>Designing the Game</h2>
       <p>
         There's a lot of nuances to Survivordle that are very easy to forget. The major thing that people often
-        comment on is that you are not just guessing a player, but rather a player and season combination — or what
+        comment on is that you are not just guessing a player, but rather a player and season combination, or what
         I call an appearance. I chose to make it this way to keep the dimensionality the same across all castaways.
         Zooming out, this makes sense, as it would be hard to push hints in two (or more) directions towards a
         castaway who appeared multiple times. The complexity is worth the slight confusion in my eyes.
@@ -294,7 +294,7 @@ function PostHowIBuilt() {
         right by the hints.
       </p>
       <p>
-        Colorblind mode was a feature suggested by someone who sent me an email — if you have thoughts on features
+        Colorblind mode was a feature suggested by someone who sent me an email. If you have thoughts on features
         like this, please email at{" "}
         <a href="mailto:survivordlegame@gmail.com">survivordlegame@gmail.com</a>. The standard color scheme of the
         site relies on green and yellow/orange being identifiable, and for a portion of players, it wasn't. This
@@ -307,7 +307,7 @@ function PostHowIBuilt() {
         difficulty of the daily puzzles compared to the last week of puzzles. From there, it will rank these 7
         puzzles as easy, normal, or hard difficulty, including the average number of guesses it took the average
         player to solve. A global stats page shows the amount of total games played, guesses made, and a guess
-        distribution chart. It also shows the most common first guesses for puzzles — I have suspected some users
+        distribution chart. It also shows the most common first guesses for puzzles. I have suspected some users
         realizing this and spamming "meme" contestants (shoutout Carl Bilancione). There's so much more I want to
         do with this page, but you can only do so much.
       </p>
@@ -329,7 +329,7 @@ function PostHowIBuilt() {
         Pages, and page views and visits are now tracked through Cloudflare and Google Analytics.
       </p>
       <p>
-        For the game data itself — every solve event, guess count, win or loss, mode played — it all logs
+        For the game data itself (every solve event, guess count, win or loss, mode played) it all logs
         anonymously to Supabase, a cloud database. None of it is tied to any individual. It exists purely to power
         the stats page and help me understand how the game is actually being played.
       </p>
@@ -340,7 +340,7 @@ function PostHowIBuilt() {
       </p>
       <p>
         After launching, posting on r/Survivor was the first move. That put the very early version of the site in
-        front of superfans — exactly the people I wanted, who can catch errors, give real feedback, and pass it
+        front of superfans, exactly the people I wanted, who can catch errors, give real feedback, and pass it
         along if they liked it. The first few hours of comments made it clear that the placement arrows were
         confusing people, which is still the most common question I get to this day.
       </p>
@@ -367,13 +367,13 @@ function PostHowIBuilt() {
         The game is going to keep growing, and there are a few specific things I'm working toward.
       </p>
       <p>
-        On the product side, I want to add a New Era filter to Unlimited mode — for the players who want to stay in
+        On the product side, I want to add a New Era filter to Unlimited mode, for the players who want to stay in
         their lane and only guess from Seasons 41 onward. It's the most requested thing I've heard from the newer
         fan base, and it makes sense.
       </p>
       <p>
         I've also started building a model that predicts how difficult a puzzle will be before anyone plays it. The
-        inputs are things from the site you see after a guess — season, placement (in tiers), returnee status, age —
+        inputs are things from the site you see after a guess (season, placement in tiers, returnee status, and age),
         and as the model gets more accurate with more data, it'll show up directly on the site. More on that soon.
       </p>
       <p>
@@ -464,10 +464,10 @@ function PostBestFirstGuess() {
         Age (A), and Tribe Color (T). Each column contributes based on the result:
       </p>
       <div className="post-formula">
-        <div><strong>Green</strong> (exact match) — column weight × 1.0</div>
-        <div><strong>Orange</strong> (within threshold) — column weight × 0.5</div>
-        <div><strong>Gray with direction arrow</strong> — column weight × (castaways eliminated by arrow ÷ 892)</div>
-        <div><strong>Gray, tribe color only</strong> — 0</div>
+        <div><strong>Green</strong> (exact match): column weight × 1.0</div>
+        <div><strong>Orange</strong> (within threshold): column weight × 0.5</div>
+        <div><strong>Gray with direction arrow</strong>: column weight × (castaways eliminated by arrow ÷ 892)</div>
+        <div><strong>Gray, tribe color only</strong>: 0</div>
       </div>
       <table>
         <thead>
@@ -545,7 +545,7 @@ function PostBestFirstGuess() {
       <h2>The Leaderboard</h2>
       <p>
         When calculating the scores, the best score received 100%, and everything else was scaled in relation
-        to that, then graded on a letter system with pluses and minuses down to 60% — everything below 60
+        to that, then graded on a letter system with pluses and minuses down to 60%. Everything below 60
         became an F.
       </p>
 
@@ -600,7 +600,7 @@ function PostBestFirstGuess() {
         categories. You'll find <strong>Rupert Boneham</strong> on Heroes vs. Villains checking in with a
         solid placement, but the season is slightly early and his higher age pulls the score down.{" "}
         <strong>Cirie Fields</strong> on Game Changers grades out B- as her highest score from her four
-        appearances — giving her a brutal break once again as the best contestant to never win, or receive
+        appearances, giving her a brutal break once again as the best contestant to never win, or receive
         an A tier or greater as a first Survivordle guess. The youngest person ever,{" "}
         <strong>Will Wahl</strong>, finds himself in the B tier despite being 18 when he played.
       </p>
@@ -659,7 +659,7 @@ function PostBestFirstGuess() {
       </p>
       <p>
         What's interesting is how the math reveals players you'd never think to guess. Nobody is starting
-        their rounds with Leif Manson or Reed Kelly. Yet, these are excellent openers — the math says why:
+        their rounds with Leif Manson or Reed Kelly. Yet, these are excellent openers. The math says why:
         they sit in the middle of the important categories, and are unfortunately unimportant to Survivor fans
         compared to players like Malcolm and Parvati.
       </p>

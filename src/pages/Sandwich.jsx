@@ -108,7 +108,7 @@ function SandwichArchive({ contestants, colorblind }) {
 
       {pastPuzzles.length === 0 ? (
         <p style={{ textAlign: "center", color: "var(--text3)", fontSize: "14px" }}>
-          No past puzzles yet — check back tomorrow!
+          No past puzzles yet. Check back tomorrow!
         </p>
       ) : (
         <div className="archive-list">
@@ -276,7 +276,7 @@ function SandwichInfoPopover() {
         <div className="recall-info-popover" role="dialog" aria-label="What is Sandwich?">
           <p className="recall-info-heading">Who's in the middle?</p>
           <p className="recall-info-body">
-            You're shown two castaways from the same season — one placed just above the answer,
+            You're shown two castaways from the same season, one placed just above the answer,
             one just below. Name the castaway sandwiched between them in <strong>4 guesses</strong>.
             Any season appearance of the right person counts.
           </p>
@@ -295,7 +295,7 @@ function SandwichInfoPopover() {
             </div>
             <div className="recall-info-score-row">
               <span className="recall-info-field">Miss 4</span>
-              <span className="recall-info-pts">Game over — answer revealed</span>
+              <span className="recall-info-pts">Game over, answer revealed</span>
             </div>
           </div>
         </div>

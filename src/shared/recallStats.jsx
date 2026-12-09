@@ -83,7 +83,7 @@ function RecallStatsSection({ results, emptyMsg }) {
 
       <div className="stats-grid" style={{ marginBottom: "20px" }}>
         {[
-          ...(newLook ? [[gpa ?? "—", "GPA"]] : []),
+          ...(newLook ? [[gpa ?? "-", "GPA"]] : []),
           [played,   "Played"],
           [avgScore, "Avg Score"],
           [best,     "Best Score"],
@@ -110,7 +110,7 @@ const RECALL_SOURCES = {
 
 function friendlyK(n) {
   const num = Number(n);
-  if (isNaN(num)) return "—";
+  if (isNaN(num)) return "-";
   if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M`;
   if (num >= 1_000)     return `${Math.floor(num / 1000)}K`;
   return num.toLocaleString();
@@ -154,8 +154,8 @@ function RecallGlobal({ fetchGlobal }) {
   const total     = Number(data.total_plays || 0);
   const gradeDist = data.grade_dist || {};
   const gradeMax  = Math.max(...Object.values(gradeDist).map(Number), 1);
-  const avgScore  = data.avg_score != null ? `${Math.round(Number(data.avg_score))}%` : "—";
-  const avgGpa    = data.avg_gpa   != null ? Number(data.avg_gpa).toFixed(2) : "—";
+  const avgScore  = data.avg_score != null ? `${Math.round(Number(data.avg_score))}%` : "-";
+  const avgGpa    = data.avg_gpa   != null ? Number(data.avg_gpa).toFixed(2) : "-";
 
   return (
     <>

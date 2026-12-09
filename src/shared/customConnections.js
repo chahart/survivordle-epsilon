@@ -84,7 +84,7 @@ export function validateCustomPuzzle(formState) {
   if (description.length > CUSTOM_DESCRIPTION_MAX_LEN) {
     errors.push(`Description must be ${CUSTOM_DESCRIPTION_MAX_LEN} characters or fewer.`);
   } else if (/https?:\/\/|www\./i.test(description)) {
-    errors.push("Please leave links out of the description — your @handle or #tags are fine.");
+    errors.push("Please leave links out of the description, your @handle or #tags are fine.");
   }
 
   if (groups.length !== 4) {

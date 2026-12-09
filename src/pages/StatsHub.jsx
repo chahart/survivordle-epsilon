@@ -199,7 +199,7 @@ function ConnectionsGlobal() {
               [k(custom.created), "Puzzles Made"],
               [k(custom.community || 0), "In Community"],
               [k(custom.community_games || 0), "Community Plays"],
-              [custom.games ? `${Math.round((100 * custom.wins) / custom.games)}%` : "—", "Solve Rate"],
+              [custom.games ? `${Math.round((100 * custom.wins) / custom.games)}%` : "-", "Solve Rate"],
             ].map(([val, lbl]) => (
               <div className="stats-grid-item" key={lbl}>
                 <span className="stats-grid-num">{val}</span>

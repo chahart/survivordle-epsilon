@@ -49,7 +49,7 @@ export default function CustomPuzzleForm({ onCreated }) {
     setSaving(false);
 
     if (!code) {
-      setErrors(["Couldn't save your puzzle — check your connection and try again."]);
+      setErrors(["Couldn't save your puzzle. Check your connection and try again."]);
       return;
     }
 
@@ -84,7 +84,7 @@ export default function CustomPuzzleForm({ onCreated }) {
       <div className="cx-form-done">
         <p className="cx-form-done-heading">🎉 Your puzzle is ready!</p>
         <p className="modal-body" style={{ textAlign: "center" }}>
-          Share this link with friends — anyone who opens it can play your puzzle.
+          Share this link with friends. Anyone who opens it can play your puzzle.
         </p>
         {submittedForReview && (
           <p className="modal-body" style={{ textAlign: "center" }}>
@@ -126,7 +126,7 @@ export default function CustomPuzzleForm({ onCreated }) {
           className="search-input"
           value={author}
           maxLength={CUSTOM_AUTHOR_MAX_LEN}
-          placeholder="A name or nickname — doesn't need to be your real name"
+          placeholder="A name or nickname (doesn't need to be your real name)"
           onChange={e => setAuthor(e.target.value)}
         />
       </div>
@@ -183,7 +183,7 @@ export default function CustomPuzzleForm({ onCreated }) {
             checked={!submitForReview}
             onChange={() => setSubmitForReview(false)}
           />{" "}
-          No — just give me a link
+          No, just give me a link
         </label>
         <label style={{ display: "block", fontSize: "13px", cursor: "pointer" }}>
           <input
@@ -192,7 +192,7 @@ export default function CustomPuzzleForm({ onCreated }) {
             checked={submitForReview}
             onChange={() => setSubmitForReview(true)}
           />{" "}
-          Yes — submit it for review
+          Yes, submit it for review
         </label>
       </div>
 

@@ -175,7 +175,7 @@ const SECTIONS = [
       {
         q: "What do the colors mean?",
         a: <>
-          <p><strong>Green</strong> means your guess exactly matches the answer for that column. <strong>Orange</strong> means you're close but not exact — within a few seasons, placement spots, or years of age depending on the column. <strong>Gray</strong> means no match.</p>
+          <p><strong>Green</strong> means your guess exactly matches the answer for that column. <strong>Orange</strong> means you're close but not exact, within a few seasons, placement spots, or years of age depending on the column. <strong>Gray</strong> means no match.</p>
         </>
       },
       {
@@ -192,17 +192,17 @@ const SECTIONS = [
         a: <>
           <p>The orange thresholds are:</p>
           <ul>
-            <li><strong>Season</strong> — within ±2 seasons</li>
-            <li><strong>Placement</strong> — within ±3 finishing positions</li>
-            <li><strong>Age</strong> — within ±5 years</li>
+            <li><strong>Season</strong>: within ±2 seasons</li>
+            <li><strong>Placement</strong>: within ±3 finishing positions</li>
+            <li><strong>Age</strong>: within ±5 years</li>
           </ul>
-          <p>Gender, Tribe Color, and Returnee are exact match only — green or gray, no orange.</p>
+          <p>Gender, Tribe Color, and Returnee are exact match only, green or gray, no orange.</p>
         </>
       },
       {
         q: "What does Tribe Color mean?",
         a: <>
-          <p>Tribe Color shows the color of the castaway's starting tribe for that season — for example, yellow, red, or blue. 
+          <p>Tribe Color shows the color of the castaway's starting tribe for that season, such as yellow, red, or blue. 
             It's green if your guess matches exactly, gray if not. There's no orange for this column since there's no meaningful "close" between tribe colors. 
             Colors are sourced from the <a href="https://survivor.fandom.com/wiki/Tribe#Tribe_Colors_Per_Season" target="_blank" rel="noopener noreferrer">Survivor Wiki</a>.
             Note: on Survivor: Game Changers, Mana listed as orange and not red on the Survivor Wiki.</p>
@@ -220,7 +220,7 @@ const SECTIONS = [
       {
         q: "What are hints and should I use them?",
         a: <>
-          <p>After your first guess, two optional hints become available. <strong>Reveal Outcome</strong> tells you whether the answer was a pre-jury boot, juror, finalist, or winner — plus the episode and day they were eliminated. <strong>Reveal Voted-Out Neighbors</strong> shows the castaways eliminated just before and just after the answer in boot order.</p>
+          <p>After your first guess, two optional hints become available. <strong>Reveal Outcome</strong> tells you whether the answer was a pre-jury boot, juror, finalist, or winner, plus the episode and day they were eliminated. <strong>Reveal Voted-Out Neighbors</strong> shows the castaways eliminated just before and just after the answer in boot order.</p>
           <p>Using hints doesn't count against your guesses or affect your streak, but hint usage is noted in your shareable result. Use them guilt-free.</p>
         </>
       },
@@ -228,7 +228,7 @@ const SECTIONS = [
         q: "Can I give up?",
         a: <><p>Yes. After your first guess, a Give Up button appears in the hint bar. 
           Pressing it reveals the answer and counts as a loss for your streak. 
-          Sometimes the answer just isn't coming to you — no shame in it, except when it's a winner.</p></>
+          Sometimes the answer just isn't coming to you. No shame in it, except when it's a winner.</p></>
       },
     ]
   },
@@ -256,15 +256,15 @@ const SECTIONS = [
         a: <>
           <p>There are three modes:</p>
           <ul>
-            <li><strong>Daily</strong> — one new puzzle per day, same castaway for everyone</li>
-            <li><strong>Archive</strong> — replay any past daily puzzle you may have missed</li>
-            <li><strong>Unlimited</strong> — a random castaway every round, no daily limit, tracked separately from your Daily stats</li>
+            <li><strong>Daily</strong>: one new puzzle per day, same castaway for everyone</li>
+            <li><strong>Archive</strong>: replay any past daily puzzle you may have missed</li>
+            <li><strong>Unlimited</strong>: a random castaway every round, no daily limit, tracked separately from your Daily stats</li>
           </ul>
         </>
       },
       {
         q: "How is the daily castaway chosen?",
-        a: <><p>The daily puzzle follows a fixed, predetermined shuffle of all castaways — seeded so that the order is consistent and non-repeating. Every castaway will eventually appear before any repeats. It's not random each day, which means everyone playing on the same day gets the same puzzle.</p></>
+        a: <><p>The daily puzzle follows a fixed, predetermined shuffle of all castaways, seeded so that the order is consistent and non-repeating. Every castaway will eventually appear before any repeats. It's not random each day, which means everyone playing on the same day gets the same puzzle.</p></>
       },
     ]
   },
@@ -273,11 +273,11 @@ const SECTIONS = [
     items: [
       {
         q: "Where are my stats stored?",
-        a: <><p>Your personal stats — streak, win rate, and guess distribution — are stored locally in your browser using localStorage. They never leave your device. This means if you clear your browser data or switch devices, your stats will reset. We have no way to recover them.</p></>
+        a: <><p>Your personal stats (streak, win rate, and guess distribution) are stored locally in your browser using localStorage. They never leave your device. This means if you clear your browser data or switch devices, your stats will reset. We have no way to recover them.</p></>
       },
       {
         q: "Why did my streak reset?",
-        a: <><p>Streaks reset if you miss a day, give up, or run out of guesses. The streak counts consecutive days solved — there's no grace period for skipping a day. Archive mode doesn't count toward your daily streak.</p></>
+        a: <><p>Streaks reset if you miss a day, give up, or run out of guesses. The streak counts consecutive days solved. There's no grace period for skipping a day. Archive mode doesn't count toward your daily streak.</p></>
       },
       {
         q: "What's on the Stats page?",
@@ -290,11 +290,11 @@ const SECTIONS = [
     items: [
       {
         q: "Does Survivordle collect my personal data?",
-        a: <><p>No personal information is collected. When you complete a game, we anonymously log gameplay data — guesses used, win/loss, hint usage, and game mode — to help understand puzzle difficulty. This data cannot be traced back to any individual. See our <Link to="/privacy">Privacy Policy</Link> for full details.</p></>
+        a: <><p>No personal information is collected. When you complete a game, we anonymously log gameplay data (guesses used, win/loss, hint usage, and game mode) to help understand puzzle difficulty. This data cannot be traced back to any individual. See our <Link to="/privacy">Privacy Policy</Link> for full details.</p></>
       },
       {
         q: "Is Survivordle free?",
-        a: <><p>Yes, completely free. If you'd like to support the game, you can <a href="https://www.buymeacoffee.com/chahart" target="_blank" rel="noopener noreferrer">buy the creator a beer</a> — it's appreciated but never required.</p></>
+        a: <><p>Yes, completely free. If you'd like to support the game, you can <a href="https://www.buymeacoffee.com/chahart" target="_blank" rel="noopener noreferrer">buy the creator a beer</a>. It's appreciated but never required.</p></>
       },
       {
         q: "Is Survivordle affiliated with CBS or the Survivor TV show?",

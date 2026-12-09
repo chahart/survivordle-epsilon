@@ -120,7 +120,7 @@ export default function BBSandwichGame({
       ? `Big Brotherdle Sandwich 🥪 Archive #${puzzleNum}`
       : `Big Brotherdle Sandwich 🥪 #${puzzleNum}`;
     const squares = guesses.map(g => isCorrect(g) ? SANDWICH_SHARE_EMOJI.correct : SANDWICH_SHARE_EMOJI.wrong).join("");
-    const text = `${label} — ${won ? guesses.length : "X"}/${BB_SANDWICH_MAX_GUESSES}\n${squares}\nbigbrotherdle.com/bb/sandwich`;
+    const text = `${label}: ${won ? guesses.length : "X"}/${BB_SANDWICH_MAX_GUESSES}\n${squares}\nbigbrotherdle.com/bb/sandwich`;
     navigator.clipboard?.writeText(text).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -222,7 +222,7 @@ export default function BBSandwichGame({
       {!gameOver && (
         <div className="guess-counter">
           {guesses.length === 0
-            ? `${BB_SANDWICH_MAX_GUESSES} guesses — a hint after each miss`
+            ? `${BB_SANDWICH_MAX_GUESSES} guesses, a hint after each miss`
             : `${remaining} guess${remaining !== 1 ? "es" : ""} remaining`}
         </div>
       )}
@@ -240,8 +240,8 @@ export default function BBSandwichGame({
       {gameOver && !isNewLook() && (
         <div className={`status-banner ${won ? "win" : "lose"}`}>
           {won
-            ? <>🥪 {bannerLabel} — got it in {guesses.length}!</>
-            : <>{bannerLabel} — you've been evicted.</>
+            ? <>🥪 {bannerLabel}: got it in {guesses.length}!</>
+            : <>{bannerLabel}: you've been evicted.</>
           }
           <span className="status-name">{answer.name}</span>
           <span className="status-sub">{answer.seasonNameFull} · {answer.result}</span>

@@ -215,8 +215,8 @@ export default function BBHowToPlay() {
           <div className="htp-section-title">The Basics</div>
           <p className="htp-body">
             Each day, a Big Brother houseguest is selected as the answer. You have <strong>8 guesses</strong> to identify them.
-            Because players have appeared in multiple seasons, you are guessing a <strong>specific houseguest + season appearance</strong> — not just the person.
-            For example, "Janelle Pierzina — Big Brother 6" and "Janelle Pierzina — Big Brother 7" are treated as separate answers.
+            Because players have appeared in multiple seasons, you are guessing a <strong>specific houseguest + season appearance</strong>, not just the person.
+            For example, "Janelle Pierzina, Big Brother 6" and "Janelle Pierzina, Big Brother 7" are treated as separate answers.
           </p>
           <p className="htp-body">
             Type a name into the search bar and select a houseguest. After each guess, every column will reveal how close you are.
@@ -244,8 +244,8 @@ export default function BBHowToPlay() {
         <div className="htp-section">
           <div className="htp-section-title">Arrows on Orange Cells</div>
           <div className="htp-arrow-block">
-            <strong>↑ The answer did worse</strong> than your guess — e.g. you guessed 4th place, the answer placed lower (higher number).<br />
-            <strong>↓ The answer did better</strong> than your guess — e.g. you guessed 9th place, the answer placed higher (lower number).
+            <strong>↑ The answer did worse</strong> than your guess, e.g. you guessed 4th place, the answer placed lower (higher number).<br />
+            <strong>↓ The answer did better</strong> than your guess, e.g. you guessed 9th place, the answer placed higher (lower number).
           </div>
           <p className="htp-body" style={{ marginTop: "12px" }}>
             Arrows appear on <strong>Season</strong>, <strong>Placement</strong>, <strong>Comp Wins</strong>, and <strong>Age</strong> when the cell is orange.
@@ -290,7 +290,7 @@ export default function BBHowToPlay() {
           <div className="htp-hint-block">
             <div className="htp-hint-item">
               <strong>Reveal Outcome</strong>
-              Shows whether the answer was a pre-jury eviction, juror, finalist, or winner — along with the week and day they were evicted.
+              Shows whether the answer was a pre-jury eviction, juror, finalist, or winner, along with the week and day they were evicted.
             </div>
             <div className="htp-hint-item">
               <strong>Reveal Evicted Neighbors</strong>
@@ -298,7 +298,7 @@ export default function BBHowToPlay() {
             </div>
           </div>
           <div className="htp-tip">
-            Hints are tracked in your stats — use them strategically. A win with no hints is bragging rights.
+            Hints are tracked in your stats, so use them strategically. A win with no hints is bragging rights.
           </div>
         </div>
 
@@ -306,7 +306,7 @@ export default function BBHowToPlay() {
         <div className="htp-section">
           <div className="htp-section-title">Giving Up</div>
           <p className="htp-body">
-            After your first guess, a <strong>Give Up</strong> button appears in the hint bar. Pressing it reveals the answer and counts as a loss — but it's better than being stuck all day.
+            After your first guess, a <strong>Give Up</strong> button appears in the hint bar. Pressing it reveals the answer and counts as a loss, but it's better than being stuck all day.
           </p>
         </div>
 
@@ -333,7 +333,7 @@ export default function BBHowToPlay() {
         <div className="htp-section">
           <div className="htp-section-title">Recall Mode</div>
           <p className="htp-body">
-            Recall is the reverse of Big Brotherdle — you're shown a houseguest's name and must recall their stats from memory.
+            Recall is the reverse of Big Brotherdle: you're shown a houseguest's name and must recall their stats from memory.
             Guess their Season, Placement, Age, and Comp Wins to earn a score out of 100 and a letter grade.
             Play at <a href="/bb/recall" style={{ color: "#5aaedd", textDecoration: "none" }}>/bb/recall</a>.
           </p>
@@ -358,7 +358,7 @@ export default function BBHowToPlay() {
           <div className="htp-tip">
             <strong>Grading scale:</strong> A+ = 100 &nbsp;·&nbsp; A = 93–99 &nbsp;·&nbsp; A- = 90–92 &nbsp;·&nbsp; B+ = 87–89 &nbsp;·&nbsp; B = 83–86 &nbsp;·&nbsp; B- = 80–82 &nbsp;·&nbsp; C+ = 77–79 &nbsp;·&nbsp; C = 73–76 &nbsp;·&nbsp; C- = 70–72 &nbsp;·&nbsp; D+ = 67–69 &nbsp;·&nbsp; D = 63–66 &nbsp;·&nbsp; D- = 60–62 &nbsp;·&nbsp; F = below 60
             <br /><br />
-            Recall has <strong>Daily</strong>, <strong>Archive</strong>, and <strong>Unlimited</strong> sub-modes — stats for each are tracked separately.
+            Recall has <strong>Daily</strong>, <strong>Archive</strong>, and <strong>Unlimited</strong> sub-modes. Stats for each are tracked separately.
           </div>
         </div>
 
@@ -366,7 +366,7 @@ export default function BBHowToPlay() {
         <div className="htp-section">
           <div className="htp-section-title">Sandwich Mode</div>
           <p className="htp-body">
-            Sandwich 🥪 shows you two houseguests from the same season — one placed just above the answer, one just below —
+            Sandwich 🥪 shows you two houseguests from the same season, one placed just above the answer, one just below,
             and you have <strong>4 guesses</strong> to name the houseguest sandwiched between them.
             Any season appearance of the right person counts.
             Play at <a href="/bb/sandwich" style={{ color: "#5aaedd", textDecoration: "none" }}>/bb/sandwich</a>.
@@ -386,11 +386,11 @@ export default function BBHowToPlay() {
             </div>
             <div className="htp-hint-item">
               <strong>Miss 4</strong>
-              Game over — the answer is revealed.
+              Game over, the answer is revealed.
             </div>
           </div>
           <div className="htp-tip">
-            Sandwich has <strong>Daily</strong>, <strong>Archive</strong>, and <strong>Unlimited</strong> sub-modes — stats are tracked separately from the other games.
+            Sandwich has <strong>Daily</strong>, <strong>Archive</strong>, and <strong>Unlimited</strong> sub-modes. Stats are tracked separately from the other games.
           </div>
         </div>
 

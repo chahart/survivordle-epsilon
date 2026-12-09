@@ -292,7 +292,7 @@ function BBArchive({ contestants, colorblind }) {
 
       {pastPuzzles.length === 0 ? (
         <p style={{ textAlign: "center", color: "var(--text3)", fontSize: "14px" }}>
-          No past puzzles yet — check back tomorrow!
+          No past puzzles yet. Check back tomorrow!
         </p>
       ) : (
         <div className="archive-list">
@@ -402,7 +402,7 @@ function BBInfoPopover() {
             </div>
             <div className="recall-info-score-row">
               <span className="recall-info-field">Comp Wins</span>
-              <span className="recall-info-pts">Total HOH + Veto wins — 🟧 if within 2</span>
+              <span className="recall-info-pts">Total HOH + Veto wins, 🟧 if within 2</span>
             </div>
             <div className="recall-info-score-row">
               <span className="recall-info-field">Age</span>

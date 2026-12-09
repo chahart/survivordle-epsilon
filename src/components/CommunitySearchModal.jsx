@@ -181,7 +181,7 @@ export default function CommunitySearchModal({ featured, onPlay, onClose }) {
             </>
           )
         ) : error ? (
-          <p className="cx-search-msg">Couldn't search right now — check your connection and try again.</p>
+          <p className="cx-search-msg">Couldn't search right now. Check your connection and try again.</p>
         ) : loading && results.length === 0 ? (
           <p className="cx-search-msg">Searching…</p>
         ) : results.length === 0 ? (
