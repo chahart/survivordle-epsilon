@@ -417,11 +417,11 @@ export function bradleyTerry(pairs, iters = 200) {
 }
 
 // Leaderboard rows, best first. An item shows only once enough people ranked it
-// (5, and at least 20% of the most-ranked item), so one early vote can't top it.
+// (5, and at least 5% of the most-ranked item), so one early vote can't top it.
 // boardRows: [{ season, votes }] where votes = rankings that include the item.
 export function consensusRows(pairs, boardRows) {
   const score = bradleyTerry(pairs);
-  const min = Math.max(MIN_VOTES, 0.2 * Math.max(0, ...boardRows.map(r => r.votes)));
+  const min = Math.max(MIN_VOTES, 0.05 * Math.max(0, ...boardRows.map(r => r.votes)));
   return boardRows
     .filter(r => r.votes >= min && score.has(r.season))
     .map(r => ({ season: r.season, votes: r.votes, score: score.get(r.season) }))
