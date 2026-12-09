@@ -381,7 +381,7 @@ export function templateItems(template, contestants, seasons) {
 
 // ---- Consensus ----
 
-const MIN_VOTES = 5;
+export const MIN_VOTES = 5;
 
 // Bradley-Terry strengths from head-to-head counts [{ hi, lo, n }] ("hi" was put
 // above "lo" n times). Unlike averaging positions, this accounts for who each

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { fetchRankLeaderboard } from "../shared/rankApi";
 import { TRIBE_HEX, subOf } from "../shared/rank";
-import { rp } from "../shared/rankShow";
+import { rp, shareUrl } from "../shared/rankShow";
 import { Bar } from "./RankParts";
 
 // /rank/consensus: the crowd's top 5 for each list. "Show all" expands a list, and
@@ -9,9 +9,9 @@ import { Bar } from "./RankParts";
 // Rough draft: styles are local, the rest reuses Rank's list look (rk-list / rk-item).
 
 const SECTIONS = [
-  { kind: "seasons", title: "Seasons" },
-  { kind: "winners", title: "Winners" },
-  { kind: "returnees", title: "Best to never win" },
+  { kind: "seasons", title: "Best Survivor Seasons" },
+  { kind: "winners", title: "Best Survivor Winners" },
+  { kind: "returnees", title: "Best Players Who Never Won" },
 ];
 
 const CSS = `
@@ -20,6 +20,7 @@ const CSS = `
   .rk-cx .rk-item.open .chev { transform: rotate(90deg); }
   .rk-cx .rk-det { flex-basis: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px 14px; padding: 8px 0 4px 38px; font-size: 13px; }
   .rk-cx .rk-det small { display: block; color: var(--text3); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+  .rk-cx .rk-cxsub { color: var(--text3); font-size: 12px; margin: -4px 0 8px; }
   .rk-cx .rk-det b { font-size: 15px; }
 `;
 
@@ -67,6 +68,7 @@ function Section({ kind, title, items, contestants }) {
   return (
     <>
       <div className="rk-h2">{title}</div>
+      <div className="rk-cxsub">Ranked by fans, {all ? "full list" : "top 5"} · {shareUrl("/consensus")}</div>
       {data === undefined && <ol className="rk-list">{Array.from({ length: 5 }, (_, i) => <li key={i} className="rk-item rk-skel" />)}</ol>}
       {data === null && <div className="rk-note">Leaderboard unavailable right now.</div>}
       {data && !rows.length && (

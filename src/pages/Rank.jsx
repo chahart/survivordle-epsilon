@@ -3,20 +3,20 @@ import { useLocation, useNavigate } from "react-router-dom";
 import {
   winnersOf, seasonItems, newSession, syncSession, replay, choose, undo,
   currentRanking, moveItem, seasonsOf, isDone, toSortSession, playersOf,
-  templateItems, returneesOf, bbLists, bbCast, estimatePicks, pickProgress, expandSession,
+  templateItems, returneesOf, bbLists, bbCast, estimatePicks, pickProgress, expandSession, MIN_VOTES,
 } from "../shared/rank";
 import { presetsFor, resolvePool, randomPool, MIN_POOL } from "../shared/rankPresets";
 import { track, subjectOf } from "../shared/track";
 import { BB_RANK_LAUNCHED, LAUNCHED } from "../shared/flags";
 import useSEO from "../shared/useSEO";
 import { getRankSEO } from "../shared/rankSEO";
-import { SHOWS, show, setShow, rp } from "../shared/rankShow";
+import { SHOWS, show, setShow, rp, shareUrl } from "../shared/rankShow";
 import TIER_TEMPLATES from "../shared/tierTemplates.json";
 import {
   loadRankSession, saveRankSession, clearRankSession,
   getRankAnonId, getSubmittedSig, setSubmittedSig, loadPool, savePool,
 } from "../shared/rankStorage";
-import { submitRankRemote } from "../shared/rankApi";
+import { submitRankRemote, fetchCastBoards } from "../shared/rankApi";
 import { RANK_CSS, Matchup, RankList, Leaderboard, ShareButtons, TribeCompare, KeepPlaying, ConfirmButton } from "../components/RankParts";
 import { useShareImage } from "../shared/useShareImage";
 import RankBlind from "../components/RankBlind";
@@ -266,12 +266,14 @@ function SeasonLabel({ season, name }) {
 }
 
 // Newest season first; to(n) is where a season's chip goes.
-function SeasonChips({ seasons, to, navigate }) {
+// marks (optional): Map(season -> rankings) labels each chip as having a fan ranking or not.
+function SeasonChips({ seasons, to, navigate, marks }) {
   return (
     <div className="rk-chips">
       {[...seasons].reverse().map(x => (
-        <button key={x.season} className="rk-chip" onClick={() => navigate(to(x.season))}>
+        <button key={x.season} className={`rk-chip${marks && !(marks.get(x.season) >= MIN_VOTES) ? " none" : ""}`} onClick={() => navigate(to(x.season))}>
           <SeasonLabel season={x.season} name={x.seasonName} />
+          {marks && <small className="mk">{marks.get(x.season) >= MIN_VOTES ? "✓ Fan ranking" : "No ranking yet"}</small>}
         </button>
       ))}
     </div>
@@ -322,6 +324,13 @@ function CastBoards({ sub, lists, contestants, navigate }) {
   const sn = /^s(\d+)$/.exec(sub || "")?.[1];
   const items = useMemo(() => (sn ? (bb ? bbCast : playersOf)(contestants, +sn) : []), [bb, sn, contestants]);
   const bySeason = useMemo(() => new Map(items.map(w => [w.season, w])), [items]);
+  const [marks, setMarks] = useState(null); // which casts have a board (chooser only)
+  useEffect(() => {
+    if (sn) return;
+    let live = true;
+    fetchCastBoards().then(m => { if (live) setMarks(m); });
+    return () => { live = false; };
+  }, [sn]);
   useEffect(() => {
     if (sn) track("rank_board_view", { ...subjectOf(`s${sn}`), show: show().id });
   }, [sn]);
@@ -333,11 +342,12 @@ function CastBoards({ sub, lists, contestants, navigate }) {
       {!sn ? (
         <>
           <div className="rk-note">Pick a season to see how the {show().crowd} ranks its cast.</div>
-          <SeasonChips seasons={lists.seasons} to={n => rp(`/consensus/s${n}`)} navigate={navigate} />
+          <SeasonChips seasons={lists.seasons} to={n => rp(`/consensus/s${n}`)} navigate={navigate} marks={marks} />
         </>
       ) : (
         <>
-          <div className="rk-h2">{items[0]?.label}</div>
+          <div className="rk-h2">Best Players of {items[0]?.label}</div>
+          <div style={{ color: "var(--text3)", fontSize: 12, margin: "-4px 0 8px" }}>Ranked by fans · {shareUrl(`/consensus/s${sn}`)}</div>
           <Leaderboard key={sn} kind={`s${sn}`} bySeason={bySeason} />
           <div className="rk-row">
             <button className="rk-btn primary" onClick={() => navigate(rp(`/s${sn}`))}>Rank your own</button>

@@ -57,6 +57,17 @@ export async function fetchRankLeaderboard(kind) {
   return raw && { total: raw.total, rows: consensusRows(raw.pairs, raw.board) };
 }
 
+// Which season casts have a consensus board: Map(season number -> rankings), or null if unavailable
+// (rank_cast_kinds.sql not run yet, or Big Brother). A season counts once it has MIN_VOTES rankings.
+export async function fetchCastBoards() {
+  try {
+    const rows = await rpc("get_rank_cast_kinds", {});
+    return Array.isArray(rows) ? new Map(rows.map(r => [+r.kind.slice(1), Number(r.total_subs)])) : null;
+  } catch {
+    return null;
+  }
+}
+
 // Tier lists (logged only). tiers: [{ name, items: [item ids] }] best first.
 export async function submitRankTiers(anonId, kind, tiers, placed) {
   try {

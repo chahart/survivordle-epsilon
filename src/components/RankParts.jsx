@@ -112,6 +112,9 @@ export const RANK_CSS = `
   .rk-tilegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 8px; }
   .rk-tilegrid .rk-tile { flex: none; }
   .rk-chip small { color: var(--rk-accent); font-weight: 700; }
+  .rk-chip.none small { color: var(--text3); font-weight: 400; }
+  .rk-chip.none { opacity: .7; }
+  .rk-chip small.mk { display: block; font-size: 11px; margin-top: 2px; }
   .rk-tribe { padding: 16px; border-radius: 12px; border: 1px solid var(--rk-accent); background: var(--bg2); text-align: center; }
   .rk-tribe .pct { font-family: 'Bebas Neue', sans-serif; font-size: 56px; line-height: 1; color: var(--rk-accent); }
   .rk-tribe .rk-note { margin: 4px 0 10px; }
