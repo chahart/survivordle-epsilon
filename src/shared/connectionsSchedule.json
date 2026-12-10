@@ -138,6 +138,12 @@
 "groups": [{ "difficulty": 1, "category": "COUPLES WHO MET ON SURVIVOR", "items": ["AMBER MARIANO", "BOSTON ROB", "KEITH TOLLEFSON", "WHITNEY DUNCAN"] },
 { "difficulty": 2, "category": "RETURNED FROM REDEMPTION ISLAND", "items": ["ANDREA BOELKHE", "LAURA MORETT", "OZZY LUSTH", "TINA WESSON"] },
 { "difficulty": 3, "category": "HELD A SUPER IDOL", "items": ["CHRISSY HOFBECK", "TERRY DEITZ", "TONY VLACHOS", "YUL KWON"] },
-{ "difficulty": 4, "category": "LAST NAME IS AN ANIMAL", "items": ["EDDIE FOX", "RUSSELL SWAN", "SUE HAWK", "TASHA FOX"] }]}
+{ "difficulty": 4, "category": "LAST NAME IS AN ANIMAL", "items": ["EDDIE FOX", "RUSSELL SWAN", "SUE HAWK", "TASHA FOX"] }]},
+
+{"date": "2026-12-09","title": "Rank Mode Out Now!",
+"groups": [{ "difficulty": 1, "category": "MADE FINAL TRIBAL COUNCIL TWICE", "items": ["AUBRY BRACCO", "MICHELE FITZGERALD", "PARVATI SHALLOW", "TONY VLACHOS"] },
+{ "difficulty": 2, "category": "SUCCESSFUL SHOT IN THE DARK", "items": ["CHRISTIAN CHAVEZ", "JAIME LYNN RUIZ", "KALEB GEBREWOLD", "MARY ZHENG"] },
+{ "difficulty": 3, "category": "MERGATORY VICTIMS", "items": ["ELIE SCOTT", "J. MAYA", "ROME COONEY", "SYDNEY SEGAL"] },
+{ "difficulty": 4, "category": "MADE MERGE BUT NOT JURY", "items": ["ANDREW SAVAGE", "CORINNE KAPLAN", "GRETCHEN CORDY", "RODGER BINGHAM"] }]}
   ]
 }
