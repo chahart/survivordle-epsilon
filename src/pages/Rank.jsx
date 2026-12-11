@@ -164,7 +164,7 @@ function RankPage({ contestants }) {
           : kind === "boards" || (kind === "consensus" && lists.seasons.length)
             ? <ConsensusRoute old={kind === "boards"} step={step} lists={lists} contestants={contestants} navigate={navigate} />
           : kind === "players"
-            ? <PlayerSeasons navigate={navigate} seasons={lists.seasons} />
+            ? <PlayerSeasons navigate={navigate} seasons={lists.seasons} hot={airingOf(lists)?.season} />
             : kind === "tiers" && lists.seasons.length
               ? <TierGallery lists={lists} contestants={contestants} templates={templates} navigate={navigate} />
             : kind === "t" && lists.seasons.length
@@ -172,6 +172,11 @@ function RankPage({ contestants }) {
               : kind === "today" && lists.seasons.length
                 ? <RankToday lists={lists} navigate={navigate} />
                 : <RankHome navigate={navigate} lists={lists} />}
+        <p className="rk-note" style={{ marginTop: 24 }}>
+          Want a ranking or tier list we don't have yet? Email{" "}
+          <a className="modal-link" href="mailto:survivordlegame@gmail.com">survivordlegame@gmail.com</a> with the
+          list you'd like added and, if you can, the players or seasons it should include.
+        </p>
       </div>
     </>
   );
@@ -210,6 +215,7 @@ function RankHome({ navigate, lists }) {
   }, [lists]);
   const [peek, setPeek] = useState("seasons");
   const KINDS = kinds();
+  const airing = airingOf(lists);
   const subjects = [
     { kind: "seasons", title: "Seasons", status: subjectStatus("seasons", lists.seasons.length, KINDS.seasons.unit) },
     { kind: "winners", title: "Winners", status: subjectStatus("winners", lists.winners.length, KINDS.winners.unit) },
@@ -234,6 +240,12 @@ function RankHome({ navigate, lists }) {
 
       <div className="rk-h2">What do you want to rank?</div>
       <div className="rk-subjects">
+        {airing && (
+          <button className="rk-subject new" onClick={() => navigate(rp(`/s${airing.season}`))}>
+            <span className="t">{airing.name}</span>
+            <span className="d go">New season: rank the cast</span>
+          </button>
+        )}
         {subjects.map(s => (
           <button key={s.kind} className="rk-subject" onClick={() => navigate(rp(`/${s.kind}`))}>
             <span className="t">{s.title}</span>
@@ -265,14 +277,20 @@ function SeasonLabel({ season, name }) {
   return /^\d+$/.test(name || "") ? <b>Season {season}</b> : <><b>{season}</b> {name}</>;
 }
 
+// The newest season while it has no winner yet (just cast or still airing); null otherwise.
+const airingOf = lists => {
+  const last = lists.seasons.at(-1);
+  return last && !lists.winners.some(w => w.season === last.season) ? last : null;
+};
+
 // Newest season first; to(n) is where a season's chip goes.
 // marks (optional): Map(season -> rankings) labels each chip as having a fan ranking or not.
-function SeasonChips({ seasons, to, navigate, marks }) {
+function SeasonChips({ seasons, to, navigate, marks, hot }) {
   return (
     <div className="rk-chips">
       {[...seasons].reverse().map(x => (
-        <button key={x.season} className={`rk-chip${marks && !(marks.get(x.season) >= MIN_VOTES) ? " none" : ""}`} onClick={() => navigate(to(x.season))}>
-          <SeasonLabel season={x.season} name={x.seasonName} />
+        <button key={x.season} className={`rk-chip${x.season === hot ? " new" : ""}${marks && !(marks.get(x.season) >= MIN_VOTES) ? " none" : ""}`} onClick={() => navigate(to(x.season))}>
+          <SeasonLabel season={x.season} name={x.seasonName} />{x.season === hot && <small> NEW</small>}
           {marks && <small className="mk">{marks.get(x.season) >= MIN_VOTES ? "✓ Fan ranking" : "No ranking yet"}</small>}
         </button>
       ))}
@@ -280,13 +298,13 @@ function SeasonChips({ seasons, to, navigate, marks }) {
   );
 }
 
-function PlayerSeasons({ navigate, seasons }) {
+function PlayerSeasons({ navigate, seasons, hot }) {
   return (
     <>
       <button className="rk-backbtn" onClick={() => navigate(rp())}>Rank</button>
       <h1>{playersWord("Players")}</h1>
       <div className="rk-sub">Pick a season to rank its cast.</div>
-      <SeasonChips seasons={seasons} to={n => rp(`/s${n}`)} navigate={navigate} />
+      <SeasonChips seasons={seasons} to={n => rp(`/s${n}`)} navigate={navigate} hot={hot} />
     </>
   );
 }
@@ -336,13 +354,13 @@ function CastBoards({ sub, lists, contestants, navigate }) {
   }, [sn]);
   return (
     <>
-      <button className="rk-backbtn" onClick={() => navigate(rp("/consensus"))}>Consensus</button>
+      <button className="rk-backbtn" onClick={() => navigate(rp(sn ? "/consensus/casts" : "/consensus"))}>{sn ? "All cast boards" : "Consensus"}</button>
       <h1>Cast boards</h1>
       <div className="rk-sub">Built from every ranking and daily vote. Updates every few minutes.</div>
       {!sn ? (
         <>
           <div className="rk-note">Pick a season to see how the {show().crowd} ranks its cast.</div>
-          <SeasonChips seasons={lists.seasons} to={n => rp(`/consensus/s${n}`)} navigate={navigate} marks={marks} />
+          <SeasonChips seasons={lists.seasons} to={n => rp(`/consensus/s${n}`)} navigate={navigate} marks={marks} hot={airingOf(lists)?.season} />
         </>
       ) : (
         <>

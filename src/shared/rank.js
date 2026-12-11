@@ -241,11 +241,11 @@ export function playersOf(contestants, season) {
   // Numbered seasons (41+) read "Survivor 42"; named ones "Survivor: One World".
   const label = /^\d+$/.test(all[0]?.seasonName) ? `Survivor ${season}` : `Survivor: ${all[0]?.seasonName}`;
   return all
-    .sort((a, b) => a.placement - b.placement || a.name.localeCompare(b.name))
+    .sort((a, b) => (a.placement ?? 99) - (b.placement ?? 99) || a.name.localeCompare(b.name))
     // The card names the starting tribe (it explains the stripe); the season would be the same on every card.
     .map(c => ({
       id: c.id, season: +c.castaway_id.slice(2), name: c.name, seasonName: c.seasonName,
-      label, tribes: [c.tribe_color], sub: `Finished ${ord(c.placement)}`, card: c.startingTribe ? `${c.startingTribe} tribe` : label, finish: c.juryTier,
+      label, tribes: [c.tribe_color], sub: c.placement ? `Finished ${ord(c.placement)}` : "Still playing", card: c.startingTribe ? `${c.startingTribe} tribe` : label, finish: c.juryTier,
     }));
 }
 
@@ -317,10 +317,10 @@ export function bbCast(contestants, season) {
   const ord = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10 < 4 ? n % 10 : 0]}`;
   return (contestants || [])
     .filter(c => c.season === season)
-    .sort((a, b) => a.placement - b.placement || a.name.localeCompare(b.name))
+    .sort((a, b) => (a.placement ?? 99) - (b.placement ?? 99) || a.name.localeCompare(b.name))
     .map(c => ({
       id: c.id, season: +c.houseguest_id.slice(2), name: c.name, seasonName: label,
-      label, tribes: [FINISH_HEX[c.juryTier] || "#888"], sub: `Finished ${ord(c.placement)}`, card: label, finish: c.juryTier,
+      label, tribes: [FINISH_HEX[c.juryTier] || "#888"], sub: c.placement ? `Finished ${ord(c.placement)}` : "Still playing", card: label, finish: c.juryTier,
     }));
 }
 

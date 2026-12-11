@@ -177,7 +177,7 @@ export default function RankToday({ lists, navigate, inline = false }) {
       <>
         {head}
         <Streak votes={votes} num={m.num} streak={streak} />
-        <Matchup cur={m.a} other={m.b} flip={false} question={QUESTION[m.kind]} onChoose={vote} unsure={false} />
+        <Matchup cur={m.a} other={m.b} flip={false} question={QUESTION[m.kind]} onChoose={vote} unsure={false} keys={false} />
       </>
     );
   }

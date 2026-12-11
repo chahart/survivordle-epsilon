@@ -329,6 +329,8 @@ export const RANK_CSS = `
     cursor: pointer; font-family: inherit; touch-action: manipulation; transition: transform .12s var(--rk-out), border-color .12s; }
   .rk-subject:active { transform: scale(.97); }
   @media (hover: hover) { .rk-subject:hover { border-color: var(--rk-accent); } }
+  .rk-subject.new { grid-column: 1 / -1; min-height: 0; border-color: var(--rk-accent); box-shadow: inset 0 0 0 1px var(--rk-accent); }
+  .rk-chip.new { border-color: var(--rk-accent); }
   .rk-subject .t { font-size: 15px; font-weight: 700; }
   .rk-subject .d { font-size: 12px; color: var(--text3); }
   .rk-subject .d.go { color: var(--rk-accent); font-weight: 600; }
@@ -476,7 +478,7 @@ export function CardBody({ w }) {
 }
 
 // Remount it per pair (key) so the pick state resets and the new pair animates in.
-export function Matchup({ cur, other, flip, question, onChoose, unsure = true }) {
+export function Matchup({ cur, other, flip, question, onChoose, unsure = true, keys = true }) {
   const [picked, setPicked] = useState(null);
   // The pick pops and the other card steps back for a beat before the next pair arrives.
   const pick = code => {
@@ -488,6 +490,7 @@ export function Matchup({ cur, other, flip, question, onChoose, unsure = true })
   useEffect(() => { pickRef.current = pick; });
   // Left / right arrow keys pick the card on that side.
   useEffect(() => {
+    if (!keys) return; // the daily vote is one-shot: a stray arrow key must not cast it
     const onKey = e => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       e.preventDefault();
@@ -495,7 +498,7 @@ export function Matchup({ cur, other, flip, question, onChoose, unsure = true })
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [flip]);
+  }, [flip, keys]);
   const side = (w, code) => (
     <button className={`rk-pick${picked ? (picked === code ? " won" : " lost") : ""}`} onClick={() => pick(code)}>
       <CardBody w={w} />
