@@ -73,6 +73,9 @@ const today = etToday();
 const first = matchups.length ? addDays(matchups.at(-1).date, 1) : RANK_DAILY_START;
 const last = addDays(today > RANK_DAILY_START ? today : RANK_DAILY_START, DAYS - 1);
 
+// A finished season that has not been scheduled yet goes first, so new data shows up right away.
+const topSeason = lists.seasons.at(-1);
+const featured = topSeason.winner ? topSeason.season : null;
 let added = 0;
 for (let day = first; day <= last; day = addDays(day, 1)) {
   const num = dailyNumber(day);
@@ -81,7 +84,9 @@ for (let day = first; day <= last; day = addDays(day, 1)) {
   const rand = mulberry32(Math.imul(num, 0x9e3779b1));
   const recent = new Set(recentOf(kind));
   const fresh = pool.filter(w => !recent.has(w.id));
-  const order = shuffled(fresh.length >= 2 ? fresh : pool, rand);
+  let order = shuffled(fresh.length >= 2 ? fresh : pool, rand);
+  const feat = featured && order.find(w => w.season === featured);
+  if (feat && !matchups.some(m => m.kind === kind && [m.a, m.b].includes(feat.id))) order = [feat, ...order.filter(w => w !== feat)];
   let pick = null;
   for (let i = 0; i < order.length && !pick; i++) {
     for (let j = i + 1; j < order.length; j++) {

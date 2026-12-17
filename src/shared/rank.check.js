@@ -45,8 +45,9 @@ for (let i = 0; i < 60; i++) {
   const m = dailyMatchup(new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10), lists);
   assert.notEqual(m.a.id, m.b.id);
   if (prev) assert.notEqual(`${m.kind}${m.a.id}${m.b.id}`, prev);
-  // Never the newest season (50): not as a season/winner, not a returnee who played in it.
-  for (const w of [m.a, m.b]) assert.ok(m.kind === "returnees" ? !w.seasons.includes(50) : w.season !== 50);
+  // A newest season with no winner yet (still airing) never appears: not as a season/winner, not a returnee in it.
+  const top = lists.seasons.at(-1);
+  if (!top.winner) for (const w of [m.a, m.b]) assert.ok(m.kind === "returnees" ? !w.seasons.includes(top.season) : w.season !== top.season);
   prev = `${m.kind}${m.a.id}${m.b.id}`;
 }
 

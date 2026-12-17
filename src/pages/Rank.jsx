@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import {
   winnersOf, seasonItems, newSession, syncSession, replay, choose, undo,
   currentRanking, moveItem, seasonsOf, isDone, toSortSession, playersOf,
-  templateItems, returneesOf, bbLists, bbCast, estimatePicks, pickProgress, expandSession, MIN_VOTES,
+  templateItems, returneesOf, bbLists, bbCast, estimatePicks, pickProgress, expandSession, MIN_VOTES, etToday,
 } from "../shared/rank";
 import { presetsFor, resolvePool, randomPool, MIN_POOL } from "../shared/rankPresets";
 import { track, subjectOf } from "../shared/track";
@@ -277,10 +277,12 @@ function SeasonLabel({ season, name }) {
   return /^\d+$/.test(name || "") ? <b>Season {season}</b> : <><b>{season}</b> {name}</>;
 }
 
-// The newest season while it has no winner yet (just cast or still airing); null otherwise.
+// The newest season while it has no winner yet (just cast or still airing), and for Survivor 51 until
+// the end of 2026 (matches the site-wide popup); null otherwise.
 const airingOf = lists => {
   const last = lists.seasons.at(-1);
-  return last && !lists.winners.some(w => w.season === last.season) ? last : null;
+  const promo = show().id === "sv" && last?.season === 51 && etToday() <= "2026-12-31";
+  return last && (promo || !lists.winners.some(w => w.season === last.season)) ? last : null;
 };
 
 // Newest season first; to(n) is where a season's chip goes.

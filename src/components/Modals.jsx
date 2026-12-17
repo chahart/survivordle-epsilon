@@ -266,3 +266,26 @@ export function StatsModal({ onClose, onShare, copied, gameOver }) {
     </div>
   );
 }
+
+export function Season51Modal({ onClose, onRankCast }) {
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={e => e.stopPropagation()}>
+        <button className="modal-close" onClick={onClose}>✕</button>
+        <h2 className="modal-title">What's New</h2>
+
+        <div className="modal-section-title">Survivor 51 is on the site 🔥</div>
+        <p className="modal-body">
+          All 21 castaways, results and the Season 51 Winner are now in the game data. Look for them across Rank, the Archive and the guess lists.
+        </p>
+        <p className="modal-body">
+          In Rank, you can tier list the Survivor 51 cast, and the winners ranking now includes the Season 51 Winner.
+        </p>
+
+        <button className="play-recall-btn" onClick={onRankCast}>
+          Rank the Survivor 51 cast →
+        </button>
+      </div>
+    </div>
+  );
+}

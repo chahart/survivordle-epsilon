@@ -34,3 +34,5 @@ first_guess_ranked.json
 # Survivordle Wrapped: rendered images and aggregate data stay local
 survivordle_wrapped/
 wrapped/
+visuals_created/
+short_form/

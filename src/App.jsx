@@ -27,7 +27,7 @@ import BBRecall from "./pages/BBRecall";
 import BBSandwich from "./pages/BBSandwich";
 import BBHowToPlay from "./pages/BBHowToPlay";
 import BBFAQ from "./pages/BBFAQ";
-import { AnnouncementModal, BBAnnouncementModal, RankAnnouncementModal, BBSeason28AnnouncementModal, CommunityAnnouncementModal } from "./components/Modals";
+import { AnnouncementModal, BBAnnouncementModal, RankAnnouncementModal, Season51Modal, BBSeason28AnnouncementModal, CommunityAnnouncementModal } from "./components/Modals";
 
 const BANNER_KEY = "survivordle_announcement_sandwich_jun23";
 const BANNER_START  = new Date("2026-06-23T14:00:00Z");
@@ -49,6 +49,10 @@ const COMMUNITY_BANNER_KEY = "survivordle_announcement_community_oct";
 const COMMUNITY_BANNER_START  = new Date("2026-10-01T04:00:00Z"); // Oct 1, 12am ET
 const COMMUNITY_BANNER_EXPIRY = new Date("2026-11-01T04:00:00Z"); // end of Oct 31 ET
 
+// Survivor 51 data announcement: once per device, Survivor pages (Rank included), through Dec 31 ET.
+const S51_BANNER_KEY = "survivordle_announcement_s51_data";
+const S51_BANNER_EXPIRY = new Date("2027-01-01T05:00:00Z");
+
 const PUB_ID =import.meta.env.VITE_PLAYWIRE_PUB_ID;
 const WEBSITE_ID = import.meta.env.VITE_PLAYWIRE_WEBSITE_ID;
 
@@ -60,6 +64,7 @@ export default function App() {
   const [showAnnouncement, setShowAnnouncement] = useState(false);
   const [showBBAnnouncement, setShowBBAnnouncement] = useState(false);
   const [showRankAnnouncement, setShowRankAnnouncement] = useState(false);
+  const [showS51Announcement, setShowS51Announcement] = useState(false);
   const [showBBS28Announcement, setShowBBS28Announcement] = useState(false);
   const [showCommunityAnnouncement, setShowCommunityAnnouncement] = useState(false);
   const newLook = isNewLook();
@@ -124,6 +129,14 @@ export default function App() {
   }, [loading]);
 
   useEffect(() => {
+    if (loading || isBB) return;
+    if (!localStorage.getItem(S51_BANNER_KEY) && new Date() < S51_BANNER_EXPIRY) {
+      const timer = setTimeout(() => setShowS51Announcement(true), 500);
+      return () => clearTimeout(timer);
+    }
+  }, [loading, isBB]);
+
+  useEffect(() => {
     if (loading || !isBB) return;
     const now = new Date();
     if (!localStorage.getItem(BB_S28_BANNER_KEY) && now >= BB_S28_BANNER_START) {
@@ -174,6 +187,16 @@ export default function App() {
   function goToBB() {
     dismissBBAnnouncement();
     navigate("/bb");
+  }
+
+  function dismissS51Announcement() {
+    localStorage.setItem(S51_BANNER_KEY, "1");
+    setShowS51Announcement(false);
+  }
+
+  function goToS51Cast() {
+    dismissS51Announcement();
+    navigate("/rank/s51");
   }
 
   function dismissRankAnnouncement() {
@@ -287,7 +310,12 @@ export default function App() {
 
         <Footer isBB={isBB} />
 
-        {isRank ? null : showAnnouncement ? (
+        {showS51Announcement && !isBB ? (
+          <Season51Modal
+            onClose={dismissS51Announcement}
+            onRankCast={goToS51Cast}
+          />
+        ) : isRank ? null : showAnnouncement ? (
           <AnnouncementModal
             onClose={dismissAnnouncement}
             onPlaySandwich={goToSandwich}

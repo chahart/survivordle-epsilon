@@ -481,11 +481,13 @@ export function streakOf(votes, num) {
 export const DAILY_KINDS = ["returnees", "seasons", "winners"];
 export const dailyKind = num => DAILY_KINDS[((num % 3) + 3) % 3];
 
-// Items that can appear in a daily matchup. The newest season in the data never
-// does (it may still be airing): not the season, not its winner, and no returnee
-// who played in it.
+// Items that can appear in a daily matchup. A newest season with no winner yet
+// never does (it may still be airing): not the season, not its winner, and no
+// returnee who played in it.
 export function dailyPool(kind, lists) {
-  const latest = Math.max(...lists.seasons.map(s => s.season));
+  // Only a season with no winner yet is still airing; a finished one is fair game.
+  const top = lists.seasons.at(-1);
+  const latest = top.winner ? -1 : top.season;
   return (lists[kind] || []).filter(w => (kind === "returnees" ? !w.seasons.includes(latest) : w.season !== latest));
 }
 
