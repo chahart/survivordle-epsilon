@@ -36,7 +36,7 @@ export function presetsFor(kind, items, showId = "sv") {
   const short = showId === "bb" ? "BB" : "";
 
   if (kind === "seasons" || kind === "winners") {
-    const ranges = rangePresets(items, showId, w => w.season, (a, b) => (a >= 41 ? `New era · ${a}–${b}` : `${short}${a}–${b}`));
+    const ranges = rangePresets(items, showId, w => w.season, (a, b) => (a >= 41 ? `${b >= 51 ? "New & Open era" : "New era"} · ${a}–${b}` : `${short}${a}–${b}`));
     return withRandom(keep([...ranges, all]), items);
   }
 

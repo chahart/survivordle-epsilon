@@ -72,6 +72,7 @@ export default function GameBoard({
   const [firstGuess,    setFirstGuess]    = useState(null);
   const [secondGuess,  setSecondGuess]   = useState(null);
   const inputRef = useRef(null);
+  const ending = useRef(false); // true from the last guess until the 2s banner delay ends: no more guesses
   const initialCount = initialGuesses?.length ?? 0;
 
   const suggestions = useMemo(() => {
@@ -118,7 +119,7 @@ export default function GameBoard({
   }
 
   function submitGuess(c) {
-    if (!c || gameOver) return;
+    if (!c || gameOver || ending.current) return;
     if (guesses.some(g => g.id === c.id)) { setError("Already guessed that appearance!"); return; }
     setError("");
     const result     = evaluateGuess(c, answer);
@@ -142,6 +143,7 @@ export default function GameBoard({
     }
     // Delay banner until all 6 cells finish flipping (625ms stagger + 350ms flip = 975ms)
     if (didWin || didFail) {
+      ending.current = true;
       setTimeout(() => {
         if (didWin) setWon(true);
         setGameOver(true);

@@ -361,7 +361,7 @@ export function seasonItems(contestants) {
     id: `S${e.season}`, season: e.season, name: /^\d+$/.test(e.name) ? `Survivor ${e.season}` : e.name, seasonName: e.seasonName, winner: e.winner,
     tribes: [e.winnerColor, ...[...e.colors.values()].filter(c => c !== e.winnerColor)].filter(Boolean),
     // Winner stays off boards and shares; only matchup cards show it.
-    sub: /^\d+$/.test(e.name) ? "New era" : `Season ${e.season}`,
+    sub: /^\d+$/.test(e.name) ? (e.season >= 51 ? "Open era" : "New era") : `Season ${e.season}`,
   }));
 }
 
