@@ -150,6 +150,12 @@
 "groups": [{ "difficulty": 1, "category": "PLAYERS IN THE SURVIVOR 51 FINALE", "items": ["DEVIN WAY", "JELLY LOBLACK", "MIKE PINSKY", "SHARONDA COX"] },
 { "difficulty": 2, "category": "FIRST FIREMAKING LOSERS", "items": ["BOBBY JON DRINKARD", "CIRIE FIELDS", "JENN LYON", "SUNDRA OAKLEY"] },
 { "difficulty": 3, "category": "OLDEST WINNERS", "items": ["BOB CROWLEY", "DENISE STAPLEY", "MIKE GABLER", "TONY VLACHOS"] },
-{ "difficulty": 4, "category": "HYPHENATED NAMES", "items": ["ABI-MARIA GOMES", "KATHY VAVRICK-O'BRIEN", "PEIH-GEE LAW", "YAU-MAN CHAN"] }]}
+{ "difficulty": 4, "category": "HYPHENATED NAMES", "items": ["ABI-MARIA GOMES", "KATHY VAVRICK-O'BRIEN", "PEIH-GEE LAW", "YAU-MAN CHAN"] }]},
+
+{"date": "2026-12-23","title": "Intro to the Offseason",
+"groups": [{ "difficulty": 1, "category": "TIED FOR 2ND PLACE", "items": ["CASSANDRA FRANKLIN", "DAWN MEEHAN", "ERIC MACKSOUD", "HANNAH SHAPIRO"] },
+{ "difficulty": 2, "category": "ONLY JURY VOTE NOT FOR THE WINNER", "items": ["BUTCH LOCKLEY", "COBY ARCHA", "RAFE JUDKINS", "TASHA FOX"] },
+{ "difficulty": 3, "category": "MODELS", "items": ["CHRIS NOBLE", "JAY BYARS", "JEREMIAH WOOD", "SUGAR KIPER"] },
+{ "difficulty": 4, "category": "INITIALS ARE CH", "items": ["CHRIS HAMMONS", "CHRISTIAN HUBICKI", "CHRISSY HOFBECK", "CINDY HALL"] }]}
   ]
 }
