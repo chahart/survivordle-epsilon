@@ -1,7 +1,7 @@
 import bbRecallPuzzleHistory from "./bbRecallPuzzleHistory.json";
+import { bbScheduledId } from "./bbSchedule";
 
 export const BB_RECALL_START_DATE = new Date(2026, 6, 9); // Jul 9 2026 = puzzle #1
-export const BB_RECALL_SHUFFLE_SEED = 20260710;
 
 export function scoreSeason(guess, answer) {
   return Math.max(0, 40 - Math.abs(guess - answer) * 4);
@@ -67,25 +67,6 @@ export function pickRandom(pool, seenIds) {
   return available[Math.floor(Math.random() * available.length)];
 }
 
-function mulberry32(seed) {
-  return function () {
-    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-
-function seededShuffle(arr, seed) {
-  const a = [...arr];
-  const rand = mulberry32(seed);
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 export function getBBRecallPuzzleNumber() {
   const etDateStr = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
   const [y, m, d] = etDateStr.split("-").map(Number);
@@ -95,20 +76,8 @@ export function getBBRecallPuzzleNumber() {
 }
 
 export function getBBRecallAnswerForPuzzle(houseguests, puzzleNum) {
-  // Past puzzles — locked in, immune to roster changes
-  if (puzzleNum >= 1 && puzzleNum - 1 < bbRecallPuzzleHistory.length) {
-    const id = bbRecallPuzzleHistory[puzzleNum - 1];
-    return houseguests.find(c => c.id === id);
-  }
-
-  // Future puzzles — shuffle only unused houseguests
-  const usedSet = new Set(bbRecallPuzzleHistory);
-  const remaining = houseguests.filter(c => !usedSet.has(c.id));
-  const shuffled = seededShuffle(remaining, BB_RECALL_SHUFFLE_SEED);
-  // Positive modulo so pre-launch (puzzleNum <= 0) days still resolve to an answer
-  const len = shuffled.length;
-  const idx = (((puzzleNum - 1 - bbRecallPuzzleHistory.length) % len) + len) % len;
-  return shuffled[idx];
+  const id = bbScheduledId("recall", bbRecallPuzzleHistory, puzzleNum);
+  return houseguests.find(c => c.id === id);
 }
 
 export function getBBRecallDailyAnswer(houseguests) {

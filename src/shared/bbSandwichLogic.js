@@ -1,7 +1,7 @@
 import bbSandwichSchedule from "./bbSandwichSchedule.json";
+import { bbScheduledId } from "./bbSchedule";
 
 export const BB_SANDWICH_MAX_GUESSES = 4;
-export const BB_SANDWICH_SHUFFLE_SEED = 20260711;
 
 const [SY, SM, SD] = bbSandwichSchedule.startDate.split("-").map(Number);
 export const BB_SANDWICH_START_DATE = new Date(SY, SM - 1, SD);
@@ -22,25 +22,6 @@ export function getBBSandwichUnlimitedPool(houseguests) {
   );
 }
 
-function mulberry32(seed) {
-  return function () {
-    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-
-function seededShuffle(arr, seed) {
-  const a = [...arr];
-  const rand = mulberry32(seed);
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 export function getBBSandwichPuzzleNumber() {
   const etDateStr = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
   const [y, m, d] = etDateStr.split("-").map(Number);
@@ -50,20 +31,8 @@ export function getBBSandwichPuzzleNumber() {
 }
 
 export function getBBSandwichAnswerForPuzzle(houseguests, puzzleNum) {
-  // Past puzzles — locked in, immune to roster changes
-  if (puzzleNum >= 1 && puzzleNum - 1 < bbSandwichSchedule.puzzles.length) {
-    const id = bbSandwichSchedule.puzzles[puzzleNum - 1];
-    return houseguests.find(c => c.id === id);
-  }
-
-  // Future/unlisted puzzles — shuffle the unambiguous-pair pool
-  const pool = getBBSandwichUnlimitedPool(houseguests);
-  const usedSet = new Set(bbSandwichSchedule.puzzles);
-  const remaining = pool.filter(c => !usedSet.has(c.id));
-  const shuffled = seededShuffle(remaining.length ? remaining : pool, BB_SANDWICH_SHUFFLE_SEED);
-  const len = shuffled.length;
-  const idx = (((puzzleNum - 1 - bbSandwichSchedule.puzzles.length) % len) + len) % len;
-  return shuffled[idx];
+  const id = bbScheduledId("sandwich", bbSandwichSchedule.puzzles, puzzleNum);
+  return houseguests.find(c => c.id === id);
 }
 
 export function getDailyBBSandwichAnswer(houseguests) {

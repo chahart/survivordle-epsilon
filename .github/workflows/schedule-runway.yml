@@ -1,0 +1,15 @@
+# Weekly reminder: fails (and GitHub emails the repo owner) when a game's schedule is nearly out.
+name: Schedule runway
+on:
+  schedule:
+    - cron: "0 13 * * 1"   # Mondays 13:00 UTC
+  workflow_dispatch:
+jobs:
+  runway:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node checkScheduleRunway.mjs
