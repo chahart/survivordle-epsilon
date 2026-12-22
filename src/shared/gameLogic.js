@@ -1,4 +1,5 @@
-import { THRESHOLDS, SHUFFLE_SEED, START_DATE, MAX_GUESSES } from "./constants";
+import { THRESHOLDS, START_DATE, MAX_GUESSES } from "./constants";
+import { scheduledId } from "./yearSchedule";
 
 function compareNumeric(g, a, t) {
   if (g == null || a == null) return { status: "wrong", hint: null };
@@ -29,25 +30,6 @@ export function normalize(str) {
   return (str || "").toLowerCase().replace(/\./g, "");
 }
 
-function mulberry32(seed) {
-  return function () {
-    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-
-function seededShuffle(arr, seed) {
-  const a = [...arr];
-  const rand = mulberry32(seed);
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 export function getPuzzleNumber() {
   const etDateStr = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
   const [y, m, d] = etDateStr.split("-").map(Number);
@@ -59,18 +41,9 @@ export function getPuzzleNumber() {
 import puzzleHistory from "./puzzleHistory.json"
 
 export function getAnswerForPuzzle(contestants, puzzleNum) {
-  // Past puzzles — locked in, immune to roster changes
-  if (puzzleNum - 1 < puzzleHistory.length) {
-    const id = puzzleHistory[puzzleNum - 1];
-    return contestants.find(c => c.id === id);
-  }
-
-  // Future puzzles — shuffle only unused contestants
-  const usedSet = new Set(puzzleHistory);
-  const remaining = contestants.filter(c => !usedSet.has(c.id));
-  const shuffled = seededShuffle(remaining, SHUFFLE_SEED);
-  const idx = (puzzleNum - 1 - puzzleHistory.length) % shuffled.length;
-  return shuffled[idx];
+  const start = Date.UTC(START_DATE.getFullYear(), START_DATE.getMonth(), START_DATE.getDate());
+  const id = scheduledId("classic", puzzleHistory, start, puzzleNum);
+  return contestants.find(c => c.id === id);
 }
 
 export function getDailyAnswer(contestants) {

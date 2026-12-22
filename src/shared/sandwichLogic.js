@@ -1,7 +1,8 @@
 import sandwichSchedule from "./sandwichSchedule.json";
+import { scheduledId } from "./yearSchedule";
 
 export const SANDWICH_MAX_GUESSES = 4;
-export const SANDWICH_EXCLUDED_SEASONS = new Set([7, 22, 23, 27, 38, 40]);
+export const SANDWICH_EXCLUDED_SEASONS = new Set([22, 23, 27, 38, 40]);
 
 // Fixed start date — must match startDate in sandwichSchedule.json
 const [SY, SM, SD] = sandwichSchedule.startDate.split("-").map(Number);
@@ -16,8 +17,7 @@ export function getSandwichPuzzleNumber() {
 }
 
 export function getSandwichAnswerForPuzzle(contestants, puzzleNum) {
-  const idx = (puzzleNum - 1) % sandwichSchedule.puzzles.length;
-  const id = sandwichSchedule.puzzles[idx];
+  const id = scheduledId("sandwich", sandwichSchedule.puzzles, Date.UTC(SY, SM - 1, SD), puzzleNum);
   return contestants.find(c => c.id === id);
 }
 

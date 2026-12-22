@@ -8,7 +8,7 @@ import {
   buildStintMap, pickRandom,
   getRecallDailyAnswer, getRecallAnswerForKey,
   getTodayKeyET, getPastRecallKeys, formatRecallKey, getRecallPuzzleNumber,
-  computeGPA, computeGradeDist, RECALL_SCHEDULE, RECALL_START_KEY,
+  computeGPA, computeGradeDist, getRecallIdForPuzzle, RECALL_START_KEY,
 } from "../shared/recallLogic";
 import useSEO from "../shared/useSEO";
 import { isNewLook } from "../shared/flags";
@@ -875,7 +875,7 @@ function RecallDailyStats({ contestants }) {
     const todayNum = getRecallPuzzleNumber(getTodayKeyET());
     const results = [];
     for (let i = todayNum; i >= 1 && results.length < 7; i--) {
-      const id = RECALL_SCHEDULE[i - 1];
+      const id = getRecallIdForPuzzle(i);
       const c = contMap[id];
       if (c) results.push(`${c.name} - ${c.seasonNameFull}`);
     }
