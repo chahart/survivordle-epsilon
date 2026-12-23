@@ -1,0 +1,21 @@
+# Tuesday email, before the Connections puzzle flips at midnight ET. Secrets: BRIEF_KEY, RESEND_API_KEY, BRIEF_TO. See ops/brief/README.md.
+name: Weekly brief
+on:
+  schedule:
+    - cron: "0 7 * * 2"
+      timezone: "America/Chicago"
+  workflow_dispatch:
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node ops/brief/brief.check.mjs
+      - run: node ops/brief/brief.mjs
+        env:
+          BRIEF_KEY: ${{ secrets.BRIEF_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          BRIEF_TO: ${{ secrets.BRIEF_TO }}
