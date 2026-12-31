@@ -1,6 +1,16 @@
 // All blog posts live here. Add new posts to the top of the array.
 export const POSTS = [
   {
+    slug: "survivor-rankings-are-terrible",
+    title: "Your Survivor Rankings are Terrible. So are Mine.",
+    date: "2027-01-01",
+    dateDisplay: "January 1, 2027",
+    description: "The impossible task of a consensus on Survivordle's Rank Mode",
+    readTime: "5 min read",
+    image: "/rank-thumbnail.png",
+    originalUrl: "", // Fantasy Tribes link; also becomes the canonical URL
+  },
+  {
     slug: "best-first-guess",
     title: "The Best First Guesses in Survivordle are Related.",
     date: "2026-03-31",

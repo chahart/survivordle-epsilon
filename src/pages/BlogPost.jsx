@@ -671,9 +671,66 @@ function PostBestFirstGuess() {
   );
 }
 
+function PostRankings() {
+  return (
+    <div className="post-body">
+      <p>Every Survivor winner is overrated, just like how every Survivor winner is also underrated.</p>
+      <p>As the owner of Survivordle, I often start discussion posts on X talking about different seasons, winners, and contestants from the show’s history. Last week, I posted an image of the top 10 winners (below) according to the site’s consensus rankings. I asked who the most overrated winner on this list was:</p>
+      <img src="/blog-consensus-winners.png" alt="Survivordle consensus ranking of the best Survivor winners" />
+      <p>Every single winner on this list got criticized. Every. Single. One.</p>
+      <p>No matter how you win, some will like it, and some won’t. Sharonda Cox, winner of Survivor 51, was added to Survivordle’s Consensus rankings, and currently stands at #2. Sharonda has gotten high praise, with some fans thinking she deserves the top spot due to her strong social game and stellar threat management. However, others are quick to point out that recency bias is definitely involved and the sentiment will fade as newer seasons come along.</p>
+      <h2>Dalton Ross vs. Everybody</h2>
+      <p>There’s always something to discuss about Survivor. How does Boston Rob compare to Cirie as a player? What’s the best New Era season from a strategy perspective? Who’s the best one and done premerger of all time?</p>
+      <p>There are more possibilities of how to rank all of the Survivor seasons than ATOMS IN THE SOLAR SYSTEM. Yes, I promise that is true.</p>
+      <p>Recently, Dalton Ross of Entertainment Weekly ranked all 51 seasons. Ross embodies the show, running exit press interviews with each contestant. His constant trips to Fiji show how dedicated he is as not only a reporter, but a fan of Survivor.</p>
+      <p>So why did his rankings get so much hate?</p>
+      <p>Below is a table comparing Ross’ rankings of Survivor seasons to what is currently on Survivordle’s rankings, showing how the two lists differ.</p>
+      <table>
+        <thead>
+          <tr><th>Season</th><th>Ross (EW)</th><th>Consensus</th><th>Gap</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>San Juan del Sur</td><td>46</td><td>9</td><td>Fans rank 37 spots HIGHER</td></tr>
+          <tr><td>Kaôh Rōng</td><td>38</td><td>10</td><td>Fans rank 28 spots HIGHER</td></tr>
+          <tr><td>Gabon</td><td>40</td><td>16</td><td>Fans rank 24 spots HIGHER</td></tr>
+          <tr><td>Borneo</td><td>T-1</td><td>22</td><td>Fans rank 21 spots LOWER</td></tr>
+          <tr><td>Marquesas</td><td>14</td><td>28</td><td>Fans rank 14 spots LOWER</td></tr>
+        </tbody>
+      </table>
+      <p><em>Consensus rankings as of December 31st, 2026</em></p>
+      <p>Ross’ praise for earlier seasons and dismay for some later seasons are the main point of conflict in his rankings versus the Consensus.</p>
+      <p>Ross sees the show in a much different lens than any other Survivor fan EVER. His unique role in relation to the show allows him to collect different information and offers a one-of-a-kind perspective. Borneo’s smash success of 2000, before I was born, is likely the reason Ross is where he is today, being able to write and cover the show he loves.</p>
+      <p>My soft spot for Survivor: China is because it was the first season I correctly predicted the winner. I also really enjoyed the rare non-beach ambiance, and it had a star-studded newbie cast. It’s definitely in my top 5, pushing top 3.</p>
+      <p>All of us have these fixations and random players or seasons we adore, and I’m sure Ross has his too. If I posted my rankings of every season it would definitely get backlash.</p>
+      <h2>Rank Mode: Everybody vs. Everybody</h2>
+      <p>One ranking is one person’s opinion. Turn that into thousands of rankings, and it becomes a baseline for how the community views seasons, winners, and the best to never win. There’s no right way to win, and there’s no wrong way to lose. A consensus board allows for greater debate on why we like or dislike certain things.</p>
+      <p>Instead of judging one superfan’s rankings, let’s judge an entire COMMUNITY’S rankings.</p>
+      <p>The consensus board currently ranks Kim Spradlin’s win on Survivor: One World the greatest Survivor win of all time. Survivor: Heroes vs. Villains currently stands atop the list as the best Survivor season.</p>
+      <img src="/blog-consensus-seasons.png" alt="Survivordle consensus ranking of the best Survivor seasons" />
+      <p>For as much backlash as the two Survivor seasons airing in 2026 got, both of them sit right around the middle of the rankings, with Survivor 51 at 25 and In the Hands of the Fans at 27. Seems like the love and hate for both seasons cancelled out.</p>
+      <h2>Me vs. Everybody</h2>
+      <p>Every Survivor fan should have their issues with the consensus board for seasons and winners, no matter how big or small.</p>
+      <p>I see Survivor: Blood vs. Water outside of the top 10 seasons at number 13 and cringe. The season has a random but awesome group of returnees, new players that have shown way more than the other new tribes in half-and-half seasons, and a lot of great drama and strategy.</p>
+      <p>I see Vecepia Towery, winner of Survivor: Marquesas, as the 29th best winner and immediately cringe.</p>
+      <p>Vecepia and her number one ally, Sean Rector, were in a 7-2 minority at the final 9. They were able to flip 3 of the 7 in the former majority, and worked with that group until the final 5, where they were down 3-2 in numbers.</p>
+      <p>After avoiding the final 5 vote and winning a must-win immunity at the final 4, an unprecedented rock draw put Vecepia in the driver’s seat. She was able to successfully get to the end and win without winning final immunity, becoming the fourth winner of the show.</p>
+      <p>To me, this is much more impressive than the other winners ranked near Vecepia in the 25-35 range. I see a winner like Sophie Clarke, who was in a majority for most of the postmerge, and see little to no reason why Vecepia is under Sophie in the rankings. No idols, advantages, or any weird gimmicks. That’s a borderline top 10 game, for crying out loud! I’d put her winning game right around the 10 mark. “Old School” Survivor has its all-time moments, but overcoming two minority deficits is absolutely ridiculous.</p>
+      <p>Is it possible newer Survivor fans haven’t seen old seasons of the show, and default to ranking them lower?</p>
+      <h2>Your Turn</h2>
+      <p>I built Survivordle in February 2026, starting with a different URL and a post to the Survivor subreddit asking for feedback. Since then, the site has amassed almost 2 million games played, millions of views on Survivordle content from myself and other creators, and plenty of game modes fit for any Survivor or Big Brother fan. I’ve become obsessed with adding new content to the site, and enjoy receiving emails, feedback, and inquiries about all things Survivordle.</p>
+      <p>The puzzles showed that fans wanted to play Survivor games, and now they have the perfect platform to argue, observe, and RANK.</p>
+      <p>Rank Mode serves a lot of purposes. The one I hope people take away from it is that it’s meant to help create better Survivor fans. The site is by no means a finished project, and Rank Mode is just the start of how to analyze the show we all know and love.</p>
+      <p>Survivor fans love a good argument, and it’s great to see countless voters and rankings on Rank Mode each day. Rank your own list of seasons, winners, and individual season casts <a href="/rank">here</a>.</p>
+      <p>Follow me @Survivordle on Fantasy Tribes and X for more articles, analysis and discourse about Survivor and reality TV.</p>
+      <p>Every Survivor ranking is terrible. The opinions people have about the show are incredibly variable, but that’s part of the beauty of Survivor, right?</p>
+    </div>
+  );
+}
+
 // ─── Post registry ──────────────────────────────────────────────────────────
 // Add new post components here as you write them.
 const POST_CONTENT = {
+  "survivor-rankings-are-terrible": PostRankings,
   "best-first-guess": PostBestFirstGuess,
   "how-i-built-survivordle": PostHowIBuilt,
 };
@@ -687,7 +744,8 @@ export default function BlogPost() {
   useSEO(post ? {
     title: `${post.title} | Survivordle Blog`,
     description: post.description,
-    canonical: `https://survivordle.com/blog/${slug}`,
+    canonical: post.originalUrl || `https://survivordle.com/blog/${slug}`,
+    image: post.image && `https://survivordle.com${post.image}`,
   } : {
     title: "Post Not Found | Survivordle",
     description: "",
@@ -708,6 +766,13 @@ export default function BlogPost() {
             {post.dateDisplay}<span>·</span>{post.readTime}
           </div>
         </div>
+
+        {post.image && <div className="post-body"><img src={post.image} alt="" /></div>}
+        {post.originalUrl && (
+          <div className="post-body">
+            <p><em>Originally published on <a href={post.originalUrl} target="_blank" rel="noopener noreferrer">Fantasy Tribes</a>.</em></p>
+          </div>
+        )}
 
         <Content />
 

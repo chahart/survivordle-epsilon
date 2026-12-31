@@ -81,6 +81,12 @@
   </url>
 
   <url>
+    <loc>https://survivordle.com/blog/survivor-rankings-are-terrible</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://survivordle.com/blog/best-first-guess</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

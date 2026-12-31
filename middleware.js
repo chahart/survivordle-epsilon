@@ -2,6 +2,8 @@ import { getConnectionsSEO } from "./src/shared/connectionsSEO.js";
 import { getRankSEO, rankBreadcrumbs } from "./src/shared/rankSEO.js";
 import { consensusPrerender } from "./src/shared/rankPrerender.js";
 
+import { getPost } from "./src/pages/posts.js";
+
 export const config = {
   matcher: "/((?!_next|api|.*\\.[\\w]+$).*)",
 };
@@ -69,19 +71,22 @@ export default async function middleware(request) {
   const isBB = url.pathname === "/bb" || url.pathname.startsWith("/bb/");
   const isConnections = url.pathname === "/connections" || url.pathname.startsWith("/connections/");
   const isRank = url.pathname === "/rank" || url.pathname.startsWith("/rank/");
-  if (!isBB && !isConnections && !isRank) return;
+  const post = url.pathname.startsWith("/blog/") ? getPost(url.pathname.split("/")[2]) : null;
+  if (!isBB && !isConnections && !isRank && !post) return;
 
   // Connections pages get per-page title/description/canonical (see connectionsSEO.js).
   // Rank: Today's Matchup links (the ones people share) get their own preview.
   const cx = isConnections ? getConnectionsSEO(url.pathname) : null;
-  const rk = isRank ? getRankSEO(url.pathname) : null; // per-page title, description and canonical (rankSEO.js)
+  const rk = isRank ? getRankSEO(url.pathname) : post
+    ? { title: `${post.title} | Survivordle Blog`, description: post.description, canonical: post.originalUrl || `https://survivordle.com/blog/${post.slug}` }
+    : null; // per-page title, description and canonical (rankSEO.js)
   const BB_TITLE_ = isBB ? BB_TITLE : rk ? rk.title : cx?.title ?? CONNECTIONS_TITLE;
   const BB_DESCRIPTION_ = isBB ? BB_DESCRIPTION : rk ? rk.description : cx?.description ?? CONNECTIONS_DESCRIPTION;
   const pageUrl = cx?.canonical ?? rk?.canonical ?? `https://survivordle.com${url.pathname}`;
 
   // og:url/canonical intentionally stay pinned to the production domain (SEO identity).
   // og:image must use the requesting host so crawlers can actually fetch it on preview deployments.
-  const BB_IMAGE = `${url.origin}/${isBB ? "Big_Brotherdle_Thumbnail.png" : isRank ? "rank-thumbnail.png" : "og-connections-image.png"}`;
+  const BB_IMAGE = `${url.origin}/${isBB ? "Big_Brotherdle_Thumbnail.png" : isRank ? "rank-thumbnail.png" : post ? (post.image ?? "/og-image.png").slice(1) : "og-connections-image.png"}`;
 
   const response = await fetch(new URL("/index.html", url));
   let html = await response.text();
@@ -130,7 +135,7 @@ export default async function middleware(request) {
 
   // Rank: breadcrumbs for everyone; for bots on /rank/consensus also the current top 5 as plain
   // HTML (the page fills its lists in the browser, which crawlers may not wait for).
-  if (rk) {
+  if (isRank) {
     const ld = [rankBreadcrumbs(url.pathname)];
     const bot = /bot|crawl|spider|slurp|google|bing|duckduck|facebookexternalhit|twitter|embedly|preview/i.test(request.headers.get("user-agent") || "");
     if (bot && url.pathname.replace(/\/+$/, "") === "/rank/consensus") {
